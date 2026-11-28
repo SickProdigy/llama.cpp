@@ -325,3 +325,7 @@ The [compact fresh Announcer comparison](fresh-announcer-comparison.md) consolid
 ## Completed Mellum Thinking fresh Announcer result
 
 [Mellum also fails the full workflow](native-mellum-thinking-fresh-announcer.md):23.53coding/27.40end-to-end minutes, all native exits0, correct issue/fork/3commits/final PR bytes and intact original tests. Initial/docs9/10; final9/12. A captured queue-time setting does not implement the requested live switch; callback replay while another room remains pending remains broken. Final tests/docs are unchanged despite the summary claim. Strict23model/owner/runtime/Codex preservation and exact cleanup pass. [All4completed results](fresh-announcer-comparison.md). No production default or real training change.
+
+## Main reasoning-budget transport qualification
+
+The [native main/compression HTTP serialization check](reasoning-budget-main-aux-wire.json) passes without inference calls. A main2048budget leaks into compression unless its budget is explicitly-1; with that override, the intended2048/-1reasoning budgets and16k/8koutput caps are preserved. This is transport evidence only, not backend enforcement or a model-quality win. [Next qualification scope](reasoning-budget-follow-up.md#maincompression-serialization-qualification-passed).

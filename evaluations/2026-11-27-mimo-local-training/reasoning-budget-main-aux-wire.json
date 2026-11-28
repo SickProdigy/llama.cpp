@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "epoch": 1795902179.3852406,
+  "image": "sha256:68d60b68cbf2838a44027c4b025a285040cbae09868e3ab0c143a9e0feb073af",
+  "probe_sha256": "c7daffea26dfa94984ae955f147bb512d082cbf0e6a30ab270d4edf5a59b9c70",
+  "original_sanitized_profile_config_sha256": "12a2a9ee5c6b76fce1380b78c20b2d4df398eaa395f4c1d58617b5d72412d60d",
+  "source_profile_unchanged": true,
+  "real_backend_calls": 0,
+  "forge_calls": 0,
+  "cases": [
+    {
+      "passed": true,
+      "mode": "bounded",
+      "model_inference_calls": 0,
+      "mock_serialized_HTTP_calls": 2,
+      "main_reasoning_budget_tokens": 2048,
+      "compression_reasoning_budget_tokens": -1,
+      "main_output_cap": 16384,
+      "compression_output_cap": 8192,
+      "thinking_enabled_and_sampler_preserved": true,
+      "compression_used_native_task_route_without_explicit_max_tokens": true,
+      "source_profile_read_only": true,
+      "backend_enforcement_qualified": false,
+      "model_quality_qualified": false
+    },
+    {
+      "passed": true,
+      "mode": "unrestricted",
+      "model_inference_calls": 0,
+      "mock_serialized_HTTP_calls": 2,
+      "main_reasoning_budget_tokens": -1,
+      "compression_reasoning_budget_tokens": -1,
+      "main_output_cap": 16384,
+      "compression_output_cap": 8192,
+      "thinking_enabled_and_sampler_preserved": true,
+      "compression_used_native_task_route_without_explicit_max_tokens": true,
+      "source_profile_read_only": true,
+      "backend_enforcement_qualified": false,
+      "model_quality_qualified": false
+    },
+    {
+      "passed": true,
+      "mode": "inheritance-diagnostic",
+      "model_inference_calls": 0,
+      "mock_serialized_HTTP_calls": 2,
+      "main_reasoning_budget_tokens": 2048,
+      "compression_reasoning_budget_tokens": 2048,
+      "main_output_cap": 16384,
+      "compression_output_cap": 8192,
+      "thinking_enabled_and_sampler_preserved": true,
+      "compression_used_native_task_route_without_explicit_max_tokens": true,
+      "source_profile_read_only": true,
+      "backend_enforcement_qualified": false,
+      "model_quality_qualified": false
+    }
+  ],
+  "backend_enforcement_or_model_quality_proven": false
+}

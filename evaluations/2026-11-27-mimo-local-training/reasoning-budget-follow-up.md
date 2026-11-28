@@ -50,3 +50,17 @@ The [upstream bounded-recovery feature request](https://github.com/NousResearch/
 Our Q6 stream aggregate supports real repetition, but a recovery trial would test a different agent policy rather than better model weights. After the frozen cohort and backend reasoning-cap qualification, consider a separately declared recovery comparison only if the installed implementation is verified. Record the initial failure, extra wall time, retry/seed policy, preserved history and exact side-effect boundary. Do not quietly replay a scored turn, replace its failure, or feed private grades into recovery.
 
 The [official quality troubleshooting guide](https://hermes-agent.nousresearch.com/docs/guides/troubleshooting-agent-quality) recommends checking actual selected model, context, tool inventory and compression. Our native first-request and lineage receipts cover those checks; they do not eliminate model reasoning defects. Neither source establishes that retrying would fix callback authority or native preferences. No agent upgrade, retry setting or production change has been made.
+
+## Main/compression serialization qualification: passed
+
+The [actual Hermes/OpenAI SDK serialization probe](reasoning-budget-main-aux-wire.json) now passes in the pinned evaluator image with three fresh isolated processes and mocked HTTP responses. The [probe source](probes/reasoning_budget_wire.py) copies the sanitized MiMo Q6 profile into temporary storage; its source mount is read-only. No inference endpoint, forge, weights or production settings are touched.
+
+| Main reasoning budget | Explicit compression budget | Actual main / compression wire values |
+| --- | --- | --- |
+| 2,048 | -1 | 2,048 / -1 |
+| -1 | -1 | -1 / -1 |
+| 2,048 | omitted | 2,048 / 2,048 |
+
+The diagnostic confirms a real inheritance hazard: omitting the auxiliary override also caps compression. The proposed main-only comparison must set compression reasoning explicitly to-1. Both output caps remain16,384/8,192; thinking, seed and sampler are preserved, and the auxiliary call follows the real compression route while omitting max_tokens just as the compressor does.
+
+This qualifies request-field transport only. It does not prove that llama.cpp enforces the cap with the selected template, preserves genuine tool/result/history behavior under a cap, improves speed, or fixes coding correctness. Those require the separately registered backend qualification and fresh behavioral comparisons. Existing scored trajectories and owner profiles remain unchanged.
