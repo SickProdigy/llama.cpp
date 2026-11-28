@@ -1,0 +1,32 @@
+{
+  "epoch": 1795908600.6208382,
+  "scope": "Actual auxiliary visible output and accepted-history qualification; no hidden reasoning or actor feedback",
+  "actual_aux_request": 53,
+  "actual_next_main_request": 54,
+  "tools_advertised_to_aux": 0,
+  "aux_output_cap": 8192,
+  "aux_reasoning_budget": -1,
+  "visible_content_characters": 132,
+  "visible_output_sha256": "f1681264f0e2f80fc75f28b72dec8dbb45ba1bd7d937fc3a051d4ab874bfa306",
+  "output_is_literal_tool_call_not_context_summary": true,
+  "tool_name_in_visible_text": "read_file",
+  "actual_tool_execution_from_aux_not_observed": true,
+  "saved_user_reference_matches": [
+    {
+      "row_id": 120,
+      "compaction_reference": true,
+      "includes_actual_aux_visible_response": true
+    }
+  ],
+  "next_actual_main_request_matches": [
+    {
+      "role": "user",
+      "compaction_reference": true,
+      "content_characters": 11969
+    }
+  ],
+  "malformed_output_accepted_as_reference": true,
+  "not_proof_it_caused_later_root_cause_misattribution": true,
+  "live_inputs_unchanged": true,
+  "excluded_from_SFT_and_loss": true
+}

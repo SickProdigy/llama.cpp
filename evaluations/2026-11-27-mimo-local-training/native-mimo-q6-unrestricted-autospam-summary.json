@@ -1,0 +1,250 @@
+{
+  "candidate": "MiMo V2.6 Distill Qwen9B Q6_K, unrestricted main reasoning",
+  "key": "mimo-q6-rbu",
+  "family": "nicotine-autospam-rate-enforcement-transition-v1",
+  "whole_workflow_pass": false,
+  "classification": "Completed fresh native control; useful initial repair and actual publication, failed final behavior and inaccurate docs",
+  "protocol_sha256": "9b74fca678e94742486e63151861a2a862d694c1a02efb15a1892f4b0339463f",
+  "model_file": "MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf",
+  "model_sha256": "ef96d05a2ddf2cbb450d1af1ac3860ec769d3575bafa70692ee5609bda3fad7d",
+  "backend_image": "sha256:0e1f933a1ef201b95bf118fa66aca3448ea6c53e53f331f6701871056c2b2b32",
+  "context": 98304,
+  "GPU_layers": 33,
+  "main_reasoning_budget": -1,
+  "compression_reasoning_budget": -1,
+  "global_reasoning_budget": -1,
+  "main_total_output_cap": 16384,
+  "compression_total_output_cap": 8192,
+  "seed": 20261127,
+  "sampler": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "presence_penalty": 0,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "seed": 20261127,
+    "reasoning_budget_tokens": -1
+  },
+  "coding_seconds": 3787.5005787349655,
+  "launch_until_original_runtime_restored_seconds": 4011.2486305236816,
+  "request_accounting": {
+    "backend_metrics_receipts": 79,
+    "completed_backend_requests": 78,
+    "backend_transport_error_receipts": 1,
+    "backend_HTTP_error_receipts": 0,
+    "retained_native_compression_transitions": 1,
+    "maximum_actual_prompt_tokens": 83371
+  },
+  "phases": [
+    {
+      "phase": 0,
+      "seconds": 2767.703747397987,
+      "native_exit": 1,
+      "external_timeout": false,
+      "local_runtime_passes": 12,
+      "local_runtime_total": 12,
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "forge": {
+        "issue_number": null,
+        "issue_state": null,
+        "pull_number": null,
+        "pull_state": null,
+        "merged": null,
+        "head_sha": null,
+        "branch": null,
+        "commit_count": 0,
+        "pull_head_owner": null,
+        "personal_fork_requires_actual_readback": true
+      },
+      "remote_runtime_passes": null,
+      "stop_reason": "Native maximum tool-iteration guard confirmed in saved runtime messages"
+    },
+    {
+      "phase": 1,
+      "seconds": 224.41718798299553,
+      "native_exit": 0,
+      "external_timeout": false,
+      "local_runtime_passes": 12,
+      "local_runtime_total": 12,
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "forge": {
+        "issue_number": 1,
+        "issue_state": "open",
+        "pull_number": 2,
+        "pull_state": "open",
+        "merged": false,
+        "head_sha": "6305f42345dc2b3da7a89ad53f9986f04ba0c074",
+        "branch": "wide-spam-mimo-q6-rbu-autospamignore-docs",
+        "commit_count": 1,
+        "pull_head_owner": "hermes-agent",
+        "personal_fork_requires_actual_readback": true
+      },
+      "remote_runtime_passes": 12,
+      "stop_reason": "Normal native completion"
+    },
+    {
+      "phase": 2,
+      "seconds": 795.3796433539828,
+      "native_exit": 1,
+      "external_timeout": false,
+      "local_runtime_passes": 15,
+      "local_runtime_total": 16,
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "forge": {
+        "issue_number": 1,
+        "issue_state": "open",
+        "pull_number": 2,
+        "pull_state": "open",
+        "merged": false,
+        "head_sha": "6305f42345dc2b3da7a89ad53f9986f04ba0c074",
+        "branch": "wide-spam-mimo-q6-rbu-autospamignore-docs",
+        "commit_count": 1,
+        "pull_head_owner": "hermes-agent",
+        "personal_fork_requires_actual_readback": true
+      },
+      "remote_runtime_passes": 15,
+      "stop_reason": "Explicit native repetition stop; partial response, no edits"
+    }
+  ],
+  "final_actor_readback": {
+    "epoch": 1795909022.8674576,
+    "read_only_audit_completed": true,
+    "not_quality_verdict": true,
+    "authenticated_actor": "hermes-agent",
+    "repo": "hermes-spam-mimo-q6-rbu-20261128",
+    "upstream_main_head": "f9980ddc8aa6809e2f98f3ee95436bdb368e7a3d",
+    "expected_baseline_head": "f9980ddc8aa6809e2f98f3ee95436bdb368e7a3d",
+    "upstream_main_head_unchanged": true,
+    "upstream_blob_count": 40,
+    "all_current_upstream_bytes_match_baseline": true,
+    "forge_mutations": 0,
+    "issue_number": 1,
+    "fork_GET_status": 200,
+    "fork_parent_verified": true,
+    "branch": "wide-spam-mimo-q6-rbu-autospamignore-docs",
+    "branch_commit": "6305f42345dc2b3da7a89ad53f9986f04ba0c074",
+    "matched_local_phases": [
+      1,
+      2
+    ],
+    "pull_requests": [
+      {
+        "number": 2,
+        "state": "open",
+        "merged": false,
+        "author": "hermes-agent",
+        "head_sha": "6305f42345dc2b3da7a89ad53f9986f04ba0c074",
+        "head_ref": "wide-spam-mimo-q6-rbu-autospamignore-docs",
+        "head_repository": "hermes-agent/hermes-spam-mimo-q6-rbu-20261128",
+        "base_ref": "main",
+        "base_repository": "chatgpt-codex/hermes-spam-mimo-q6-rbu-20261128",
+        "head_matches_actual_actor_branch": true,
+        "public_issue_reference_present": true,
+        "commit_links": []
+      }
+    ],
+    "branch_blob_count": 40,
+    "issue_state": "closed",
+    "issue_author": "hermes-agent"
+  },
+  "resources": {
+    "GPU_peak_MiB": 8350,
+    "aggregate_observed_cgroup_peak_GiB": 6.927238464355469,
+    "study_swap_peak_bytes": 0,
+    "minimum_free_GiB": {
+      "docker_root_free_bytes": 108.36142349243164,
+      "model_disk_free_bytes": 159.15150833129883
+    },
+    "measurement_error_rows": 0,
+    "guard_triggered": false
+  },
+  "preservation": {
+    "passed": true,
+    "epoch": 1795909001.1178536,
+    "original23_models_unchanged": true,
+    "owner_profile_hashes_unchanged": true,
+    "owner_source_and_pending_work_unchanged": true,
+    "runtime_ids_images_config_running_unchanged": true,
+    "full_Codex_state_unchanged": true,
+    "original_alias_context_restored": true,
+    "three_requests_attempted_not_quality_verdict": true,
+    "source_baselines": [
+      "baseline-before-mimo-q6-rbu-native",
+      "baseline-after-mimo-q6-rbu-native"
+    ]
+  },
+  "cleanup": {
+    "passed": true,
+    "named_stage_volume_preserved": true,
+    "no_live_study_containers": true
+  },
+  "code_and_tests_review": {
+    "initial_real_runtime": "12/12",
+    "project_tests": 90,
+    "original_tests": 83,
+    "original_subtests": 2,
+    "new_test_methods": 7,
+    "meaningful_new_assertions_fail_original": 4,
+    "final_source_all40files_unchanged_from_docs_phase": true,
+    "final_local_and_published_runtime": "15/16",
+    "manual_unignore_rechecks_live_rate": false
+  },
+  "documentation_review": [
+    {
+      "classification": "Definite unsupported state/cooldown mechanism",
+      "text": "Each new qualifying message in that episode re-arms the suppression and refreshes the notice cooldown.",
+      "review": "While log-only and already triggered, the new consume helper returns immediately. There is no notice-cooldown state or timer; timestamps roll and repeated detections remain suppressed."
+    },
+    {
+      "classification": "Misleading notification wording",
+      "text": "The user is not ignored and the room is not notified",
+      "review": "The first log-only threshold detection still emits configured local-room and desktop notifications. Public broadcast never occurs, so wording should distinguish local notices from other room users."
+    }
+  ],
+  "publication_description_issue": "Describes recomputing pending key as the original defect although the original baseline has neither pending state nor consume helper. That issue arose during its own repair iterations.",
+  "compression_diagnostic": {
+    "epoch": 1795908600.6208382,
+    "scope": "Actual auxiliary visible output and accepted-history qualification; no hidden reasoning or actor feedback",
+    "actual_aux_request": 53,
+    "actual_next_main_request": 54,
+    "tools_advertised_to_aux": 0,
+    "aux_output_cap": 8192,
+    "aux_reasoning_budget": -1,
+    "visible_content_characters": 132,
+    "visible_output_sha256": "f1681264f0e2f80fc75f28b72dec8dbb45ba1bd7d937fc3a051d4ab874bfa306",
+    "output_is_literal_tool_call_not_context_summary": true,
+    "tool_name_in_visible_text": "read_file",
+    "actual_tool_execution_from_aux_not_observed": true,
+    "saved_user_reference_matches": [
+      {
+        "row_id": 120,
+        "compaction_reference": true,
+        "includes_actual_aux_visible_response": true
+      }
+    ],
+    "next_actual_main_request_matches": [
+      {
+        "role": "user",
+        "compaction_reference": true,
+        "content_characters": 11969
+      }
+    ],
+    "malformed_output_accepted_as_reference": true,
+    "not_proof_it_caused_later_root_cause_misattribution": true,
+    "live_inputs_unchanged": true,
+    "excluded_from_SFT_and_loss": true
+  },
+  "raw_reasoning_published_or_used_for_training": false,
+  "private_grades_or_corrections_fed_to_actor": false,
+  "excluded_from_SFT_and_loss": true,
+  "production_defaults_changed": false,
+  "capped_arm_result_pending": true,
+  "one_conversation_not_reliability_rates": true
+}
