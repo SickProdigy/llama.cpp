@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "epoch": 1795891637.0476565,
+  "old_controller_sha256": "1865ff1f63dd450013aa4dd39b3d769eaaccfc9ce9b3b531cf84cb4503e15dd2",
+  "new_controller_sha256": "aacb2af23077479ab455bc21569fbaf5747fb634a3e2693725c57679b091eea6",
+  "helper_sha256": "317e55db0d183a540892c67fd8a807ecf7c90da85e0aa6ab03e0c3d47a30a95a",
+  "changed_function_only": "case",
+  "exact_source_change_scope": "Only import, handle resolution after completed/stopped actor, and truthful output metadata. Reversing the declared replacements reconstructs the original controller byte-for-byte.",
+  "qualified_grader_function_AST_unchanged": true,
+  "original_actual_grader_wiring_receipt_sha256": "3c5bfff0f7711390600b3359cbe98451e2cac913a4afee9e77593bfefc036b49",
+  "controls": {
+    "real_Q8_forced_stop_resolves_persisted_verified_descendant_without_faking_CLI_handle": true,
+    "same_absent_handle_rejected_on_normal_exit": true,
+    "foreign_CLI_handle_rejected_even_after_stop": true,
+    "foreign_effective_session_rejected": true,
+    "real_phase1_normal_CLI_handle_unchanged": true,
+    "available_CLI_handle_preferred_even_on_external_stop": true
+  },
+  "actor_prompts_profiles_tools_schemas_samplers_weights_context_caps_deadlines_permissions_unchanged": true,
+  "model_calls": 0,
+  "forge_mutations": 0,
+  "owner_runtime_changes": false,
+  "scope": "Prospective reporting amendment after Q8 reconciliation. Original Q8 source/error/failed-postflight remain untouched. Not a new model result.",
+  "future_candidates": [
+    "mimo-q6-ann",
+    "vibe-q4-ann",
+    "mellum-th-ann"
+  ],
+  "original_Q8_result": "native-mimo-q8-fresh-announcer-summary.json"
+}
