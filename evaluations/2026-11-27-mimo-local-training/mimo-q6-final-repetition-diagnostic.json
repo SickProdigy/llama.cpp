@@ -1,0 +1,15 @@
+{
+  "classification": "Post-run aggregate stream analysis, not actor feedback or training targets",
+  "source_response_sha256": "de0db6f7a8e7f9aaa4d0518203fd01be014960d66337102d53ba660ed2a90a2c",
+  "parsed_SSE_JSON_events": 15939,
+  "reasoning_delta_count": 15931,
+  "reasoning_characters": 64032,
+  "minimum_line_length_for_counting": 40,
+  "max_exact_stripped_line_occurrences": 70,
+  "duplicate_line_character_estimate": 34595,
+  "duplicate_line_character_fraction": 0.5403,
+  "method": "Strip each line, count exact repeated lines of at least40 characters, sum length times occurrences beyond first; denominator includes all original reasoning characters. Approximate text fraction, not a token count.",
+  "raw_reasoning_disclosed": false,
+  "usage_or_finish_reason_available": false,
+  "inference": "Substantial actual repetition supports the native repetition-stop diagnosis; does not establish total generated tokens or hypothetical finish reason."
+}

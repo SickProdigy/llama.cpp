@@ -13,3 +13,5 @@ Q6 peaks at8,350MiB GPU and6.56GiB aggregate observed cgroup memory, zero study 
 Q8 also fails this family, after92.93 coding minutes and an externally interrupted final phase. Higher precision did not repair the shared authority error in these trajectories; differing stopping failures prevent a general speed or reliability conclusion. Neither replaces the Vibe default. Reserved-family outputs remain excluded from SFT/loss data.
 
 [Machine evidence](native-mimo-q6-fresh-announcer-summary.json).
+
+A [post-run aggregate stream diagnostic](mimo-q6-final-repetition-diagnostic.json) finds one stripped reasoning line repeated70times and approximately54.03% duplicate-line characters under the disclosed method. This supports the native repetition-stop diagnosis. SSE deltas are not asserted to equal tokens; raw reasoning remains private and excluded from training.
