@@ -2,8 +2,8 @@
 
 The pinned b12723 source at `abca6920035ed77c1d80eaf23d066e9d3a7c5b23`
 already implements a reasoning-token budget. This is a source finding, not a
-runtime or model-quality qualification. The current Q8/Q6/Vibe/Thinking
-comparison keeps its registered unrestricted reasoning configuration.
+runtime or model-quality qualification. The completed Q8/Q6/Vibe/Thinking
+comparison retained its registered unrestricted reasoning configuration.
 
 The CLI accepts `--reasoning-budget N`: `-1` is unrestricted, `0` ends thinking
 immediately, and a positive value limits thinking tokens. The chat endpoint
@@ -65,10 +65,12 @@ The diagnostic confirms a real inheritance hazard: omitting the auxiliary overri
 
 This qualifies request-field transport only. It does not prove that llama.cpp enforces the cap with the selected template, preserves genuine tool/result/history behavior under a cap, improves speed, or fixes coding correctness. Those require the separately registered backend qualification and fresh behavioral comparisons. Existing scored trajectories and owner profiles remain unchanged.
 
-## Backend probe registered, not yet executed
+## Backend probe registered and started
 
 The [prospective backend check](reasoning-budget-backend-prospective.json) uses the pinned MiMo Q6 weights, reference template,98k allocation and all33GPU layers. Its lifecycle helper functions are AST-identical to the previously used capacity controller; new code adds three declared reasoning controls and then actual tool-call/result/history checks under a2,048budget. Controls use the same arithmetic prompt/seed, budgets-1/0/32 and a512total cap. The positive-cap observation allows8retokenization tokens of tolerance and explicitly does not claim access to the exact internal sampler counter. The arithmetic answer is not a coding-quality score.
 
 The pinned backend maps request budget-1 to its CLI fallback. Therefore this probe explicitly launches the global reasoning budget at-1 and supplies positive budgets per request. A global CLI cap would also constrain a compression request sent with-1; the wire-only result does not override that backend rule. Any future main-only profile must preserve an unrestricted global backend and set the compression request field explicitly.
 
 Before loading, the launcher requires all four completed comparisons' preservation/cleanup receipts, an idle owner inference slot, a fresh23-model/profile/owner/Codex baseline, exact model SHA and100GiB reserves. It freezes all admission/source hashes before the first model call. A durable postflight verifies restoration and removes only owned containers/volumes. There are no actor or forge calls, model downloads, prompt retries or production-profile edits.
+
+The [actual launch admission](reasoning-budget-backend-admission.json) binds the frozen controller/protocol/model/template hashes and records the isolated probe start. Its controls, restoration and outcome remain to be observed; it does not alter or rescore the completed four-model cohort.
