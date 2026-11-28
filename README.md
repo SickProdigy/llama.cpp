@@ -914,3 +914,5 @@ No upstream issue, actor fork or PR exists on final authenticated readback.
 All81 requests stay below64,067 input tokens with no compression or length finish;
 the exact Gitea remote was supplied. This clean-start failure is independent of
 the older read-control cooldown coupling. Same-method cold Q4 remains pending.
+
+The [isolated matched reasoning-budget backend qualification](evaluations/2026-11-27-mimo-local-training/reasoning-common-pair-GPU-result.json) now passes with the private prefill patch: zero/32 budgets and genuine tool-result/history work at98k/all33GPU. The unpatched matched control reproduces the zero-budget defect. This is backend compatibility, not a fresh coding win; production defaults are unchanged.

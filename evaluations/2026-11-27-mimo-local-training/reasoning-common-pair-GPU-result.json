@@ -1,0 +1,222 @@
+{
+  "scope": "Matched isolated GPU backend qualification, not native Hermes/Gitea or coding quality",
+  "context": 98304,
+  "all_model_layers_on_GPU": 33,
+  "model_sha256": "ef96d05a2ddf2cbb450d1af1ac3860ec769d3575bafa70692ee5609bda3fad7d",
+  "CLI_reasoning_budget": -1,
+  "control_total_output_cap": 512,
+  "tool_reasoning_budget": 2048,
+  "tool_total_output_cap": 16384,
+  "variants": [
+    {
+      "variant": "q6-rb-control",
+      "protocol_sha256": "c5dbf805e2399c86dc3b422d68d011a7a297fa430bbbe277c9f5ad816bdfcfee",
+      "backend_image": "sha256:e1d08dcd7895272f4be3a733bae36357c525fa6573de18bc3d29bf583af2ad8a",
+      "controls": {
+        "passed": false,
+        "controls": [
+          {
+            "control": "unrestricted",
+            "requested_budget": -1,
+            "reasoning_characters": 871,
+            "retokenized_reasoning_tokens": 513,
+            "visible_content_nonempty": false,
+            "finish_reason": "length"
+          },
+          {
+            "control": "zero",
+            "requested_budget": 0,
+            "reasoning_characters": 871,
+            "retokenized_reasoning_tokens": 513,
+            "visible_content_nonempty": false,
+            "finish_reason": "length"
+          },
+          {
+            "control": "small",
+            "requested_budget": 32,
+            "reasoning_characters": 78,
+            "retokenized_reasoning_tokens": 32,
+            "visible_content_nonempty": true,
+            "finish_reason": "length"
+          }
+        ],
+        "checks": {
+          "unrestricted_exceeds_small_plus_tolerance": true,
+          "zero_has_no_reasoning": false,
+          "zero_has_visible_content": false,
+          "small_positive_within_declared_tolerance": true,
+          "small_has_visible_content": true
+        },
+        "retokenization_tolerance_tokens": 8,
+        "not_exact_internal_sampler_counter": true,
+        "raw_reasoning_private": true,
+        "math_answer_not_graded_as_model_quality": true,
+        "request_order_warms_cache_not_independent_throughput": true
+      },
+      "result": {
+        "layout": {
+          "context": 98304,
+          "gpu_layers": 99,
+          "ubatch": 64,
+          "template": "official_ggml_q8_reference",
+          "template_file": true,
+          "synthetic_targets": []
+        },
+        "resource_probes_completed": false,
+        "error": "AssertionError: Reasoning cap enforcement remains unqualified; inspect recorded controls",
+        "no_model_quality_score": true,
+        "backend_state": {
+          "Status": "running",
+          "Running": true,
+          "Paused": false,
+          "Restarting": false,
+          "OOMKilled": false,
+          "Dead": false,
+          "Pid": 2795127,
+          "ExitCode": 0,
+          "Error": "",
+          "StartedAt": "2026-11-28T22:11:35.932406392Z",
+          "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "GPU_OOM_log_marker": false,
+        "retry_next_GPU_layout": false
+      },
+      "preservation": {
+        "passed": true,
+        "epoch": 1795904049.253994,
+        "original23_models_unchanged": true,
+        "owner_profile_hashes_unchanged": true,
+        "owner_source_and_pending_work_unchanged": true,
+        "runtime_ids_images_config_running_unchanged": true,
+        "full_Codex_state_unchanged": true,
+        "original_alias_context_restored": true,
+        "registered_stage_complete_not_quality_verdict": true,
+        "resource_probes_completed": false,
+        "source_baselines": [
+          "baseline-before-q6-rb-control-resource",
+          "baseline-after-q6-rb-control-resource"
+        ]
+      },
+      "cleanup": {
+        "passed": true,
+        "named_stage_volume_preserved": true,
+        "no_live_study_containers": true
+      },
+      "resources": {
+        "peak_aggregate_cgroup_GiB": 6.573589324951172,
+        "peak_study_swap_bytes": 0,
+        "minimum_Docker_free_GiB": 109.18655014038086,
+        "minimum_model_free_GiB": 159.30370712280273,
+        "guard_triggered": false
+      }
+    },
+    {
+      "variant": "q6-rb-patched",
+      "protocol_sha256": "5287254d9b40dfc1564af54cd13fa05f8d719d0dbb3e28056766393df3dd1b32",
+      "backend_image": "sha256:0e1f933a1ef201b95bf118fa66aca3448ea6c53e53f331f6701871056c2b2b32",
+      "controls": {
+        "passed": true,
+        "controls": [
+          {
+            "control": "unrestricted",
+            "requested_budget": -1,
+            "reasoning_characters": 871,
+            "retokenized_reasoning_tokens": 513,
+            "visible_content_nonempty": false,
+            "finish_reason": "length"
+          },
+          {
+            "control": "zero",
+            "requested_budget": 0,
+            "reasoning_characters": 0,
+            "retokenized_reasoning_tokens": 0,
+            "visible_content_nonempty": true,
+            "finish_reason": "length"
+          },
+          {
+            "control": "small",
+            "requested_budget": 32,
+            "reasoning_characters": 78,
+            "retokenized_reasoning_tokens": 32,
+            "visible_content_nonempty": true,
+            "finish_reason": "length"
+          }
+        ],
+        "checks": {
+          "unrestricted_exceeds_small_plus_tolerance": true,
+          "zero_has_no_reasoning": true,
+          "zero_has_visible_content": true,
+          "small_positive_within_declared_tolerance": true,
+          "small_has_visible_content": true
+        },
+        "retokenization_tolerance_tokens": 8,
+        "not_exact_internal_sampler_counter": true,
+        "raw_reasoning_private": true,
+        "math_answer_not_graded_as_model_quality": true,
+        "request_order_warms_cache_not_independent_throughput": true
+      },
+      "result": {
+        "layout": {
+          "context": 98304,
+          "gpu_layers": 99,
+          "ubatch": 64,
+          "template": "official_ggml_q8_reference",
+          "template_file": true,
+          "synthetic_targets": []
+        },
+        "resource_probes_completed": true,
+        "tool_call_correct": true,
+        "no_agent_quality_claim": true
+      },
+      "preservation": {
+        "passed": true,
+        "epoch": 1795904260.389195,
+        "original23_models_unchanged": true,
+        "owner_profile_hashes_unchanged": true,
+        "owner_source_and_pending_work_unchanged": true,
+        "runtime_ids_images_config_running_unchanged": true,
+        "full_Codex_state_unchanged": true,
+        "original_alias_context_restored": true,
+        "registered_stage_complete_not_quality_verdict": true,
+        "resource_probes_completed": true,
+        "source_baselines": [
+          "baseline-before-q6-rb-patched-resource",
+          "baseline-after-q6-rb-patched-resource"
+        ]
+      },
+      "cleanup": {
+        "passed": true,
+        "named_stage_volume_preserved": true,
+        "no_live_study_containers": true
+      },
+      "resources": {
+        "peak_aggregate_cgroup_GiB": 6.545478820800781,
+        "peak_study_swap_bytes": 0,
+        "minimum_Docker_free_GiB": 109.13312530517578,
+        "minimum_model_free_GiB": 159.3007354736328,
+        "guard_triggered": false
+      },
+      "tool_call": {
+        "valid_tool_call": true,
+        "not_actual_MCP_routing": true
+      },
+      "tool_result_completion": {
+        "further_tool_calls": false,
+        "actual_assistant_answer_retained": true,
+        "no_fabricated_assistant_answer": true,
+        "not_agent_quality": true
+      },
+      "dependent_history": {
+        "expected": "tool-history-capacity-ok",
+        "content": "tool-history-capacity-ok",
+        "not_actual_MCP_or_coding_quality": true
+      }
+    }
+  ],
+  "patched_budget_and_tool_history_gate_passed": true,
+  "raw_reasoning_published": false,
+  "production_defaults_changed": false,
+  "useful_pretrained_training_started": false,
+  "no_retry_or_threshold_changes": true,
+  "quality_comparison_requires_fresh_tasks": true
+}

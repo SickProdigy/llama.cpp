@@ -96,3 +96,45 @@ Both components use the same local GCC13.3compiler, flags and object/archive inp
 [CPU qualification against the actual rebuilt shared libraries](reasoning-common-pair-cpu-qualification.json) verifies dynamic-loader selection: the control reproduces the zero-prefill defect, the patched library fixes it, and the original12sampler/UTF-8 tests pass both. This is still not GPU or model qualification.
 
 The [two GPU stages are registered prospectively](reasoning-common-pair-GPU-prospective.json). Control runs first and must reproduce the zero-budget negative while retaining a binding positive32cap; it must restore and pass strict preservation/cleanup before the patched stage can launch. The patched stage keeps the exact original prompt, seed, budgets,512total controls and8token retokenization tolerance, then must complete genuine2,048budget tool/result/history checks. Neither stage may retry or relax the failed gate. No coding or training score is assigned.
+
+
+## Matched GPU qualification completed: patch passes
+
+The [matched GPU results](reasoning-common-pair-GPU-result.json) reproduce the
+zero-budget failure in the rebuilt unpatched control and fix it in the isolated
+patched server. Both use identical MiMo Q6 weights, reference template, seed,
+sampler, 98,304 context and all 33 model layers on GPU. The same registered
+controls run once in the same order; no prompt or threshold changes occur.
+
+| Variant | Unrestricted reasoning tokens | Zero-budget reasoning tokens | 32-budget reasoning tokens | Tool/result/history |
+| --- | ---: | ---: | ---: | --- |
+| Matched unpatched | 513 | 513 | 32 | Skipped after failed gate |
+| Matched patched | 513 | 0 | 32 | Passed |
+
+These are retokenized reasoning-text counts, not exact internal generation
+counters. All three short arithmetic controls finish at their 512 total-output
+cap; visible output is present for patched zero/32, but answer correctness and
+completion are not qualified. The unchanged unrestricted output also reaches
+that cap. No coding score or independent throughput comparison is assigned.
+
+The patched server then makes the correct lookup call, receives its actual tool
+result, produces an actual assistant answer, and answers the dependent history
+check exactly under a 2,048 reasoning budget and 16,384 total cap. This is a
+backend tool-schema/history compatibility probe, not actual MCP routing or a
+native Hermes contribution. It does not demonstrate better code or eliminate
+repetition on a long task.
+
+Both stages restore the original runtime and pass strict all-23-model,
+profile/owner, runtime identity/configuration and full Hermes-Codex preservation.
+Exact owned cleanup passes, the useful named staging volume is retained, study
+swap remains zero, and 100 GiB storage reserves hold. Production images,
+profiles and the Vibe default are unchanged. Raw reasoning remains private and
+excluded from training.
+
+The next quality experiment can now test per-request main reasoning limits on
+fresh tasks. It must keep the server global budget unrestricted, explicitly set
+compression reasoning to -1, preserve total-output/context settings, and bind
+new task baselines, meaningful regressions, behavioral checks and remote-byte
+readback before actor execution. The completed Announcer cases are development
+evidence and must not be reused as unseen quality tests. No useful pretrained
+training has started; hardware qualification remains required.
