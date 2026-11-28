@@ -608,7 +608,7 @@
   ],
   "coding_seconds": 3771.551659294957,
   "launch_until_original_runtime_restored_seconds": 3995.3432652950287,
-  "completed_backend_requests": 63,
+  "completed_backend_requests": 62,
   "retained_native_compression_transitions": 1,
   "backend_response_seconds": 3672.88165640831,
   "maximum_actual_prompt_tokens": 83183,
@@ -715,6 +715,8 @@
     "documentation": "Describes the job-level guard but does not implement or document the requested live-switch behavior.",
     "final_followup": "No edits or new publication. Native console explicitly reports repetition detected and partial response discarded; exit 1, no external timeout.",
     "request63": "Transport ended with BrokenPipeError, no usage or finish reason; token exhaustion is not established.",
-    "request_count_correction": "63 metric receipts, including the interrupted transport. The collector field completed_backend_requests is a receipt count, not 63 successful responses."
-  }
+    "request_count_correction": "63 request/metric receipts include62 responses with usage and finish reasons and1 interrupted transport. Original private collection is preserved; corrected public counts follow backend-receipt-accounting.json."
+  },
+  "backend_metrics_receipts": 63,
+  "backend_transport_error_receipts": 1
 }

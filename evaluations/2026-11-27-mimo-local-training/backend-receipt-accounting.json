@@ -1,0 +1,24 @@
+{
+  "scope": "Post-run telemetry accounting only, no model replay or live controller changes",
+  "completed_definition": "Usage and nonempty finish reasons recorded, with no transport_error or backend_http_status. A completion is not a correct answer.",
+  "candidates": {
+    "mimo-q6-ann": {
+      "request_receipts": 63,
+      "metric_receipts": 63,
+      "usage_and_finish_without_transport_or_HTTP_error": 62,
+      "transport_error_receipts": 1,
+      "HTTP_error_receipts": 0,
+      "metric_files_manifest_sha256": "44867758242b4f2ca63ff2e6f08c04eda0b74a05f84373a01ccf0cc711cd8c17"
+    },
+    "mimo-q8-ann": {
+      "request_receipts": 122,
+      "metric_receipts": 122,
+      "usage_and_finish_without_transport_or_HTTP_error": 121,
+      "transport_error_receipts": 1,
+      "HTTP_error_receipts": 0,
+      "metric_files_manifest_sha256": "12497f053f2f6788bcf8d9d26c15b1ce113484394ca743ee1eb7484dd784f8d7"
+    }
+  },
+  "original_private_collection_preserved": true,
+  "future_collector_sha256": "da5722d116955423f2ec942fad76714dc2f1718bbe1e90cd5a5a478041bef15b"
+}
