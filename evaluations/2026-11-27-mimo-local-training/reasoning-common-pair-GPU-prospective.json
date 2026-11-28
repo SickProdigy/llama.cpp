@@ -1,0 +1,26 @@
+{
+  "prepared_before_GPU_calls": true,
+  "stages": [
+    {
+      "variant": "control",
+      "key": "q6-rb-control",
+      "backend_image": "sha256:e1d08dcd7895272f4be3a733bae36357c525fa6573de18bc3d29bf583af2ad8a",
+      "controller_sha256": "7994347818f5bfa6f465db353a51cb9d88ee56692a55e05e402ee7a1bf07934e",
+      "launcher_sha256": "c130afb7665d9459e4c5010b6a499cde70725d68897ed8d1bad3f7a6c8f790cb",
+      "protocol_sha256_before_admission_freeze": "9ac8655f188e301f1a36cef3d8caeedda6e3f18d713176ec6463daad83d2f01d"
+    },
+    {
+      "variant": "patched",
+      "key": "q6-rb-patched",
+      "backend_image": "sha256:0e1f933a1ef201b95bf118fa66aca3448ea6c53e53f331f6701871056c2b2b32",
+      "controller_sha256": "8d13d62550c4ce043c67bd837f26611c8405f97fbeba66e2b1c78b18e469e237",
+      "launcher_sha256": "163eded540a723a2ae3f3ae54f8745f43082079586ea9d3889f0be7bb3530183",
+      "protocol_sha256_before_admission_freeze": "325025035491abd4f34a087c3d3fb54880ebd908a57be9a94bedf28d5e376c88"
+    }
+  ],
+  "source_and_sampler_patch_only_between_matched_components": true,
+  "unchanged_control_prompt_budgets_and_tolerance": true,
+  "control_must_restore_and_cleanup_before_patched_GPU_launch": true,
+  "all23models_100GiB_reserves_original_default_and_Codex_preserved": true,
+  "not_model_quality_or_training": true
+}

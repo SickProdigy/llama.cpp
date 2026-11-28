@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "scope": "Matched common-library image builds and CPU/no-GPU command admission only",
+  "source_revision": "abca6920035ed77c1d80eaf23d066e9d3a7c5b23",
+  "baseline_image_id": "sha256:fee4289628e7ba09f6fbf62d6ce4325aebb2531ffde2154d41276fe4acc58da3",
+  "component_compiler_version": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "compiler_comparison_scope": "Matched control and patch use the same local compiler/objects; not asserted identical to the official image build toolchain",
+  "patch_sha256": "bb8d89c728c50c0ee95d6e056adc62739b6827919402fb4416e53b6651f9fefa",
+  "flags_make_sha256": "68b22b02d4cfcf8b9022e790b33a6c9135b5a29c7fd36e20d88d2265a9a7265e",
+  "original_link_recipe_sha256": "a57ea97f8e6f0465832dc10a4a35552877e64fb41d7f420342557ecef50322b0",
+  "object_input_manifest_sha256": "800b3f432573488369d29c01bd04d8a771928d1fafa2bbedc9bd67e0d9b35627",
+  "builder_source_sha256": "8161d45b875698069a6eeea2b9d309eaaa98f7db3387d4a5dd56495f9534491a",
+  "variants": {
+    "control": {
+      "image_id": "sha256:e1d08dcd7895272f4be3a733bae36357c525fa6573de18bc3d29bf583af2ad8a",
+      "common_library_sha256": "bb836506f0ed598ce81def792f95a35522780e4e682409f5d05fd901c6e8cce5",
+      "library_needed": [
+        "libllama.so.1",
+        "libssl.so.3",
+        "libcrypto.so.3",
+        "libggml.so.1",
+        "libggml-base.so.1",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "all_other_app_files_identical": true,
+      "changed_app_paths": [
+        "/app/libllama-common.so",
+        "/app/libllama-common.so.1",
+        "/app/libllama-common.so.1.0.0"
+      ],
+      "base_image_layers_preserved": true,
+      "version_command_passed_without_GPU": true
+    },
+    "patched": {
+      "image_id": "sha256:0e1f933a1ef201b95bf118fa66aca3448ea6c53e53f331f6701871056c2b2b32",
+      "common_library_sha256": "ac190753a5a65f3540b297bb93ac625ce70f3fd939de7f8e983e7f39e7610dd8",
+      "library_needed": [
+        "libllama.so.1",
+        "libssl.so.3",
+        "libcrypto.so.3",
+        "libggml.so.1",
+        "libggml-base.so.1",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "all_other_app_files_identical": true,
+      "changed_app_paths": [
+        "/app/libllama-common.so",
+        "/app/libllama-common.so.1",
+        "/app/libllama-common.so.1.0.0"
+      ],
+      "base_image_layers_preserved": true,
+      "version_command_passed_without_GPU": true
+    }
+  },
+  "all23model_metadata_and_full_runtime_unchanged": true,
+  "original_image_tag_unchanged": true,
+  "free_GiB_before": {
+    "/config": 109.2065315246582,
+    "/media/prodigy/Coding-Programming/Repos/hermes-tool-training/artifacts/runtime-common-b12723-prefill-pair-20261128": 891.1927490234375,
+    "/media/prodigy/Coding-Programming/docker-containers2/llama.cpp/models": 159.30688095092773
+  },
+  "free_GiB_after": {
+    "/config": 109.20433807373047,
+    "/media/prodigy/Coding-Programming/Repos/hermes-tool-training/artifacts/runtime-common-b12723-prefill-pair-20261128": 891.1792449951172,
+    "/media/prodigy/Coding-Programming/docker-containers2/llama.cpp/models": 159.3068733215332
+  },
+  "GPU_compatibility_or_model_quality_qualified": false
+}

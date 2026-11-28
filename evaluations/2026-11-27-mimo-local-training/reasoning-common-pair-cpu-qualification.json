@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "scope": "Matched rebuilt shared common libraries; control reproduces bug, patched library fixes same regression; original sampler/UTF8 suite passes both",
+  "cases": [
+    {
+      "variant": "control",
+      "image_id": "sha256:e1d08dcd7895272f4be3a733bae36357c525fa6573de18bc3d29bf583af2ad8a",
+      "common_library_sha256": "bb836506f0ed598ce81def792f95a35522780e4e682409f5d05fd901c6e8cce5",
+      "dynamic_loader_verified_exact_rebuilt_library": true,
+      "results": [
+        {
+          "case": "prefill",
+          "exit": 1,
+          "result": {
+            "after_start": 2,
+            "after_prefill_newline": 4,
+            "finite_candidates": 199,
+            "expected_forced_end_token": 101,
+            "end_match_recorded_after_newline": false,
+            "zero_prefill_forces_end": false,
+            "already_closed_prompt_control_passed": true
+          }
+        },
+        {
+          "case": "existing-suite",
+          "exit": 0,
+          "result": {
+            "original12tests_passed": true,
+            "UTF8_passed": true
+          }
+        }
+      ]
+    },
+    {
+      "variant": "patched",
+      "image_id": "sha256:0e1f933a1ef201b95bf118fa66aca3448ea6c53e53f331f6701871056c2b2b32",
+      "common_library_sha256": "ac190753a5a65f3540b297bb93ac625ce70f3fd939de7f8e983e7f39e7610dd8",
+      "dynamic_loader_verified_exact_rebuilt_library": true,
+      "results": [
+        {
+          "case": "prefill",
+          "exit": 0,
+          "result": {
+            "after_start": 2,
+            "after_prefill_newline": 2,
+            "finite_candidates": 1,
+            "expected_forced_end_token": 101,
+            "end_match_recorded_after_newline": false,
+            "zero_prefill_forces_end": true,
+            "already_closed_prompt_control_passed": true
+          }
+        },
+        {
+          "case": "existing-suite",
+          "exit": 0,
+          "result": {
+            "original12tests_passed": true,
+            "UTF8_passed": true
+          }
+        }
+      ]
+    }
+  ],
+  "no_GPU_or_model_calls": true,
+  "production_unchanged": true,
+  "GPU_compatibility_unproven": true
+}
