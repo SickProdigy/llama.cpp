@@ -303,3 +303,7 @@ The model must repair stale/canceled queued sends, document the behavior, then h
 ## Matched Q6 native comparison live
 
 The same-publisher Q6 now runs the same fresh task sequence with matching reference template, sampler/seed,98k allocation,16kmain/8kaux limits and32tool/role/public-number surface. Actual first-request verification passes. The [qualified timeout-reporting amendment](timeout-reporting-amendment.json) preserves actor inputs and grader functions, while recording interrupted native state truthfully rather than requiring a missing CLI handle. No Q6 quality result is available yet. [Registered Q6 admission](fresh-announcer-q6-native-admission.json). The source-only [bounded-reasoning follow-up](reasoning-budget-follow-up.md) remains separate and unapplied.
+
+## Completed matched Q6 Announcer result
+
+[Q6 fails the full workflow](native-mimo-q6-fresh-announcer.md):62.86 coding minutes, correct fork/issue/two commits/PR,9/10 initial and9/12 final runtime checks. Final follow-up stops for explicitly detected repetition without edits. Both Q6 and Q8 miss individual callback authority; no precision winner or production switch. Strict23-model/runtime preservation and cleanup pass. Vibe Q4 admission is next.
