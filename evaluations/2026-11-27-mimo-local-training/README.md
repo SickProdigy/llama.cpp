@@ -315,3 +315,7 @@ The retained VibeForged Q4 now runs the same reserved three-phase Announcer sequ
 ## Completed fresh Vibe Q4 Announcer result
 
 [Vibe fails the full workflow](native-vibe-q4-fresh-announcer.md):62.83coding minutes; initial/docs5/10, final local4/12 with a preview regression and two original-suite failures. Correct docs-phase issue/fork/commit/PR is verified, but final changes are unpublished. Native final hits the iteration limit, with no outer timeout. All23models/owner/runtime/Codex preserved and exact cleanup passes. Mellum Thinking CPU admissions follow; no reliable new default selected.
+
+## Fresh Mellum Thinking native comparison started
+
+Mellum Thinking has passed actual native/forge/cap admissions and its first scored HTTP request is verified:98k context,16kmain/8kaux,thinking enabled,32tools and correct authenticated upstream/personal-fork roles. It retains its declared publisher sampler. [Admission receipt](fresh-announcer-mellum-native-admission.json). The [actual first-request tool schemas match across all four candidates](fresh-announcer-actual-schema-parity.json); this establishes interface parity, not a quality result. No Mellum fresh-family verdict yet.

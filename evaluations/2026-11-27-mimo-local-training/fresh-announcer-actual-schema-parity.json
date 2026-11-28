@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "Actual first main HTTP requests in all4native trials; same normalized full tool schemas, not model correctness",
+  "canonicalization": "UTF8 json.dumps(tools,sort_keys=True,separators=(comma,colon))",
+  "candidates": [
+    {
+      "candidate": "mimo-q8-ann",
+      "tool_count": 32,
+      "canonical_tool_schema_sha256": "d96466e27b77f1ca41a7aedf5755b1ea6bfdc5dc24ce10552ade058d69f78c31",
+      "first_request_file_sha256": "39693baaa19fd11c25bb0ae64ea50e78b6e72ef9f4474137001d677ef10a149f"
+    },
+    {
+      "candidate": "mimo-q6-ann",
+      "tool_count": 32,
+      "canonical_tool_schema_sha256": "d96466e27b77f1ca41a7aedf5755b1ea6bfdc5dc24ce10552ade058d69f78c31",
+      "first_request_file_sha256": "3362e47e0a05299a2490218d99ea259f2158d3f16a554600aaa8b5b61e03f54f"
+    },
+    {
+      "candidate": "vibe-q4-ann",
+      "tool_count": 32,
+      "canonical_tool_schema_sha256": "d96466e27b77f1ca41a7aedf5755b1ea6bfdc5dc24ce10552ade058d69f78c31",
+      "first_request_file_sha256": "e70eb5fd2e93c5a48381094b95a2e3f3247ed6f87f9f9da26e3e1a92f0d43051"
+    },
+    {
+      "candidate": "mellum-th-ann",
+      "tool_count": 32,
+      "canonical_tool_schema_sha256": "d96466e27b77f1ca41a7aedf5755b1ea6bfdc5dc24ce10552ade058d69f78c31",
+      "first_request_file_sha256": "f56fc0dac188308eee77343343abd576023b22e9438716d0cc4034dc1381d1f0"
+    }
+  ],
+  "no_model_calls_or_actor_feedback": true
+}
