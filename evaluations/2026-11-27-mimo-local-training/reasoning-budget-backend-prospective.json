@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "prepared_only_no_model_calls": true,
+  "lifecycle_helpers_AST_identical": [
+    "save",
+    "event",
+    "docker",
+    "inspect",
+    "state",
+    "http",
+    "ready",
+    "host_memory",
+    "monitor",
+    "measure",
+    "call",
+    "stop_model",
+    "guard"
+  ],
+  "old_controller_sha256": "5e1239d6bb3fec72e030482dc02dc814fe22d618d46eeabdb2825314fde0373e",
+  "new_controller_sha256": "9aabbe9a8da835072d94b1a75d8dc7e48d6d2dac68e025b955da9ba3f5e45ecd",
+  "new_launcher_sha256": "503f150781cc364bd24670adff53cb7a213eb2b6a7d3d6cc084c86f2c3d841d7",
+  "protocol_sha256_before_admission_freeze": "0ad7ec87463fc49c2b0d68f6b322c432ac8e689a6cf5c7fcac108b36cb0c9f3b",
+  "reasoning_controls": {
+    "prompt": "Find the smallest positive integer n such that n mod 97 = 23, n mod 89 = 51, and n mod 83 = 17. Give the integer and verify all three residues.",
+    "budgets_in_order": [
+      -1,
+      0,
+      32
+    ],
+    "total_output_cap": 512,
+    "retokenization_tolerance_tokens": 8,
+    "scope": "Retokenized reasoning is not the exact internal sampler counter; prove a binding positive cap against same-prompt unrestricted and zero controls. Arithmetic correctness is not a quality score.",
+    "tool_history_reasoning_budget_tokens": 2048,
+    "tool_history_total_output_cap": 16384,
+    "same_prompt_seed_for_controls": 20261127,
+    "no_retries_or_adaptive_prompt_change": true
+  },
+  "backend_global_budget_explicitly_unrestricted": true
+}
