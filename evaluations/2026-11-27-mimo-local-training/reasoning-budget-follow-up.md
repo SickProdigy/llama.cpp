@@ -65,7 +65,7 @@ The diagnostic confirms a real inheritance hazard: omitting the auxiliary overri
 
 This qualifies request-field transport only. It does not prove that llama.cpp enforces the cap with the selected template, preserves genuine tool/result/history behavior under a cap, improves speed, or fixes coding correctness. Those require the separately registered backend qualification and fresh behavioral comparisons. Existing scored trajectories and owner profiles remain unchanged.
 
-## Backend probe registered and started
+## Backend probe registered and completed
 
 The [prospective backend check](reasoning-budget-backend-prospective.json) uses the pinned MiMo Q6 weights, reference template,98k allocation and all33GPU layers. Its lifecycle helper functions are AST-identical to the previously used capacity controller; new code adds three declared reasoning controls and then actual tool-call/result/history checks under a2,048budget. Controls use the same arithmetic prompt/seed, budgets-1/0/32 and a512total cap. The positive-cap observation allows8retokenization tokens of tolerance and explicitly does not claim access to the exact internal sampler counter. The arithmetic answer is not a coding-quality score.
 
@@ -73,4 +73,16 @@ The pinned backend maps request budget-1 to its CLI fallback. Therefore this pro
 
 Before loading, the launcher requires all four completed comparisons' preservation/cleanup receipts, an idle owner inference slot, a fresh23-model/profile/owner/Codex baseline, exact model SHA and100GiB reserves. It freezes all admission/source hashes before the first model call. A durable postflight verifies restoration and removes only owned containers/volumes. There are no actor or forge calls, model downloads, prompt retries or production-profile edits.
 
-The [actual launch admission](reasoning-budget-backend-admission.json) binds the frozen controller/protocol/model/template hashes and records the isolated probe start. Its controls, restoration and outcome remain to be observed; it does not alter or rescore the completed four-model cohort.
+The [actual launch admission](reasoning-budget-backend-admission.json) binds the frozen controller/protocol/model/template hashes and records the isolated probe start. Its completed outcome is recorded below; it does not alter or rescore the completed four-model cohort.
+
+## Backend gate failed; sampler prefill defect reproduced on CPU
+
+The [registered GPU probe](reasoning-budget-backend-result.json) stops at the declared gate. Unrestricted and zero requests generate byte-identical reasoning, retokenized to513tokens, with no visible answer before the512total cap. The32budget produces32retokenized reasoning tokens and visible content, but the overall response still reaches its total cap. Retokenization includes text-formatting effects and is not the internal generation counter. This is partial positive-cap evidence, not a completed qualification or an answer-quality result. Tool/result/history probes are skipped; no thresholds or prompts are changed and the trial is not restarted.
+
+Strict23-model/owner/runtime/full-Codex preservation,100GiB reserves, restoration and exact cleanup pass. Raw reasoning stays private and out of training. Completed native comparisons used unrestricted reasoning, so this zero-budget defect does not explain away or change their code scores.
+
+A [standalone CPU diagnostic](probes/reasoning_budget_prefill.cpp) linked to the unmodified pinned libraries [reproduces the missing case](reasoning-budget-prefill-cpu-reproduction.json): after the thinking-start token, a prefill newline advances FORCING to DONE even though no closing tag matched, leaving199logits available instead of forcing one end token. The existing12sampler tests and UTF-8 checks pass on that same original build. An already-closed-prompt control passes in the diagnostic.
+
+The [private experimental patch](probes/reasoning-budget-prefill.patch) only advances forced-sequence progress when the accepted token matches the next forced token, resetting progress on a mismatch. A separately compiled patched object [passes the new regression, already-closed control and all existing sampler/UTF-8 tests](reasoning-budget-prefill-cpu-patch-check.json). The executable defines the patched factory directly; the pinned source checkout/shared libraries remain unmodified. No upstream submission is made.
+
+This CPU result does not qualify a patched GPU server or2,048budget tool history. Before a fresh agent comparison, build a separate test image with the same pinned source/toolchain plus the recorded patch, preserve the original image/default, rerun the unchanged cap controls, then complete genuine tool/result/history checks. Any later model-quality comparison still needs fresh tasks and the full existing correctness/publication bar.

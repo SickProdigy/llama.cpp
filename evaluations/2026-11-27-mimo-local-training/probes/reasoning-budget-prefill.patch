@@ -1,0 +1,16 @@
+--- a/common/reasoning-budget.cpp
++++ b/common/reasoning-budget.cpp
+@@ -139,7 +139,12 @@
+         {
+             // track the end sequence within forced_tokens so it is also reported on DONE
+             const int32_t match = ctx->end_matcher.advance(token);
+-            ctx->force_pos++;
++            // Prefill tokens may not have been selected by this sampler.
++            if (ctx->force_pos < ctx->forced_tokens.size() && token == ctx->forced_tokens[ctx->force_pos]) {
++                ctx->force_pos++;
++            } else {
++                ctx->force_pos = 0;
++            }
+             // an end tag that is already in the prompt (e.g. "<think></think>") also ends forcing
+             if (match >= 0 || ctx->force_pos >= ctx->forced_tokens.size()) {
+                 ctx->state = REASONING_BUDGET_DONE;

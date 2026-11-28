@@ -1,0 +1,26 @@
+{
+  "reproduced": true,
+  "epoch": 1795903048.0004206,
+  "source_revision": "abca6920035ed77c1d80eaf23d066e9d3a7c5b23",
+  "source_checkout_unmodified": true,
+  "probe_source_sha256": "553d7553f2ea51315f37a0bdf5408b7019096acfd3bbbc2acbe1c0784ba02a65",
+  "probe_binary_sha256": "cf5e06874674f0c08f42c689285a91a0a7105f2ba8108a05246803b6db3cb75f",
+  "common_reasoning_source_sha256": "d012b30bff4543084dad6bc065d17176a77e79b90a59311cda1f4115923d0615",
+  "original_CPU_test_suite_exit": 0,
+  "original_suite_reports_12_tests_and_UTF8_passed": true,
+  "standalone_regression_exit": 1,
+  "standalone_result": {
+    "after_start": 2,
+    "after_prefill_newline": 4,
+    "finite_candidates": 199,
+    "expected_forced_end_token": 101,
+    "end_match_recorded_after_newline": false,
+    "zero_prefill_forces_end": false,
+    "already_closed_prompt_control_passed": true
+  },
+  "root_cause": "FORCING accepts an unrelated prefill newline as progress through the one-token forced end sequence, reaches DONE without matching the closing tag, and leaves all logits available.",
+  "weights_loaded": false,
+  "GPU_calls": 0,
+  "production_changes": false,
+  "upstream_submission": false
+}

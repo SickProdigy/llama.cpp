@@ -329,3 +329,7 @@ The [compact fresh Announcer comparison](fresh-announcer-comparison.md) consolid
 ## Main reasoning-budget transport qualification
 
 The [native main/compression HTTP serialization check](reasoning-budget-main-aux-wire.json) passes without inference calls. A main2048budget leaks into compression unless its budget is explicitly-1; with that override, the intended2048/-1reasoning budgets and16k/8koutput caps are preserved. This is transport evidence only, not backend enforcement or a model-quality win. [Next qualification scope](reasoning-budget-follow-up.md#maincompression-serialization-qualification-passed).
+
+## Reasoning-cap backend gate: failed, CPU cause reproduced
+
+The [declared backend probe](reasoning-budget-backend-result.json) shows a binding32-token cap but fails zero-budget behavior, so tool/history checks are skipped. Services/all23models/Codex/reserves are preserved and exact cleanup passes. The cause is independently reproduced in the pinned CPU sampler: a prefill newline prematurely completes the forced closing sequence. A private patched object passes the new regression and existing sampler/UTF-8 tests; no serving image/profile is changed. [Scope, evidence and next gate](reasoning-budget-follow-up.md#backend-gate-failed-sampler-prefill-defect-reproduced-on-cpu).

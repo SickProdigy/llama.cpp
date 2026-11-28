@@ -1,0 +1,175 @@
+{
+  "classification": "Failed declared backend-cap qualification; positive32control binds, zero control fails; no native quality claim",
+  "passed": false,
+  "protocol_sha256": "2ce66d41cc85658d2e27d078f9d1ce8197a4cc1687d8215482a39d5fa79cab7c",
+  "controls": {
+    "passed": false,
+    "controls": [
+      {
+        "control": "unrestricted",
+        "requested_budget": -1,
+        "reasoning_characters": 871,
+        "retokenized_reasoning_tokens": 513,
+        "visible_content_nonempty": false,
+        "finish_reason": "length"
+      },
+      {
+        "control": "zero",
+        "requested_budget": 0,
+        "reasoning_characters": 871,
+        "retokenized_reasoning_tokens": 513,
+        "visible_content_nonempty": false,
+        "finish_reason": "length"
+      },
+      {
+        "control": "small",
+        "requested_budget": 32,
+        "reasoning_characters": 78,
+        "retokenized_reasoning_tokens": 32,
+        "visible_content_nonempty": true,
+        "finish_reason": "length"
+      }
+    ],
+    "checks": {
+      "unrestricted_exceeds_small_plus_tolerance": true,
+      "zero_has_no_reasoning": false,
+      "zero_has_visible_content": false,
+      "small_positive_within_declared_tolerance": true,
+      "small_has_visible_content": true
+    },
+    "retokenization_tolerance_tokens": 8,
+    "not_exact_internal_sampler_counter": true,
+    "raw_reasoning_private": true,
+    "math_answer_not_graded_as_model_quality": true,
+    "request_order_warms_cache_not_independent_throughput": true
+  },
+  "responses_metadata_only": {
+    "unrestricted": {
+      "reasoning_sha256": "be9e283ba4c70c2748522c944908d647f919fbe5074759a193247ff7302bf0c3",
+      "capture": {
+        "body_complete": true,
+        "seconds": 28.568757298053242,
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 57,
+          "total_tokens": 569,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reason": "length",
+        "response_sha256": "151c7a929d075a1810d221d26eae4b5a7a580e3b1fee61f566e803fabb4f629d",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 57,
+          "prompt_ms": 10684.163,
+          "prompt_per_token_ms": 187.44145614035088,
+          "prompt_per_second": 5.334999101005853,
+          "predicted_n": 512,
+          "predicted_ms": 17882.104,
+          "predicted_per_token_ms": 34.99433268101761,
+          "predicted_per_second": 28.576055703512296
+        }
+      }
+    },
+    "zero": {
+      "reasoning_sha256": "be9e283ba4c70c2748522c944908d647f919fbe5074759a193247ff7302bf0c3",
+      "capture": {
+        "body_complete": true,
+        "seconds": 17.513564714987297,
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 57,
+          "total_tokens": 569,
+          "prompt_tokens_details": {
+            "cached_tokens": 53
+          }
+        },
+        "finish_reason": "length",
+        "response_sha256": "dc5a16d7c63720741ba33d14d62551e871380201078845fbcd297fe3ec18ca35",
+        "timings": {
+          "cache_n": 53,
+          "prompt_n": 4,
+          "prompt_ms": 78.32,
+          "prompt_per_token_ms": 19.58,
+          "prompt_per_second": 51.07252298263535,
+          "predicted_n": 512,
+          "predicted_ms": 16188.123,
+          "predicted_per_token_ms": 31.679301369863012,
+          "predicted_per_second": 31.566352689561352
+        }
+      }
+    },
+    "small": {
+      "reasoning_sha256": "7b99e4524f6daec574b966beff0c530b664dade5e9400ce0fa8490b83c84ea54",
+      "capture": {
+        "body_complete": true,
+        "seconds": 16.368933003977872,
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 57,
+          "total_tokens": 569,
+          "prompt_tokens_details": {
+            "cached_tokens": 53
+          }
+        },
+        "finish_reason": "length",
+        "response_sha256": "cb913ebf2c5b0fb44c923cef9227cd7379e8be118d0a426f81c29635233ea73c",
+        "timings": {
+          "cache_n": 53,
+          "prompt_n": 4,
+          "prompt_ms": 83.755,
+          "prompt_per_token_ms": 20.93875,
+          "prompt_per_second": 47.75834278550535,
+          "predicted_n": 512,
+          "predicted_ms": 16279.783,
+          "predicted_per_token_ms": 31.858675146771038,
+          "predicted_per_second": 31.388624774666837
+        }
+      }
+    }
+  },
+  "zero_and_unrestricted_reasoning_identical": true,
+  "tool_result_history_probes_executed": false,
+  "reason_skipped": "Declared cap-control gate failed; no retries, new prompts or shifted thresholds",
+  "launch_to_original_runtime_restored_seconds": 191.63381910324097,
+  "resources": {
+    "GPU_peak_MiB": 8350,
+    "aggregate_cgroup_peak_GiB": 6.531833648681641,
+    "study_swap_peak_bytes": 0,
+    "minimum_free_GiB": {
+      "docker_root_free_bytes": 109.15959548950195,
+      "model_disk_free_bytes": 159.30412673950195
+    },
+    "guard_triggered": false
+  },
+  "preservation": {
+    "passed": true,
+    "epoch": 1795902717.2625048,
+    "original23_models_unchanged": true,
+    "owner_profile_hashes_unchanged": true,
+    "owner_source_and_pending_work_unchanged": true,
+    "runtime_ids_images_config_running_unchanged": true,
+    "full_Codex_state_unchanged": true,
+    "original_alias_context_restored": true,
+    "registered_stage_complete_not_quality_verdict": true,
+    "resource_probes_completed": false,
+    "source_baselines": [
+      "baseline-before-mimo-q6-rbudget-resource",
+      "baseline-after-mimo-q6-rbudget-resource"
+    ]
+  },
+  "cleanup": {
+    "passed": true,
+    "epoch": 1795902717.4559295,
+    "removed_exact_supervisor_id": "009d159b7b5f533835c8cdd9f3313745d7e3f87aa51ce1467bf914be84a9bfdf",
+    "removed_only_task_anonymous_volumes": [
+      "34e87cadad8bff707dfeef98a942f34e1d2f5d65d00f378c149f709eab7efb77"
+    ],
+    "named_stage_volume_preserved": true,
+    "no_live_study_containers": true
+  },
+  "raw_reasoning_public": false,
+  "training_data_added": false,
+  "production_image_or_profile_changed": false
+}

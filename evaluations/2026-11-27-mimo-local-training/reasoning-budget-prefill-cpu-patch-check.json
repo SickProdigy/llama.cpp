@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "scope": "Private patched CPU object linked ahead of unchanged pinned shared libraries; not a rebuilt or deployed GPU backend",
+  "source_revision": "abca6920035ed77c1d80eaf23d066e9d3a7c5b23",
+  "original_source_unchanged": true,
+  "patch_sha256": "bb8d89c728c50c0ee95d6e056adc62739b6827919402fb4416e53b6651f9fefa",
+  "patched_source_sha256": "058c3aec44598fe4b170d78b0775ef3d372766217e771c46151dd6cc9b2a5ee3",
+  "patched_object_sha256": "fffdedd7c97ea3320c240257ea0791dafd32b95dafd7e6b9d6331bad70fd99e8",
+  "actual_executable_defines_patched_factory": true,
+  "results": [
+    {
+      "case": "prefill-regression",
+      "exit_code": 0,
+      "stdout": {
+        "after_start": 2,
+        "after_prefill_newline": 2,
+        "finite_candidates": 1,
+        "expected_forced_end_token": 101,
+        "end_match_recorded_after_newline": false,
+        "zero_prefill_forces_end": true,
+        "already_closed_prompt_control_passed": true
+      }
+    },
+    {
+      "case": "original-suite",
+      "exit_code": 0,
+      "stdout": {
+        "original_12_tests_passed": true,
+        "UTF8_suite_passed": true
+      }
+    }
+  ],
+  "GPU_or_model_calls": 0,
+  "production_changes": false,
+  "upstream_submission": false,
+  "backend_and_model_qualification_still_required": true
+}
