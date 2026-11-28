@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "epoch": 1795905912.6462045,
+  "scope": "Readonly pristine input comparison during live unrestricted trial; no model or forge calls",
+  "normalized_full_config_sha256": "7006217146bf2c2fc201fc92a9321f9d17fe27b488de3bef66b4c1b3b8d641e4",
+  "identical_pristine_nonconfig_files": 1012,
+  "only_config_differences": "Arm-specific model alias/repo identity strings and explicit main reasoning budget (-1 versus2048)",
+  "compression_both_minus1": true,
+  "output_caps_both_main16384_aux8192": true,
+  "no_profile_mutations": true,
+  "not_model_quality": true
+}
