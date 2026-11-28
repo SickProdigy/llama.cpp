@@ -319,3 +319,5 @@ The retained VibeForged Q4 now runs the same reserved three-phase Announcer sequ
 ## Fresh Mellum Thinking native comparison started
 
 Mellum Thinking has passed actual native/forge/cap admissions and its first scored HTTP request is verified:98k context,16kmain/8kaux,thinking enabled,32tools and correct authenticated upstream/personal-fork roles. It retains its declared publisher sampler. [Admission receipt](fresh-announcer-mellum-native-admission.json). The [actual first-request tool schemas match across all four candidates](fresh-announcer-actual-schema-parity.json); this establishes interface parity, not a quality result. No Mellum fresh-family verdict yet.
+
+The [compact fresh Announcer comparison](fresh-announcer-comparison.md) consolidates the completed Q6/Q8/Vibe trajectories and keeps the running Mellum row unscored.
