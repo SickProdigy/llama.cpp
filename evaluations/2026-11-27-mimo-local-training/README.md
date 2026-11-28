@@ -1,5 +1,13 @@
 # MiMo 9B and local-workflow training — November 27
 
+## November 28 follow-up checkpoint
+
+The fresh [MiMo Q6 reasoning-budget comparison](autospam-reasoning-comparison-admission.json) is underway on a separate Auto Spam Ignore task. The [unrestricted arm has started](autospam-unrestricted-native-launch.json); no coding grade is available at this checkpoint. The 2,048-token main-budget arm requires verified restoration/preservation/cleanup of that control before it can start. Both keep compression and the global server budget unrestricted, with identical weights, template, sampler, 98k context, 16k/8k output caps and 32 native tool schemas. [Pristine input equivalence](autospam-pristine-profile-equivalence.json).
+
+The [matched isolated backend patch qualification](reasoning-common-pair-GPU-result.json) passes zero/32 reasoning-budget controls and actual tool-result/history compatibility. This is separate from coding correctness. The completed [four-model Announcer comparison](fresh-announcer-comparison.md) still has no whole-workflow pass. Both behavioral families remain excluded from training/loss data. Owner defaults remain unchanged; the live stage binds a fresh 23-model baseline and requires strict preservation checks after restoration.
+
+Sections below retain their original experiment inventories and outcomes. Counts of 20, 21 or 22 models refer to those earlier stages; fresh stage baselines now preserve all 23.
+
 The pinned public MiMo V2.6 Distill Qwen 9B Q6_K loads **98,304 context / 33 of 33 GPU layers / 8,350 MiB observed peak GPU memory** on the existing P100 backend. The 7,793,710,624-byte download matches full SHA-256 `ef96d05a2ddf2cbb450d1af1ac3860ec769d3575bafa70692ee5609bda3fad7d`. This is capacity/serialization evidence, not a native coding/Gitea success or a new everyday-model recommendation.
 
 Both the public Q6 built-in template and official ggml Q8 reference template complete the genuine tool call, its tool result and dependent history followup correctly. Built-in yields no nonempty reasoning in this short test; the reference configuration yields nonempty reasoning and retains it in the rendered next request. Templates differ in object-argument serialization and thinking prefill; they are explicitly separate configurations. The reference template is selected for the next reasoning trial.
