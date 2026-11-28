@@ -117,6 +117,17 @@
     "request_output_caps": {
       "16384": 120,
       "8192": 2
+    },
+    "output_budget_diagnostic": {
+      "finish_reason_counts": {
+        "tool_calls": 118,
+        "stop": 3
+      },
+      "complete_response_receipts_without_length_finish": 121,
+      "maximum_recorded_completion_tokens": 6559,
+      "length_finished_response_count": 0,
+      "interrupted_request_without_usage_or_finish_reason": "00122",
+      "interpretation": "No observed complete response ran out of the per-call output cap. Iteration/outer-time limits are separately evidenced. The final interrupted request cannot establish how it would have finished; this does not prove additional computation could never help."
     }
   },
   "native_compression": {

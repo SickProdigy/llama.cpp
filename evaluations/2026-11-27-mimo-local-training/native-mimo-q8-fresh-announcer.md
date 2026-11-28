@@ -45,7 +45,12 @@ No final native summary is invented. Physical preservation is verified
 separately from workflow completion.
 
 There are122recorded backend requests:121complete response receipts and one
-incomplete receipt. Actual input reaches83,367tokens. Two retained native
+incomplete receipt. None of the121complete responses reports an output-length
+finish; the maximum recorded completion is6,559tokens, below its declared cap.
+The interrupted final request has no usage/finish record, so its hypothetical
+completion is unknown. The observed failures are not explained by a recorded
+per-call output truncation; iteration and outer-time limits remain separate
+measured outcomes. Actual input reaches83,367tokens. Two retained native
 compression transitions are verified. The observed aggregate study cgroup peak
 is7.26GiB; minimum free space is108.30GiB on Docker storage and159.09GiB on model
 storage. All23model records, owner profile/source/pending work, original
