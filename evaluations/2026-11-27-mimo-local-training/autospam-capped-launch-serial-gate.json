@@ -1,0 +1,9 @@
+{
+  "epoch": 1795905401.2024417,
+  "scope": "Prospective capped launcher admission only; live unrestricted inputs untouched",
+  "old_capped_launcher_sha256": "372b3282eeba98b2d39c9bfc643162bd5b85c4c2507a0e8455cc019870513b78",
+  "new_capped_launcher_sha256": "a6aac985e02f90c2f00e12072e61ed696ede0d410d1a2aad43724f9a61321ed7",
+  "change": "Require unrestricted-arm preservation, exact cleanup and actual first-wire receipts before any capped baseline/profile/launch mutation",
+  "capped_actor_started": false,
+  "prompts_thresholds_checker_grader_unchanged": true
+}
