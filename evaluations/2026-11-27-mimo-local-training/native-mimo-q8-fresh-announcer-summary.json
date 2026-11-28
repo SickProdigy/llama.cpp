@@ -183,7 +183,8 @@
     "nominal_native_run_budget_seconds": 2700,
     "measured_outer_deadline_seconds": 3000,
     "strict_physical_preservation_passed_separately_from_workflow_completion": true,
-    "future_controller_reporting_fix_pending": true
+    "future_controller_reporting_fix_pending": false,
+    "remaining_comparison_reporting_amendment": "timeout-reporting-amendment.json"
   },
   "actual_actor_identity_readback": {
     "epoch": 1795891310.5759172,
