@@ -138,3 +138,10 @@ new task baselines, meaningful regressions, behavioral checks and remote-byte
 readback before actor execution. The completed Announcer cases are development
 evidence and must not be reused as unseen quality tests. No useful pretrained
 training has started; hardware qualification remains required.
+
+
+## Fresh native comparison admitted; coding runs pending
+
+The [rate-enforcement comparison admission](autospam-reasoning-comparison-admission.json) now qualifies a fresh Auto Spam Ignore task, two untouched private fixtures, both identities, all40source blobs,32unchanged native tool schemas and inferred upstream/personal-fork roles. It compares the same MiMo Q6 weights/template/sampler/patched backend with unrestricted versus2,048main reasoning; server-global and compression budgets remain-1, with16k/8koutput caps and98kcontext unchanged. Actual mocked SDK HTTP serialization proves both configurations.
+
+The actual controller grader rejects the original7/12initial behavior and9/16final behavior, accepts a12/12initial and16/16final reference while preserving83original tests and2subtests, and catches discarded live history even though that wrong fix passes project tests. Reference/checker answers remain private. The entire new family and dependent followups are excluded from training/loss. Operator preparation failures are preserved separately; no model coding run, quality result or production deployment is claimed. Strict once-only launch/postflight scripts are prepared for sequential runs after final static admission.

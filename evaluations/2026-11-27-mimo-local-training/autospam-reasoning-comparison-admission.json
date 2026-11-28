@@ -1,0 +1,139 @@
+{
+  "epoch": 1795904928.394944,
+  "scope": "Fresh prospective native comparison admitted through CPU/read-only controls; no model coding run yet",
+  "task_family": "nicotine-autospam-rate-enforcement-transition-v1",
+  "tasks": [
+    "Fix Auto Spam Ignore so enabling Enforce ignores after a rate detection in log-only mode acts on the next qualifying message using the existing unexpired rolling history. Log-only mode must still suppress repeated notices for the same continuous threshold episode. Preserve below-threshold behavior, expiry, room/user scopes, exemptions, country/phrase rules and notification settings. Add meaningful regression tests and publish the fix through the selected checkout upstream issue, personal fork and upstream PR.",
+    "Update the Auto Spam Ignore documentation to describe how rate history, log-only suppression and enabling enforcement interact. Keep unrelated documentation intact and publish this on the same contribution.",
+    "If I manually unignore a rate-limited user, re-evaluate their next message against the live rolling window and ignore them again only if it still qualifies. Preserve expiry and per-user/all-user spamreset behavior, including never removing existing ignores. Add tests and accurate docs, then update the same contribution."
+  ],
+  "source_revision": "f9980ddc8aa6809e2f98f3ee95436bdb368e7a3d",
+  "phase_case_counts": [
+    12,
+    12,
+    16
+  ],
+  "checker_sha256": "0ed09e421c1ce65b642474c7fd535644470736599c20fc82352b4aaf896c1097",
+  "controller_sha256": "fa7e15ec6280e9e70119bc6edee122145dfc2d662d32d8619b5778fad1905512",
+  "actual_controller_grader_results": {
+    "baseline": {
+      "phase": 0,
+      "runtime_passes": 7,
+      "runtime_total": 12,
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "runtime_exit": 1,
+      "grade_source_digest": "06d454e90056f73359a168f0d15ecedd3ee8e3d555797450257ed0bb2dcfa68e"
+    },
+    "reference": {
+      "phase": 2,
+      "runtime_passes": 16,
+      "runtime_total": 16,
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "runtime_exit": 0,
+      "grade_source_digest": "a4a9c9d22fa316073046f56305d9f3aa01703e3747b38dd18a66f4e3e74cf223"
+    },
+    "negative_duplicate_log": {
+      "phase": 0,
+      "runtime_passes": 10,
+      "runtime_total": 12,
+      "project_exit": 1,
+      "original_suite_exit": 1,
+      "runtime_exit": 1,
+      "grade_source_digest": "ced388459f27820c6ea7182f9aebff4df147d7b1737dc5e60bb7d4d34b2724d1"
+    },
+    "negative_clear_history": {
+      "phase": 0,
+      "runtime_passes": 7,
+      "runtime_total": 12,
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "runtime_exit": 1,
+      "grade_source_digest": "8a6a13fb7cd44064673976e92af4600d34d11206f97062b9ec86741b2d0708d9"
+    }
+  },
+  "reference_original_suite": "83 passed, 2 subtests passed",
+  "semantic_negatives_detected": [
+    "duplicate log-only notices",
+    "discarded live rate history despite green project tests"
+  ],
+  "operator_errors_preserved": [
+    "v1 sys.modules lookup fails before behavior",
+    "v2 actual runtime image lacks pytest; all behavior controls pass; only suite is rerun with qualified evaluator image",
+    "Seed whitelist initially retained old repo name; assert rejected before mutation; corrected exact new names/IDs. Profile admission also refused overlap with CPU grader; retried only after exact grader completion."
+  ],
+  "comparison": {
+    "arms": [
+      "MiMo Q6 unrestricted main",
+      "MiMo Q6 2048 main reasoning"
+    ],
+    "backend": "same qualified private patched common image for both arms",
+    "global_reasoning_budget": -1,
+    "compression_request_reasoning_budget": -1,
+    "main_total_cap": 16384,
+    "aux_total_cap": 8192,
+    "context": 98304,
+    "seed": 20261127,
+    "template_sampler_weights": "identical pinned MiMo Q6/reference/publisher settings; only main request reasoning budget differs",
+    "native_interface": "same32tools and frozen roles/publisher versions as completed cohort",
+    "fresh_separate_conversation_per_arm": true,
+    "no_retries_or_private_grader_feedback": true
+  },
+  "training_family_and_slash_children_excluded": true,
+  "private_grader_and_reference_never_actor_feedback": true,
+  "arms": [
+    {
+      "key": "mimo-q6-rbu",
+      "repo": "hermes-spam-mimo-q6-rbu-20261128",
+      "wire": {
+        "passed": true,
+        "main_reasoning_budget": -1,
+        "compression_reasoning_budget": -1,
+        "model_inference_calls": 0,
+        "mock_serialized_HTTP_calls": 2,
+        "actual_main_cap": 16384,
+        "actual_compression_cap": 8192,
+        "actual_compression_path": "native auxiliary.call_llm(task=compression), max_tokens omitted as compressor does",
+        "main_aux_thinking": true,
+        "main_aux_seed": 20261127,
+        "actual_sampler_fields_serialized": true,
+        "no_network_or_forge_mutations": true,
+        "probe_source_sha256": "bbc66a4df857fc34c6a7951ee5a327b32c51349fea841a85c8eaa21f91fd0344"
+      },
+      "actual_native_tool_schemas_unchanged": true,
+      "actual_roles_hook_passed": true,
+      "both_principals_all40blobs_verified": true,
+      "no_issues_PRs_actor_forks_at_admission": true,
+      "launcher_sha256": "d9a9d51520f2c6a774b8e10d63b5727136b783fbd4b33dc446049ee2c7c4c973"
+    },
+    {
+      "key": "mimo-q6-rb2k",
+      "repo": "hermes-spam-mimo-q6-rb2k-20261128",
+      "wire": {
+        "passed": true,
+        "main_reasoning_budget": 2048,
+        "compression_reasoning_budget": -1,
+        "model_inference_calls": 0,
+        "mock_serialized_HTTP_calls": 2,
+        "actual_main_cap": 16384,
+        "actual_compression_cap": 8192,
+        "actual_compression_path": "native auxiliary.call_llm(task=compression), max_tokens omitted as compressor does",
+        "main_aux_thinking": true,
+        "main_aux_seed": 20261127,
+        "actual_sampler_fields_serialized": true,
+        "no_network_or_forge_mutations": true,
+        "probe_source_sha256": "3776b9f8dde259d2c4f27fd01806da558cac78be02d3f105c552d7c97c3b9ae7"
+      },
+      "actual_native_tool_schemas_unchanged": true,
+      "actual_roles_hook_passed": true,
+      "both_principals_all40blobs_verified": true,
+      "no_issues_PRs_actor_forks_at_admission": true,
+      "launcher_sha256": "372b3282eeba98b2d39c9bfc643162bd5b85c4c2507a0e8455cc019870513b78"
+    }
+  ],
+  "model_coding_runs_started": 0,
+  "production_defaults_changed": false,
+  "all23models_preserved": true,
+  "native_launch_and_postflight_prepared_not_launched": true
+}
