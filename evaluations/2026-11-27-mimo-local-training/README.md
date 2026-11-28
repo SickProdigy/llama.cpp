@@ -311,3 +311,7 @@ The same-publisher Q6 now runs the same fresh task sequence with matching refere
 ## Fresh Vibe Q4 comparison started
 
 The retained VibeForged Q4 now runs the same reserved three-phase Announcer sequence. [Actual first-request verification](fresh-announcer-vibe-native-admission.json) confirms98k context,16kmain/8kaux,thinking enabled,32tools and authenticated upstream/personal-fork roles. It retains its publisher sampler (temperature1,minP.05), so this is a practical model/profile comparison, not a quantization-only comparison against MiMo. No Vibe quality verdict yet; owner profiles unchanged and separate Codex untouched.
+
+## Completed fresh Vibe Q4 Announcer result
+
+[Vibe fails the full workflow](native-vibe-q4-fresh-announcer.md):62.83coding minutes; initial/docs5/10, final local4/12 with a preview regression and two original-suite failures. Correct docs-phase issue/fork/commit/PR is verified, but final changes are unpublished. Native final hits the iteration limit, with no outer timeout. All23models/owner/runtime/Codex preserved and exact cleanup passes. Mellum Thinking CPU admissions follow; no reliable new default selected.

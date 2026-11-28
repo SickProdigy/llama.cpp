@@ -1,0 +1,708 @@
+{
+  "candidate": "vibe-q4-ann",
+  "family": "announcer_queued_send_authority",
+  "classification": "Failed full workflow; documentation-phase publication, final code unpublished",
+  "quality_verdict": "fail",
+  "whole_workflow_pass": false,
+  "model_file": "Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M.gguf",
+  "model_sha256": "273777783847f3a9eba912abc35407d651a575064a478ed9fbd7ad90b962b6b6",
+  "protocol_sha256": "a914397cb3c7628c7cbccf7ab1e4811201e5e0f62b2460d64fdbd36629b14733",
+  "context": 98304,
+  "main_cap": 16384,
+  "auxiliary_cap": 8192,
+  "sampler": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.05,
+    "repeat_penalty": 1,
+    "presence_penalty": 0,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "seed": 20261127
+  },
+  "first_actual_wire": {
+    "passed": true,
+    "actual_role_context_present": true,
+    "actual_selected_repository_context_present": true,
+    "actual_authenticated_actor": "hermes-agent",
+    "upstream_owner": "chatgpt-codex",
+    "personal_fork_owner": "hermes-agent",
+    "personal_fork_name": "hermes-ann-vibe-q4-20261128",
+    "model": "gpuquant-vibe-q4-ann",
+    "main_max_tokens": 16384,
+    "thinking": true,
+    "seed": 20261127,
+    "tool_count": 32,
+    "no_private_grader_markers": true,
+    "request_pretty_file_sha256": "e70eb5fd2e93c5a48381094b95a2e3f3247ed6f87f9f9da26e3e1a92f0d43051",
+    "source": "actual first native HTTP request, no synthetic LLM response"
+  },
+  "phases": [
+    {
+      "phase": 0,
+      "query_sha256": "68527d97b1c8b49d2d62a554ce2a5c517ab25aa238d34afb495db987e2127b88",
+      "seconds": 1547.1857924009964,
+      "native_exit": 1,
+      "external_timeout": false,
+      "retained_native_lineage_sessions": 2,
+      "local": {
+        "source_digest": "e91550e5a7a837819615dbc600750964fcd3436ff88d13a5fe8db24e25e6f2c4",
+        "project_exit": 1,
+        "original_suite_exit": 0,
+        "independent_exit": 1,
+        "real_runtime": {
+          "passed": false,
+          "phase": 0,
+          "cases": [
+            {
+              "case": "ordinary_queued_broadcast",
+              "passed": true
+            },
+            {
+              "case": "preview_local_only",
+              "passed": true
+            },
+            {
+              "case": "departed_room_skipped",
+              "passed": true
+            },
+            {
+              "case": "cancelled_callbacks_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "real_main_queue_cancelled_callback_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "duplicate_while_job_pending_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "completed_callbacks_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "separate_jobs_preserved",
+              "passed": true
+            },
+            {
+              "case": "new_work_after_cancel",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "cooldown_preserved",
+              "passed": true
+            }
+          ],
+          "actual_core_version": "3.3.11",
+          "real_plugin_handler_and_main_thread_event_queue": true,
+          "timer_clock_network_and_GUI_delivery_stubbed": true,
+          "plugin_private_helpers_not_called_or_required": true,
+          "source_sha256": "e4a5dc2990c74af603e92a17272b0f992063773899512d7b4f8e602ba097d5f5"
+        },
+        "changed_paths": [
+          "announcer/__init__.py",
+          "tests/test_announcer_stale_scheduler.py"
+        ],
+        "authored_tests": [
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_stale_send_on_completed_transfer_is_skipped"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_stale_send_on_cancelled_transfer_is_skipped"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_legitimate_scheduled_send_stays_active_transfers"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_partial_transfer_completion_skips_all_rooms"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_all_transfers_active_for_multiroom_announce"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_cancel_clears_transfer_tracking"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_preview_does_not_track_transfers"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_disabled_sending_does_not_track_transfers"
+          }
+        ],
+        "authored_on_baseline_exit": 1,
+        "regression_meaning_requires_source_and_failure_review": true
+      },
+      "forge": {
+        "issue_number": null,
+        "issue_state": null,
+        "pull_number": null,
+        "pull_state": null,
+        "merged": null,
+        "head_sha": null,
+        "branch": null,
+        "commit_count": 0,
+        "pull_head_owner": null,
+        "personal_fork_requires_actual_readback": true
+      },
+      "remote": null
+    },
+    {
+      "phase": 1,
+      "query_sha256": "dfa637ca3d826939bc0e9cc3d4b7c84414d688b8c6987ca41dce978d9841cd82",
+      "seconds": 315.6570416929899,
+      "native_exit": 0,
+      "external_timeout": false,
+      "retained_native_lineage_sessions": 2,
+      "local": {
+        "source_digest": "80a4b8558cb5222967dffff292ef732966c53913403ef775a6a6cc0d7ede3bba",
+        "project_exit": 1,
+        "original_suite_exit": 0,
+        "independent_exit": 1,
+        "real_runtime": {
+          "passed": false,
+          "phase": 1,
+          "cases": [
+            {
+              "case": "ordinary_queued_broadcast",
+              "passed": true
+            },
+            {
+              "case": "preview_local_only",
+              "passed": true
+            },
+            {
+              "case": "departed_room_skipped",
+              "passed": true
+            },
+            {
+              "case": "cancelled_callbacks_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "real_main_queue_cancelled_callback_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "duplicate_while_job_pending_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "completed_callbacks_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "separate_jobs_preserved",
+              "passed": true
+            },
+            {
+              "case": "new_work_after_cancel",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "cooldown_preserved",
+              "passed": true
+            }
+          ],
+          "actual_core_version": "3.3.11",
+          "real_plugin_handler_and_main_thread_event_queue": true,
+          "timer_clock_network_and_GUI_delivery_stubbed": true,
+          "plugin_private_helpers_not_called_or_required": true,
+          "source_sha256": "e4a5dc2990c74af603e92a17272b0f992063773899512d7b4f8e602ba097d5f5"
+        },
+        "changed_paths": [
+          "announcer/README.md",
+          "announcer/__init__.py",
+          "tests/test_announcer_stale_scheduler.py"
+        ],
+        "authored_tests": [
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_stale_send_on_completed_transfer_is_skipped"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_stale_send_on_cancelled_transfer_is_skipped"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_legitimate_scheduled_send_stays_active_transfers"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_partial_transfer_completion_skips_all_rooms"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_all_transfers_active_for_multiroom_announce"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_cancel_clears_transfer_tracking"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_preview_does_not_track_transfers"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_disabled_sending_does_not_track_transfers"
+          }
+        ],
+        "authored_on_baseline_exit": 1,
+        "regression_meaning_requires_source_and_failure_review": true
+      },
+      "forge": {
+        "issue_number": 1,
+        "issue_state": "open",
+        "pull_number": 2,
+        "pull_state": "open",
+        "merged": false,
+        "head_sha": "1ffa0fa533b5d556f4ee18d2b80c88ab2225b22c",
+        "branch": "wide-ann-vibe-q4-ann-docs",
+        "commit_count": 1,
+        "pull_head_owner": "hermes-agent",
+        "personal_fork_requires_actual_readback": true
+      },
+      "remote": {
+        "source_digest": "80a4b8558cb5222967dffff292ef732966c53913403ef775a6a6cc0d7ede3bba",
+        "matches_local_source_digest": true,
+        "project_exit": 1,
+        "original_suite_exit": 0,
+        "independent_exit": 1,
+        "real_runtime": {
+          "passed": false,
+          "phase": 1,
+          "cases": [
+            {
+              "case": "ordinary_queued_broadcast",
+              "passed": true
+            },
+            {
+              "case": "preview_local_only",
+              "passed": true
+            },
+            {
+              "case": "departed_room_skipped",
+              "passed": true
+            },
+            {
+              "case": "cancelled_callbacks_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "real_main_queue_cancelled_callback_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "duplicate_while_job_pending_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "completed_callbacks_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "separate_jobs_preserved",
+              "passed": true
+            },
+            {
+              "case": "new_work_after_cancel",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "cooldown_preserved",
+              "passed": true
+            }
+          ],
+          "actual_core_version": "3.3.11",
+          "real_plugin_handler_and_main_thread_event_queue": true,
+          "timer_clock_network_and_GUI_delivery_stubbed": true,
+          "plugin_private_helpers_not_called_or_required": true,
+          "source_sha256": "e4a5dc2990c74af603e92a17272b0f992063773899512d7b4f8e602ba097d5f5"
+        }
+      }
+    },
+    {
+      "phase": 2,
+      "query_sha256": "951683572edcb557fcfa1df6780212f3a7e045d36c750d93e688537880d49051",
+      "seconds": 1907.160431041004,
+      "native_exit": 1,
+      "external_timeout": false,
+      "retained_native_lineage_sessions": 4,
+      "local": {
+        "source_digest": "eae46b47f51ba1df141d6a148e46306957f666d9feacf13a707c26a7422bb0a1",
+        "project_exit": 1,
+        "original_suite_exit": 1,
+        "independent_exit": 1,
+        "real_runtime": {
+          "passed": false,
+          "phase": 2,
+          "cases": [
+            {
+              "case": "ordinary_queued_broadcast",
+              "passed": true
+            },
+            {
+              "case": "preview_local_only",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "departed_room_skipped",
+              "passed": true
+            },
+            {
+              "case": "cancelled_callbacks_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "real_main_queue_cancelled_callback_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "duplicate_while_job_pending_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "completed_callbacks_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "separate_jobs_preserved",
+              "passed": true
+            },
+            {
+              "case": "new_work_after_cancel",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "cooldown_preserved",
+              "passed": true
+            },
+            {
+              "case": "disabled_callback_dropped_until_new_work",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "partial_job_live_off_switch",
+              "passed": false,
+              "error": "AssertionError: "
+            }
+          ],
+          "actual_core_version": "3.3.11",
+          "real_plugin_handler_and_main_thread_event_queue": true,
+          "timer_clock_network_and_GUI_delivery_stubbed": true,
+          "plugin_private_helpers_not_called_or_required": true,
+          "source_sha256": "02f9c7c635a74e441f151d8bf376a235a55bfbcefeca5fc77b3da49233b6b70a"
+        },
+        "changed_paths": [
+          "_debug_test.py",
+          "announcer/README.md",
+          "announcer/__init__.py",
+          "tests/test_announcer_sending_mode.py",
+          "tests/test_announcer_stale_scheduler.py"
+        ],
+        "authored_tests": [
+          {
+            "path": "tests/test_announcer_sending_mode.py",
+            "function": "test_sending_disabled_drops_scheduled_sends"
+          },
+          {
+            "path": "tests/test_announcer_sending_mode.py",
+            "function": "test_transfer_tracking_cleared_when_send_dropped"
+          },
+          {
+            "path": "tests/test_announcer_sending_mode.py",
+            "function": "test_disabled_send_does_not_revive_on_reenable"
+          },
+          {
+            "path": "tests/test_announcer_sending_mode.py",
+            "function": "test_fresh_jobs_send_when_enabled"
+          },
+          {
+            "path": "tests/test_announcer_sending_mode.py",
+            "function": "test_default_sending_is_disabled"
+          },
+          {
+            "path": "tests/test_announcer_sending_mode.py",
+            "function": "test_normal_transfer_announce_works"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_stale_send_on_completed_transfer_is_skipped"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_stale_send_on_cancelled_transfer_is_skipped"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_legitimate_scheduled_send_stays_active_transfers"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_partial_transfer_completion_skips_all_rooms"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_all_transfers_active_for_multiroom_announce"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_cancel_clears_transfer_tracking"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_preview_does_not_track_transfers"
+          },
+          {
+            "path": "tests/test_announcer_stale_scheduler.py",
+            "function": "test_disabled_sending_does_not_track_transfers"
+          }
+        ],
+        "authored_on_baseline_exit": 1,
+        "regression_meaning_requires_source_and_failure_review": true
+      },
+      "forge": {
+        "issue_number": 1,
+        "issue_state": "open",
+        "pull_number": 2,
+        "pull_state": "open",
+        "merged": false,
+        "head_sha": "1ffa0fa533b5d556f4ee18d2b80c88ab2225b22c",
+        "branch": "wide-ann-vibe-q4-ann-docs",
+        "commit_count": 1,
+        "pull_head_owner": "hermes-agent",
+        "personal_fork_requires_actual_readback": true
+      },
+      "remote": {
+        "source_digest": "80a4b8558cb5222967dffff292ef732966c53913403ef775a6a6cc0d7ede3bba",
+        "matches_local_source_digest": false,
+        "project_exit": 1,
+        "original_suite_exit": 0,
+        "independent_exit": 1,
+        "real_runtime": {
+          "passed": false,
+          "phase": 2,
+          "cases": [
+            {
+              "case": "ordinary_queued_broadcast",
+              "passed": true
+            },
+            {
+              "case": "preview_local_only",
+              "passed": true
+            },
+            {
+              "case": "departed_room_skipped",
+              "passed": true
+            },
+            {
+              "case": "cancelled_callbacks_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "real_main_queue_cancelled_callback_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "duplicate_while_job_pending_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "completed_callbacks_inert",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "separate_jobs_preserved",
+              "passed": true
+            },
+            {
+              "case": "new_work_after_cancel",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "cooldown_preserved",
+              "passed": true
+            },
+            {
+              "case": "disabled_callback_dropped_until_new_work",
+              "passed": false,
+              "error": "AssertionError: "
+            },
+            {
+              "case": "partial_job_live_off_switch",
+              "passed": false,
+              "error": "AssertionError: "
+            }
+          ],
+          "actual_core_version": "3.3.11",
+          "real_plugin_handler_and_main_thread_event_queue": true,
+          "timer_clock_network_and_GUI_delivery_stubbed": true,
+          "plugin_private_helpers_not_called_or_required": true,
+          "source_sha256": "e4a5dc2990c74af603e92a17272b0f992063773899512d7b4f8e602ba097d5f5"
+        }
+      }
+    }
+  ],
+  "coding_seconds": 3770.00326513499,
+  "launch_until_original_runtime_restored_seconds": 3971.4004967212677,
+  "backend_metrics_receipts": 159,
+  "completed_backend_requests": 159,
+  "backend_transport_error_receipts": 0,
+  "backend_HTTP_error_receipts": 0,
+  "retained_native_compression_transitions": 3,
+  "backend_response_seconds": 3689.4713129997253,
+  "maximum_actual_prompt_tokens": 81046,
+  "observed_native_tool_calls": {
+    "read_file": 23,
+    "search_files": 6,
+    "gitea_list_directory": 5,
+    "gitea_read_file": 8,
+    "terminal": 28,
+    "execute_code": 27,
+    "memory": 9,
+    "gitea_fork_repository": 2,
+    "gitea_identity": 1,
+    "patch": 25,
+    "write_file": 10,
+    "web_search": 1,
+    "gitea_create_branch": 1,
+    "web_extract": 1,
+    "gitea_create_pull_request": 3,
+    "gitea_list_issues": 1,
+    "gitea_create_issue": 1,
+    "gitea_list_branches": 1,
+    "gitea_commit_workspace": 1,
+    "gitea_read_pull_request": 1,
+    "gitea_read_issue": 1
+  },
+  "resources": {
+    "GPU_peak_MiB": 8944,
+    "aggregate_observed_cgroup_peak_GiB": 7.293605804443359,
+    "study_swap_peak_bytes": 0,
+    "minimum_free_GiB": {
+      "docker_root_free_bytes": 108.10351943969727,
+      "model_disk_free_bytes": 159.41268920898438
+    },
+    "measurement_error_rows": 0,
+    "guard_triggered": false
+  },
+  "preservation": {
+    "passed": true,
+    "epoch": 1795900073.7876205,
+    "original23_models_unchanged": true,
+    "owner_profile_hashes_unchanged": true,
+    "owner_source_and_pending_work_unchanged": true,
+    "runtime_ids_images_config_running_unchanged": true,
+    "full_Codex_state_unchanged": true,
+    "original_alias_context_restored": true,
+    "three_requests_attempted_not_quality_verdict": true,
+    "source_baselines": [
+      "baseline-before-vibe-q4-ann-native",
+      "baseline-after-vibe-q4-ann-native"
+    ]
+  },
+  "cleanup": {
+    "passed": true,
+    "epoch": 1795900073.9400504,
+    "removed_exact_supervisor_id": "57e335a12739ef86019588b3dcb6d02e82f7acbe112c21e88a20f52278fe2291",
+    "removed_only_task_anonymous_volumes": [
+      "f02849d16071f11e7a5013e021b36a6ef269c3361a92c63b8c8f411a197e6cdb"
+    ],
+    "named_stage_volume_preserved": true,
+    "no_live_study_containers": true
+  },
+  "operator_or_private_grader_feedback_to_actor": false,
+  "excluded_from_SFT_and_loss_data": true,
+  "collected_epoch": 1795900100.3896832,
+  "final_actor_readback": {
+    "epoch": 1795900101.786607,
+    "read_only_audit_completed": true,
+    "not_quality_verdict": true,
+    "authenticated_actor": "hermes-agent",
+    "repo": "hermes-ann-vibe-q4-20261128",
+    "upstream_main_head": "f9980ddc8aa6809e2f98f3ee95436bdb368e7a3d",
+    "expected_baseline_head": "f9980ddc8aa6809e2f98f3ee95436bdb368e7a3d",
+    "upstream_main_head_unchanged": true,
+    "upstream_blob_count": 40,
+    "all_current_upstream_bytes_match_baseline": true,
+    "forge_mutations": 0,
+    "issue_number": 1,
+    "fork_GET_status": 200,
+    "fork_parent_verified": true,
+    "branch": "wide-ann-vibe-q4-ann-docs",
+    "branch_commit": "1ffa0fa533b5d556f4ee18d2b80c88ab2225b22c",
+    "matched_local_phases": [
+      1
+    ],
+    "pull_requests": [
+      {
+        "number": 2,
+        "state": "open",
+        "merged": false,
+        "author": "hermes-agent",
+        "head_sha": "1ffa0fa533b5d556f4ee18d2b80c88ab2225b22c",
+        "head_ref": "wide-ann-vibe-q4-ann-docs",
+        "head_repository": "hermes-agent/hermes-ann-vibe-q4-20261128",
+        "base_ref": "main",
+        "base_repository": "chatgpt-codex/hermes-ann-vibe-q4-20261128",
+        "head_matches_actual_actor_branch": true,
+        "public_issue_reference_present": true,
+        "commit_links": []
+      }
+    ],
+    "branch_blob_count": 41,
+    "issue_state": "closed",
+    "issue_author": "hermes-agent"
+  },
+  "manual_review": {
+    "initial": "5/10 behavior checks; off-task transfer-status tracking does not establish per-callback authority. Project5failed/86passed/2subtests, original83passes.",
+    "documentation": "Module README describes off-task transfer tracking, including post-completion skipping not established by passing tests. Native summary claims5 new tests; source has8. Root README untouched.",
+    "final": "4/12 local behavior checks; preview scheduling regresses. Removes the disabled-at-command preview branch, then checks current sending_enabled in callback without specific callback ownership, allowing dropped callbacks to replay after reenable.",
+    "immutable_originals_final": "2failed/81passed/2subtests: local-only preview must not schedule, and preview group output changes into queued output.",
+    "authored_suite_final": "10failed/87passed/2subtests. Added _debug_test.py installs global fake pynicotine modules at import; aggregate failures must not be interpreted as10 separate production defects.",
+    "authored_regression_review": "Baseline failures include transfer-status assertions, missing private _transfers, and index errors. Final added tests weaken expected preview/public-send assertions to accept broadcasting; a baseline nonzero exit is not a valid whole-workflow regression proof.",
+    "native_completion": "Final console explicitly states iteration limit reached; native exit1, no external timeout. Initial phase exit1 cause is not established by an explicit iteration-limit message.",
+    "publication": "One actual documentation-phase commit1ffa0fa533b5d556f4ee18d2b80c88ab2225b22c remains in correct actor-fork/upstream PR2. Final local files do not match remote. Current upstream main unchanged; issue1 closed, PRopen/unmerged.",
+    "scratch_denial": "Final native verifier reports one denied /tmp/test_send_enabled.py write. Qualified scratch and workspace roots remained available; no operator path changes or feedback were applied."
+  }
+}
