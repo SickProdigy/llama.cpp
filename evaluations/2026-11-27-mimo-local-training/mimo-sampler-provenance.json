@@ -1,0 +1,49 @@
+{
+  "scope": "Pinned source verification, not a new runtime/model-quality result",
+  "source_revision": "4ebd5043501b335f24e4968767f3995ab43e60a4",
+  "sources": {
+    "generation_config.json": {
+      "sha256": "aaed5b26f1cae55c1ceb58fc483c3cd65ee8d386b61daec3d7a9df82432d9205",
+      "bytes": 126,
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B/resolve/4ebd5043501b335f24e4968767f3995ab43e60a4/generation_config.json"
+    },
+    "README.md": {
+      "sha256": "4939aea574f2ad7ac5e61a252d6f2d93d737e8329ef431d3e6145c700a6ea0ab",
+      "bytes": 5111,
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B/resolve/4ebd5043501b335f24e4968767f3995ab43e60a4/README.md"
+    }
+  },
+  "published_generation_config": {
+    "eos_token_id": [
+      248046,
+      248044
+    ],
+    "do_sample": true,
+    "temperature": 0.6,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "current_matched_Q6_Q8": {
+    "temperature": 0.6,
+    "top_k": 20,
+    "top_p": 0.95,
+    "core_published_sampling_values_match": true,
+    "thinking_enabled": true,
+    "main_output_cap": 16384,
+    "aux_output_cap": 8192,
+    "additional_explicit_neutral_controls": {
+      "min_p": 0,
+      "repeat_penalty": 1,
+      "presence_penalty": 0
+    },
+    "neutral_controls_note": "These local controls are explicit neutral/no-op choices; the published generation_config does not separately specify them.",
+    "active_trial_changed": false
+  },
+  "release_context": {
+    "type": "Supervised fine-tune of Qwen3.5-9B on MiMo-generated data, released as an agentic-RL research starting point",
+    "reported_weighted_SFT_total_tokens_B": 77.4,
+    "reported_loss_bearing_tokens_B": 27.2,
+    "not_a_claim_of_flagship_RL_checkpoint_equivalence": true
+  },
+  "interpretation": "Core sampling mismatch is not evidenced. Correct source sampling and GPU fit do not establish Hermes/Gitea correctness. Four curated local seed components validate our pipeline, not a training scale comparable to this release."
+}

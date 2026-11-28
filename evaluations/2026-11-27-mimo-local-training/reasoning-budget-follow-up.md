@@ -36,3 +36,9 @@ reports and training data. A faster partial fix does not qualify as a workflow
 pass. The cap cannot remove input-prefill cost and may reduce answer quality;
 neither outcome has been measured here. A separate auxiliary-budget experiment
 would need its own registration.
+
+## Source checks during the matched comparison
+
+The [pinned MiMo generation file](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B/blob/4ebd5043501b335f24e4968767f3995ab43e60a4/generation_config.json) confirms the current0.6temperature/0.95top-p/20top-k values. The [model card](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B/blob/4ebd5043501b335f24e4968767f3995ab43e60a4/README.md) describes an SFT research starting point, with77.4Btotal/27.2Bloss-bearing training tokens. Neither source establishes a complete native Hermes workflow pass. [Source hashes and scope](mimo-sampler-provenance.json).
+
+A separate [Tenstorrent port](https://huggingface.co/ndaly/MiMo-V2.6-Distill-Qwen-9B/blob/9d47e55c1bb5b1a69c6baf0724498b57fd54d0ed/README.md?code=true) documents a1,024-token reasoning guard and repetition handling. Its hardware and precision differ, and its documented serving limitations include no configured tool-call parser. This is an implementation example motivating controlled budget experiments, not evidence that its model, latency, guard policy or tool behavior works on our P100/Hermes setup.
