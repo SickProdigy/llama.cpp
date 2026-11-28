@@ -1,0 +1,25 @@
+{
+  "epoch": 1795910183.471565,
+  "scope": "Standalone format/wrapper qualification only; not actual native loader/fallback or model quality",
+  "plugin_version": "0.1.0",
+  "source_sha256": "1d2babc66ef16d14ee7a53553ee4dbb4e3f61383bedd28dd3594249f68ea00a2",
+  "test_sha256": "e371c4b2a98d60a1e134b7ca92dfb7ed4afb411dc807c559d49010f81b7d3ce3",
+  "standalone_unit_tests": 16,
+  "actual_captured_visible_output_format_replay": {
+    "response_characters": 132,
+    "response_sha256": "f1681264f0e2f80fc75f28b72dec8dbb45ba1bd7d937fc3a051d4ab874bfa306",
+    "rejected": true,
+    "raw_reasoning_used": false,
+    "no_LLM_or_tool_execution": true
+  },
+  "role_typed_input_and_good_summary_byte_preservation_unit_checks": true,
+  "default_off_and_unsupported_source_rejection_unit_checks": true,
+  "single_call_error_propagation_and_restore_unit_checks": true,
+  "live_capped_admitted_code_hashes_still_match": true,
+  "plugin_enabled_in_current_profiles": false,
+  "native_plugin_loader_and_fallback_qualified": false,
+  "new_GPU_inference_or_training_jobs": 0,
+  "production_changes": false,
+  "future_gate": "After unchanged main-budget pair completes, qualify actual pinned native loader/auxiliary HTTP/failure/fallback/cancellation/provenance behavior in an isolated CPU-only test, then a separately registered inference comparison.",
+  "foreign_wrappers_that_copy_markers_not_removed_or_replaced": true
+}

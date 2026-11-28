@@ -1,5 +1,11 @@
 # Local Hermes Gitea read defaults
 
+The separate [experimental compression guard](compression-guard/README.md) is
+disabled by default. Its standalone format/wrapper checks reject a measured
+tool-call-shaped compression reply while preserving normal summaries and typed
+input roles. Actual native loader/fallback qualification is still pending; it
+has not changed production or either running main-reasoning comparison arm.
+
 This plugin belongs to the paired `docker-containers/hermes-agent` instance.
 It does not configure `hermes-codex` or change llama.cpp model weights.
 
