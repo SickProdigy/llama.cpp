@@ -426,5 +426,14 @@
   "full_failed_trajectory_positive_training": false,
   "operator_or_private_grader_feedback_to_actor": false,
   "new_number_format_applied_to_this_trial": false,
-  "next_interface_qualification": "Separate0LLM actual native public-number/role/context/32schema/read-only admission passed with optional0.1.8; no new scored model has used it yet."
+  "next_interface_qualification": "Separate0LLM actual native public-number/role/context/32schema/read-only admission passed with optional0.1.8; no new scored model has used it yet.",
+  "upstream_current_head_revalidation": {
+    "epoch": 1795890315.876,
+    "repo": "hermes-deps-autobuddy-roles-20261128",
+    "branch": "main",
+    "commit": "f9980ddc8aa6809e2f98f3ee95436bdb368e7a3d",
+    "source": "Configured Gitea branch_read current main",
+    "equals_independently_blob_checked_baseline_commit": true,
+    "evidence_clarification": "The original actor helper read pinned baseline blobs, which alone did not verify current main. This later configured-MCP current-main read confirms the exact baseline commit remains current; it is not claimed to have run at original postflight time. Quality outcome unchanged."
+  }
 }
