@@ -307,3 +307,7 @@ The same-publisher Q6 now runs the same fresh task sequence with matching refere
 ## Completed matched Q6 Announcer result
 
 [Q6 fails the full workflow](native-mimo-q6-fresh-announcer.md):62.86 coding minutes, correct fork/issue/two commits/PR,9/10 initial and9/12 final runtime checks. Final follow-up stops for explicitly detected repetition without edits. Both Q6 and Q8 miss individual callback authority; no precision winner or production switch. Strict23-model/runtime preservation and cleanup pass. Vibe Q4 admission is next.
+
+## Fresh Vibe Q4 comparison started
+
+The retained VibeForged Q4 now runs the same reserved three-phase Announcer sequence. [Actual first-request verification](fresh-announcer-vibe-native-admission.json) confirms98k context,16kmain/8kaux,thinking enabled,32tools and authenticated upstream/personal-fork roles. It retains its publisher sampler (temperature1,minP.05), so this is a practical model/profile comparison, not a quantization-only comparison against MiMo. No Vibe quality verdict yet; owner profiles unchanged and separate Codex untouched.
