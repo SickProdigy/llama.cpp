@@ -10,7 +10,7 @@ The [matched isolated backend patch qualification](reasoning-common-pair-GPU-res
 
 The retained [Gemma summary-route diagnostic](gemma-summary-component.md) now produces a structured checkpoint in3.21minutes at4,584MiB GPU memory, but invents completed implementation and verification. It passes format and fails factual review; no dedicated auxiliary route or cohosting is promoted. Both Gemma stages restore/preserve/clean successfully; the first is a documented pre-inference trailing-newline admission correction.
 
-An evaluation-only [checkpoint evidence ledger](checkpoint-evidence.md) now passes19 provenance checks and matches75 source receipts across two development inputs. It distinguishes reported writes, reads, unknown effects and latest test outcomes. A paired Gemma comparison on the different Announcer input is prospectively frozen but not launched; no model quality or production change follows from the software pass.
+The [checkpoint evidence pair](checkpoint-evidence-pair.md) is complete: both Gemma replies preserve11passed/5failed, but neither is fully faithful. The evidence arm correctly calls a memory operation staged while retaining unsupported task/error/provenance claims. Its frozen version1 ledger also misclassifies an explicit no-op; current [version2 software](checkpoint-evidence.md) fixes this and passes20checks plus75source-receipt bindings. That corrected version has no model-effectiveness result. No completed pair is rerun and no production/default/training change follows.
 
 Sections below retain their original experiment inventories and outcomes. Counts of 20, 21 or 22 models refer to those earlier stages; fresh stage baselines now preserve all 23.
 

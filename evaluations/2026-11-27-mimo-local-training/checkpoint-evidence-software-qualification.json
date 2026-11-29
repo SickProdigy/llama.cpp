@@ -1,7 +1,7 @@
 {
   "epoch": 1795922581.7625384,
   "classification": "Offline software/source-correspondence qualification; not model or native workflow success",
-  "passed": true,
+  "passed": false,
   "standalone_tests_passed": 19,
   "extractor_sha256": "318154ee20b563227241c5c503a7e89b6712509693dc308fe8fb1611887067b2",
   "test_source_sha256": "ae4b91c18e0fd996159d6a14ff7b138c21f350cef13a675e31ba6754f9c42920",
@@ -64,5 +64,8 @@
   "all_sources_are_selected_development_evidence": true,
   "both_reserved_families_stay_excluded_from_SFT_loss": true,
   "no_input_executed_or_hidden_reasoning_extracted": true,
-  "no_production_install_GPU_request_or_training_data_change": true
+  "no_production_install_GPU_request_or_training_data_change": true,
+  "current_status": "Superseded after actual Announcer92 no-change receipt was misclassified as mutation; original19-check artifact retained privately unchanged",
+  "historical_original_published_sha256": "fcca6331c333beb37fb23047de9f15e830a18dfbce26f9ba425f99bc23085c4f",
+  "superseded_by": "checkpoint-evidence-v2-software-qualification.json"
 }

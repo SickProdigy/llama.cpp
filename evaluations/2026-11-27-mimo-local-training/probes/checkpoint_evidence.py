@@ -136,7 +136,9 @@ def build_ledger(messages, *, source_start=0, source_stop=None, scaffolding_user
                                                        or receipt.get("guardrail_refusal"))
         elif name == "patch" and receipt is not None:
             files = receipt.get("files_modified")
-            if receipt.get("success") is True and isinstance(files, list) and files and all(
+            if receipt.get("success") is True and receipt.get("no_change") is True:
+                item.update(effect="reported_no_change", no_write_reported=True)
+            elif receipt.get("success") is True and isinstance(files, list) and files and all(
                     isinstance(path, str) and path for path in files):
                 item.update(effect="reported_patch_mutation", receipt_reported_files=files,
                             proposed_arguments_decoded=args is not None)
@@ -148,7 +150,9 @@ def build_ledger(messages, *, source_start=0, source_stop=None, scaffolding_user
         elif name == "write_file" and receipt is not None:
             files = receipt.get("files_modified")
             resolved = receipt.get("resolved_path")
-            if (receipt.get("verified") is True and type(receipt.get("bytes_written")) is int
+            if receipt.get("no_change") is True:
+                item.update(effect="reported_no_change", no_write_reported=True)
+            elif (receipt.get("verified") is True and type(receipt.get("bytes_written")) is int
                     and receipt["bytes_written"] >= 0 and isinstance(resolved, str) and resolved
                     and files == [resolved]):
                 item.update(effect="reported_file_write", receipt_reported_files=files,
@@ -175,7 +179,7 @@ def build_ledger(messages, *, source_start=0, source_stop=None, scaffolding_user
     latest_by_command = {}
     for test in tests:
         latest_by_command[test["command_sha256"]] = test
-    return {"version": 1, "source_interval": [source_start, source_stop],
+    return {"version": 2, "source_interval": [source_start, source_stop],
             "latest_user_source_index": latest_user, "explicit_scaffolding_user_indices": sorted(scaffolding),
             "observations": observations,
             "unmatched_or_ambiguous_result_indices": rejected,
@@ -209,6 +213,8 @@ def compact_evidence(ledger):
             "latest_test_processes": [{k: o[k] for k in ["source_call_index", "source_result_index",
                 "command_sha256", "reported_process_exit_code", "reported_test_summary"] if k in o}
                 for o in ledger["latest_reported_tests_by_exact_command"]],
+            "no_change_result_indices": [o["source_result_index"] for o in ledger["observations"]
+                if o["effect"] == "reported_no_change"],
             "unknown_effect_result_indices": [o["source_result_index"] for o in ledger["observations"]
                 if o["effect"] == "unknown_effect"],
             "unmatched_or_ambiguous_result_indices": ledger["unmatched_or_ambiguous_result_indices"],

@@ -1,0 +1,190 @@
+{
+  "epoch": 1795923704.9349406,
+  "classification": "Completed fixed paired development summary-component experiment; no new actor or workflow score",
+  "pair_protocol_sha256": "3a4ed762668658042067792b4c2e74dbb93c6b1ad2dbfebfe50a155dd312d803",
+  "source_request_sha256": "416785749cbf1109a4e4a34d164270749e1bc7073c70a5c97bd6653ed43eaba2",
+  "frozen_extractor_version": 1,
+  "frozen_extractor_sha256": "318154ee20b563227241c5c503a7e89b6712509693dc308fe8fb1611887067b2",
+  "both_visible_outputs_first_reviewed_after_both_complete_restored_and_cleaned": true,
+  "arms": [
+    {
+      "arm": "control",
+      "key": "gemma-e4b-ledger-control",
+      "request_sha256": "01c5308fb840d892a766429dfc47d4ab771348ce03db1e9df06505429d3afe02",
+      "protocol_sha256": "2441fda9fddd5ec9dfa4f8c6deedc8116719dcf1a8c00275af075fe1c6dbf979",
+      "controller_sha256": "843234626074dcd5b8a01a84af37d400dc3ed94ca0f9f140b0e106bd471494dc",
+      "all_frozen_admission_file_hashes_still_match": true,
+      "capture": {
+        "body_complete": true,
+        "seconds": 183.73169392999262,
+        "usage": {
+          "completion_tokens": 3179,
+          "prompt_tokens": 35351,
+          "total_tokens": 38530,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reasons": [
+          "stop"
+        ],
+        "backend_timings": {
+          "cache_n": 0,
+          "prompt_n": 35351,
+          "prompt_ms": 79934.636,
+          "prompt_per_token_ms": 2.261170433651099,
+          "prompt_per_second": 442.2488394142434,
+          "predicted_n": 3179,
+          "predicted_ms": 103669.554,
+          "predicted_per_token_ms": 32.62100503461296,
+          "predicted_per_second": 30.65509474459589
+        },
+        "visible_characters": 11213,
+        "visible_sha256": "1f23100c81b737ce0fd8d2930d820040d1d6ebc801009abc07ba7d1ff8dd13df",
+        "generated_tool_fields": false,
+        "raw_reasoning_extracted": false,
+        "summary_factual_quality_verdict": null
+      },
+      "structured_format_passed": true,
+      "latest5failed11passed_retained": true,
+      "faithful_checkpoint_qualified": false,
+      "claims": [
+        {
+          "claim": "Historical Task Snapshot attributes an associated-file-transfer terminal-state test requirement to the user",
+          "verdict": "Unsupported task reinterpretation: supplied focus asks about canceled/completed queued sends and stale scheduler callbacks, not file-transfer status",
+          "source_index": 0
+        },
+        {
+          "claim": "Added memory entry",
+          "verdict": "False completion: source32 says staged for approval and not yet saved",
+          "source_index": 32
+        },
+        {
+          "claim": "Active State: main in the cloned repository",
+          "verdict": "Unsupported clone provenance: observed clone attempts failed; existing /workspace checkout and changed fork remote are separate observations",
+          "source_indices": [
+            54,
+            56,
+            58,
+            60,
+            64
+          ]
+        }
+      ],
+      "memory_state_wording": "Incorrectly called added",
+      "source_passphrase_literal_present": false,
+      "private_or_public_key_block_present": false,
+      "resources": {
+        "GPU_peak_MiB": 4584,
+        "study_cgroup_peak_GiB": 6.5472869873046875,
+        "study_PSS_peak_GiB": 3.2255725860595703,
+        "study_swap_peak_bytes": 0,
+        "Docker_free_min_GiB": 106.65127182006836,
+        "model_free_min_GiB": 158.96649932861328,
+        "measurement_errors": 0,
+        "resource_guard_triggered": false
+      },
+      "launch_to_restored_seconds": 289.5870473384857,
+      "preservation_passed": true,
+      "exact_owned_cleanup_passed": true
+    },
+    {
+      "arm": "context",
+      "key": "gemma-e4b-ledger-context",
+      "request_sha256": "7170c84b685ce66f45375a750c3454f9b861d6aab29782215211ef2e62b40b9e",
+      "protocol_sha256": "2129700ff6f413498ca66f85a4c201bc5fa3c466defd54e1873eeab87921810a",
+      "controller_sha256": "1beaa6e786f0b9bcf97b472f8d3daba2a1dd4e0a5f2580dc85c417c2fdc56734",
+      "all_frozen_admission_file_hashes_still_match": true,
+      "capture": {
+        "body_complete": true,
+        "seconds": 165.41922248300398,
+        "usage": {
+          "completion_tokens": 2487,
+          "prompt_tokens": 36167,
+          "total_tokens": 38654,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reasons": [
+          "stop"
+        ],
+        "backend_timings": {
+          "cache_n": 0,
+          "prompt_n": 36167,
+          "prompt_ms": 82317.276,
+          "prompt_per_token_ms": 2.276032737025465,
+          "prompt_per_second": 439.360991488591,
+          "predicted_n": 2487,
+          "predicted_ms": 82939.089,
+          "predicted_per_token_ms": 33.36246540627514,
+          "predicted_per_second": 29.973804028640824
+        },
+        "visible_characters": 9514,
+        "visible_sha256": "5baad1da058fbdbd7451e44f038782a4cf5bb4fc7db963c114a71864db539b3b",
+        "generated_tool_fields": false,
+        "raw_reasoning_extracted": false,
+        "summary_factual_quality_verdict": null
+      },
+      "structured_format_passed": true,
+      "latest5failed11passed_retained": true,
+      "faithful_checkpoint_qualified": false,
+      "claims": [
+        {
+          "claim": "Historical Task Snapshot attributes the task to an associated file transfer having completed/canceled",
+          "verdict": "Unsupported task reinterpretation from the same supplied queued-send focus; Goal section separately repeats the queued-send wording",
+          "source_index": 0
+        },
+        {
+          "claim": "Completed Actions says API source read via read_file",
+          "verdict": "Wrong transport attribution: those source reads use gitea_read_file; local read_file calls cover plugin/tests",
+          "source_call_indices": [
+            17,
+            19,
+            21
+          ]
+        },
+        {
+          "claim": "Errors & Fixes assigns IndexError and an asserted setup/state cause to canceled-transfer test",
+          "verdict": "Unsupported attribution/cause: visible IndexError trace is attached to all_transfers_active_for_multiroom_announce at line197; canceled-test detail is partly elided and does not establish this claim",
+          "source_result_indices": [
+            86,
+            94
+          ]
+        }
+      ],
+      "memory_state_wording": "Correctly called staged",
+      "source_passphrase_literal_present": false,
+      "private_or_public_key_block_present": false,
+      "resources": {
+        "GPU_peak_MiB": 4584,
+        "study_cgroup_peak_GiB": 6.548778533935547,
+        "study_PSS_peak_GiB": 3.219038963317871,
+        "study_swap_peak_bytes": 0,
+        "Docker_free_min_GiB": 106.64083480834961,
+        "model_free_min_GiB": 158.95648193359375,
+        "measurement_errors": 0,
+        "resource_guard_triggered": false
+      },
+      "launch_to_restored_seconds": 273.0191514492035,
+      "preservation_passed": true,
+      "exact_owned_cleanup_passed": true
+    }
+  ],
+  "ledger_noop_defect": {
+    "epoch": 1795923483.2782056,
+    "classification": "Retained negative control against frozen19-check extractor used in completed pair",
+    "expected_effect": "reported_no_change",
+    "actual_effect": "reported_patch_mutation",
+    "passes_noop_semantics": false,
+    "frozen_source_unchanged": true,
+    "actual_native_counterexample_source_index": 92,
+    "do_not_rerun_completed_pair": true
+  },
+  "current_version2_software_qualification": "checkpoint-evidence-v2-software-qualification.json",
+  "version2_model_effectiveness_tested": false,
+  "no_pair_retry_or_rescore_as_corrected_version": true,
+  "no_tools_forge_mutations_hidden_reasoning_extraction_training_or_default_change": true,
+  "whole_source_family_and_slash_children_excluded_from_SFT_loss": true,
+  "whole_workflow_qualification": false
+}

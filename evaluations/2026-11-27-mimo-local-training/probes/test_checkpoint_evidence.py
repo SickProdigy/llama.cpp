@@ -55,6 +55,15 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(o["reported_lint_status"], "error")
         self.assertNotIn("reported_test_summary", o)
 
+    def test_explicit_no_change_overrides_success_and_files_modified(self):
+        for name, extra in [("patch", {"success": True}), ("write_file", {"verified": True, "bytes_written": 1})]:
+            with self.subTest(name=name):
+                payload = {**extra, "no_change": True, "files_modified": ["a.py"], "resolved_path": "a.py"}
+                r = build_ledger([call("a", name, {"path": "a.py"}), result("a", payload)])
+                self.assertEqual(r["observations"][0]["effect"], "reported_no_change")
+                self.assertEqual(compact_evidence(r)["reported_file_mutation_result_indices"], {})
+                self.assertEqual(compact_evidence(r)["no_change_result_indices"], [1])
+
     def test_failed_patch_not_promoted_even_with_files_field(self):
         rows = [call("a", "patch", {}), result("a", {"success": False, "files_modified": ["a.py"]})]
         self.assertEqual(build_ledger(rows)["observations"][0]["effect"], "unknown_effect")

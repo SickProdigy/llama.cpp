@@ -1,0 +1,76 @@
+{
+  "epoch": 1795923603.3674128,
+  "passed": true,
+  "extractor_version": 2,
+  "standalone_tests_passed": 20,
+  "extractor_sha256": "80d9774aef693e86d35d2003e3cde858777e72879505051be4f933906e2054df",
+  "tests_sha256": "be27885dfb0fab8f9e5bf3ea5c18e8089ce9ef91cc0ce5f82e3853bda037bc29",
+  "sources": [
+    {
+      "source_kind": "autospam",
+      "source_relative": "native-mimo-q6-rb2k-cold-20261128/autospam_rate_transition/llm-records/00167.request.json",
+      "source_request_sha256": "d79bfd67bba7da3ce3a8e4ac0139b78bc8700641a46fa876ca8ba89c82cd9100",
+      "source_interval": [
+        1,
+        59
+      ],
+      "explicit_scaffolding_user_indices": [],
+      "matched_receipts": 28,
+      "effect_counts": {
+        "unknown_effect": 3,
+        "read_request_receipt": 10,
+        "reported_patch_mutation": 9,
+        "pytest_process": 4,
+        "read_only_sed": 2
+      },
+      "no_change_result_indices": [],
+      "latest_reported_test_counts": {
+        "failed": 2,
+        "passed": 19
+      },
+      "all_bindings_and_expected_observations_match": true
+    },
+    {
+      "source_kind": "announcer",
+      "source_relative": "native-vibe-q4-ann-cold-20261128/announcer_queued_send_authority/llm-records/00056.request.json",
+      "source_request_sha256": "416785749cbf1109a4e4a34d164270749e1bc7073c70a5c97bd6653ed43eaba2",
+      "source_interval": [
+        1,
+        95
+      ],
+      "explicit_scaffolding_user_indices": [
+        1
+      ],
+      "matched_receipts": 47,
+      "effect_counts": {
+        "unknown_effect": 33,
+        "read_request_receipt": 3,
+        "reported_patch_mutation": 6,
+        "reported_file_write": 1,
+        "pytest_process": 3,
+        "reported_no_change": 1
+      },
+      "no_change_result_indices": [
+        92
+      ],
+      "latest_reported_test_counts": {
+        "failed": 5,
+        "passed": 11
+      },
+      "all_bindings_and_expected_observations_match": true
+    }
+  ],
+  "retained_v1_negative_control": {
+    "epoch": 1795923483.2782056,
+    "classification": "Retained negative control against frozen19-check extractor used in completed pair",
+    "expected_effect": "reported_no_change",
+    "actual_effect": "reported_patch_mutation",
+    "passes_noop_semantics": false,
+    "frozen_source_unchanged": true,
+    "actual_native_counterexample_source_index": 92,
+    "do_not_rerun_completed_pair": true
+  },
+  "v1_pair_not_replayed_or_rescored_as_v2": true,
+  "software_and_source_correspondence_only_not_model_quality": true,
+  "no_production_install_or_training_data_change": true
+}
