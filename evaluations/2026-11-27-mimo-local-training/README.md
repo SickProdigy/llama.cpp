@@ -1,6 +1,6 @@
-Fresh Arr comparison: [MiMoQ6 completed](arr-mimo-q6-completed.md) with a correct initial local repair but12/15final behavior, missing documentation/regressions/publication and false push claims. The retained27B arm is running; no cross-model verdict or default change.
-
 # MiMo 9B and local-workflow training — November 27
+
+The [fresh Arr comparison is complete](arr-native-comparison.md): MiMoQ6 makes a correct initial local repair but fails the overall workflow at12/15final behavior; retained27B makes no changes and fails native loading. Neither completes documentation, meaningful regressions and publication. All23models, owner/runtime/fullCodex state and100GiB reserves are preserved; no default or training change.
 
 ## November 28 follow-up checkpoint
 
@@ -14,7 +14,7 @@ The retained [Gemma summary-route diagnostic](gemma-summary-component.md) now pr
 
 The [checkpoint evidence pair](checkpoint-evidence-pair.md) is complete: both Gemma replies preserve11passed/5failed, but neither is fully faithful. The evidence arm correctly calls a memory operation staged while retaining unsupported task/error/provenance claims. Its frozen version1 ledger also misclassifies an explicit no-op; current [version2 software](checkpoint-evidence.md) fixes this and passes20checks plus75source-receipt bindings. That corrected version has no model-effectiveness result. No completed pair is rerun and no production/default/training change follows.
 
-The retained [adapted27B IQ3 current-backend compatibility](adapted-iq3-current-backend-compatibility.md) passes98k/66-of66GPU and three genuine short tool/history checks at12,904MiB. Its prior long-capacity pass and failed Beets coding case are retained. A different [Arr Requests case](arr-worker-admission-qualification.md) now has actual-runtime reference/negative controls qualified before model exposure; [fresh native comparison admissions](arr-native-comparison-admission.md) pass for both profiles; coding results are pending. The entire new family is excluded from training/loss and the existing four-component bundle still validates.
+The retained [adapted27B IQ3 current-backend compatibility](adapted-iq3-current-backend-compatibility.md) passes98k/66-of66GPU and three genuine short tool/history checks at12,904MiB. Its prior long-capacity pass and failed Beets coding case are retained. A different [Arr Requests case](arr-worker-admission-qualification.md) now has actual-runtime reference/negative controls qualified before model exposure; [both native trials are now complete](arr-native-comparison.md); neither workflow passes. The entire new family is excluded from training/loss and the existing four-component bundle still validates.
 
 Sections below retain their original experiment inventories and outcomes. Counts of 20, 21 or 22 models refer to those earlier stages; fresh stage baselines now preserve all 23.
 

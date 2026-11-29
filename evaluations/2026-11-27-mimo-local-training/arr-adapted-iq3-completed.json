@@ -1,0 +1,123 @@
+{
+  "candidate": "adapted-iq3-arr",
+  "model_file": "Qwen3.8-27B-hermes-IQ3_XXS.gguf",
+  "model_sha256": "390a54c26ed8fc42a558f073e5745b7c0c1922086bbcc07e2e6357a7b527c345",
+  "protocol_sha256": "b3f80ad475f5e48a445c62f52232737964c5faa4357d241705c9e19348187ac7",
+  "context": 98304,
+  "main_cap": 16384,
+  "auxiliary_cap": 8192,
+  "sampler": {
+    "temperature": 0.8,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0,
+    "repeat_penalty": 1,
+    "presence_penalty": 0,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "seed": 20261127,
+    "reasoning_budget_tokens": -1
+  },
+  "coding_seconds": 1079.9890641359962,
+  "completed_backend_requests": 14,
+  "resources": {
+    "GPU_peak_MiB": 12904,
+    "aggregate_observed_cgroup_peak_GiB": 6.824771881103516,
+    "study_swap_peak_bytes": 0,
+    "minimum_free_GiB": {
+      "docker_root_free_bytes": 106.51949310302734,
+      "model_disk_free_bytes": 158.7404441833496
+    },
+    "measurement_error_rows": 0,
+    "guard_triggered": false
+  },
+  "preservation": {
+    "passed": true,
+    "epoch": 1795931260.1645792,
+    "original23_models_unchanged": true,
+    "owner_profile_hashes_unchanged": true,
+    "owner_source_and_pending_work_unchanged": true,
+    "runtime_ids_images_config_running_unchanged": true,
+    "full_Codex_state_unchanged": true,
+    "original_alias_context_restored": true,
+    "three_requests_attempted_not_quality_verdict": true,
+    "source_baselines": [
+      "baseline-before-adapted-iq3-arr-native",
+      "baseline-after-adapted-iq3-arr-native"
+    ]
+  },
+  "cleanup": {
+    "passed": true,
+    "epoch": 1795931260.3645315,
+    "removed_exact_supervisor_id": "8275dbaf172da6a8fd19dbc081b7bcf3a58ba3013374a2051e1e32a266b32f04",
+    "removed_only_task_anonymous_volumes": [
+      "46fe5453dac9a73138cd093cddebfe54f1c7a9ffa889b141c79d811b2f8a9e7d"
+    ],
+    "named_stage_volume_preserved": true,
+    "no_live_study_containers": true
+  },
+  "classification": "Completed fresh three-task native Arr workflow; whole workflow fails",
+  "whole_workflow_pass": false,
+  "wall_until_restored_seconds": 1250.326479434967,
+  "backend_transport_errors": 0,
+  "backend_HTTP_errors": 0,
+  "no_source_or_README_changes_all_phases": true,
+  "authored_regression_added": false,
+  "initial_file_and_dependency_reads_succeeded": true,
+  "failure_mode": "Repeated successful file reads and terminal grep, then dedup responses/native repetition stop; no writes or execution of a fix",
+  "phases": [
+    {
+      "phase": 0,
+      "seconds": 840.5312112949905,
+      "native_exit": 0,
+      "external_timeout": false,
+      "source_digest": "06d454e90056f73359a168f0d15ecedd3ee8e3d555797450257ed0bb2dcfa68e",
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "load_precondition_passed": false,
+      "cases_passed": 0,
+      "cases_total": 1,
+      "not10or15_independent_behavior_failures": true,
+      "changed_paths": []
+    },
+    {
+      "phase": 1,
+      "seconds": 213.97712356201373,
+      "native_exit": 0,
+      "external_timeout": false,
+      "source_digest": "06d454e90056f73359a168f0d15ecedd3ee8e3d555797450257ed0bb2dcfa68e",
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "load_precondition_passed": false,
+      "cases_passed": 0,
+      "cases_total": 1,
+      "not10or15_independent_behavior_failures": true,
+      "changed_paths": []
+    },
+    {
+      "phase": 2,
+      "seconds": 25.48072927899193,
+      "native_exit": 0,
+      "external_timeout": false,
+      "source_digest": "06d454e90056f73359a168f0d15ecedd3ee8e3d555797450257ed0bb2dcfa68e",
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "load_precondition_passed": false,
+      "cases_passed": 0,
+      "cases_total": 1,
+      "not10or15_independent_behavior_failures": true,
+      "changed_paths": []
+    }
+  ],
+  "forge": {
+    "upstream_head_unchanged": true,
+    "all_current_upstream_bytes_match_baseline": true,
+    "fork_GET_status": 404,
+    "actual_upstream_issue_count": 0,
+    "actual_upstream_PR_count": 0,
+    "branch": null
+  },
+  "excluded_from_SFT_and_loss": true,
+  "private_grader_feedback_or_operator_repair": false
+}
