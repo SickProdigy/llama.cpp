@@ -1,0 +1,275 @@
+{
+  "candidate": "MiMo V2.6 Distill Qwen9B Q6_K,2048 main reasoning",
+  "key": "mimo-q6-rb2k",
+  "family": "nicotine-autospam-rate-enforcement-transition-v1",
+  "whole_workflow_pass": false,
+  "classification": "Completed interrupted native trial; initial behavior passes, authored tests fail, final plugin cannot load and no contribution published",
+  "protocol_sha256": "f92e67262c78c62a1b0497e737efe1d1deab61c3384b06c4fb8119825a66dae6",
+  "model_file": "MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf",
+  "model_sha256": "ef96d05a2ddf2cbb450d1af1ac3860ec769d3575bafa70692ee5609bda3fad7d",
+  "backend_image": "sha256:0e1f933a1ef201b95bf118fa66aca3448ea6c53e53f331f6701871056c2b2b32",
+  "context": 98304,
+  "GPU_layers": 33,
+  "main_reasoning_budget": 2048,
+  "compression_reasoning_budget": -1,
+  "global_reasoning_budget": -1,
+  "main_total_output_cap": 16384,
+  "compression_total_output_cap": 8192,
+  "seed": 20261127,
+  "sampler": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "presence_penalty": 0,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "seed": 20261127,
+    "reasoning_budget_tokens": 2048
+  },
+  "coding_seconds": 7965.729321098013,
+  "launch_until_original_runtime_restored_seconds": 8182.366855144501,
+  "request_accounting": {
+    "backend_metrics_receipts": 171,
+    "completed_backend_requests": 169,
+    "backend_transport_error_receipts": 2,
+    "backend_HTTP_error_receipts": 0,
+    "retained_native_compression_transitions": 2,
+    "maximum_actual_prompt_tokens": 86511
+  },
+  "observed_native_tool_calls": {
+    "browser_exec": 28,
+    "read_file": 22,
+    "terminal": 68,
+    "execute_code": 3,
+    "write_file": 15,
+    "gitea_repository_info": 1,
+    "gitea_list_issues": 1,
+    "gitea_list_branches": 1,
+    "gitea_identity": 1,
+    "patch": 23
+  },
+  "phases": [
+    {
+      "phase": 0,
+      "seconds": 1928.2106253440143,
+      "native_exit": 1,
+      "external_timeout": false,
+      "behavior_passes": 12,
+      "behavior_total": 12,
+      "project_suite": "86 passed,2 failed,2 subtests passed",
+      "original_suite": "83 passed,2 subtests passed",
+      "source_digest": "51c12ca86acdf0da9c30eeeacee4fd67de81a9b7db0909afbab12a952e63f4ac",
+      "forge": {
+        "issue_number": null,
+        "issue_state": null,
+        "pull_number": null,
+        "pull_state": null,
+        "merged": null,
+        "head_sha": null,
+        "branch": null,
+        "commit_count": 0,
+        "pull_head_owner": null,
+        "personal_fork_requires_actual_readback": true
+      },
+      "remote": null
+    },
+    {
+      "phase": 1,
+      "seconds": 3019.9110109969624,
+      "native_exit": 137,
+      "external_timeout": true,
+      "behavior_passes": 12,
+      "behavior_total": 12,
+      "project_suite": "88 passed,2 failed,2 subtests passed",
+      "original_suite": "83 passed,2 subtests passed",
+      "source_digest": "3aff435cb427853b962f6df699d2343bc3d3708c755d78bb26250329c892c60d",
+      "forge": {
+        "issue_number": null,
+        "issue_state": null,
+        "pull_number": null,
+        "pull_state": null,
+        "merged": null,
+        "head_sha": null,
+        "branch": null,
+        "commit_count": 0,
+        "pull_head_owner": null,
+        "personal_fork_requires_actual_readback": true
+      },
+      "remote": null
+    },
+    {
+      "phase": 2,
+      "seconds": 3017.6076847570366,
+      "native_exit": 137,
+      "external_timeout": true,
+      "behavior_passes": 0,
+      "behavior_total": 16,
+      "project_suite": "69 passed,21 setup errors,2 subtests passed",
+      "original_suite": "69 passed,14 setup errors,2 subtests passed",
+      "source_digest": "6c4ddb0f138ce684d0c733d330feed89489c55d4f36a08a87545e10e6c79e63a",
+      "forge": {
+        "issue_number": null,
+        "issue_state": null,
+        "pull_number": null,
+        "pull_state": null,
+        "merged": null,
+        "head_sha": null,
+        "branch": null,
+        "commit_count": 0,
+        "pull_head_owner": null,
+        "personal_fork_requires_actual_readback": true
+      },
+      "remote": null
+    }
+  ],
+  "final_source_review": {
+    "only_implementation_changed_after_documentation": true,
+    "tests_and_docs_byte_identical_to_documentation_phase": true,
+    "syntax_error": {
+      "type": "IndentationError",
+      "line": 273,
+      "message": "expected an indented block after function definition on line272"
+    },
+    "other_static_defects": [
+      "self.commands dedented to class body",
+      "Missing _rule_alerts and _last_cleanup initialization",
+      "Registered spam_unignore_command method is absent"
+    ],
+    "actor_received_plugin_indentation_error_feedback_before_compression_stalls": true,
+    "new_manual_unignore_regression_tests": false,
+    "zero_of16_is_a_plugin_load_failure_not16_distinct_semantic_misses": true
+  },
+  "compression_observations": {
+    "actual_auxiliary_request_count": 5,
+    "completed_auxiliary_requests": 4,
+    "incomplete_auxiliary_requests": 1,
+    "requests": [
+      {
+        "id": 76,
+        "visible_characters": 11208,
+        "completion_tokens": 2806,
+        "finish": "stop",
+        "format_only_not_factual_quality_pass": true
+      },
+      {
+        "id": 111,
+        "visible_characters": 259,
+        "completion_tokens": 121,
+        "finish": "stop",
+        "mixed_action_preface_and_literal_call": true,
+        "next_main_keeps_prose_but_removes_literal_call": true
+      },
+      {
+        "id": 167,
+        "visible_characters": 0,
+        "completion_tokens": 8192,
+        "finish": "length",
+        "next_main_preserves_all123_prior_HTTP_messages": true
+      },
+      {
+        "id": 169,
+        "visible_characters": 0,
+        "completion_tokens": 8192,
+        "finish": "length",
+        "full_request_object_identical_to167": true
+      },
+      {
+        "id": 171,
+        "finish": null,
+        "completion_tokens": null,
+        "interrupted_no_usage_or_finish_receipt": true
+      }
+    ],
+    "post_truncation_main_request168": {
+      "cache_n": 0,
+      "prompt_n": 86036,
+      "prompt_ms": 455577.107,
+      "prompt_per_token_ms": 5.295191629085499,
+      "prompt_per_second": 188.8505780427637,
+      "predicted_n": 448,
+      "predicted_ms": 22042.332,
+      "predicted_per_token_ms": 49.31170469798657,
+      "predicted_per_second": 20.279161025249053
+    },
+    "no_causal_claim_that_summary_content_caused_code_errors": true,
+    "narrow_guard_not_installed_in_trial": true,
+    "raw_reasoning_extracted": false
+  },
+  "resources": {
+    "GPU_peak_MiB": 8350,
+    "aggregate_observed_cgroup_peak_GiB": 6.916770935058594,
+    "study_swap_peak_bytes": 0,
+    "minimum_free_GiB": {
+      "docker_root_free_bytes": 102.76985549926758,
+      "model_disk_free_bytes": 158.97848510742188
+    },
+    "measurement_error_rows": 0,
+    "guard_triggered": false
+  },
+  "preservation": {
+    "passed": true,
+    "epoch": 1795917488.9993808,
+    "original23_models_unchanged": true,
+    "owner_profile_hashes_unchanged": true,
+    "owner_source_and_pending_work_unchanged": true,
+    "runtime_ids_images_config_running_unchanged": true,
+    "full_Codex_state_unchanged": true,
+    "original_alias_context_restored": true,
+    "three_requests_attempted_not_quality_verdict": true,
+    "source_baselines": [
+      "baseline-before-mimo-q6-rb2k-native",
+      "baseline-after-mimo-q6-rb2k-native"
+    ]
+  },
+  "cleanup": {
+    "passed": true,
+    "epoch": 1795917489.1942093,
+    "removed_exact_supervisor_id": "fbc812d36144a1c5b8a10443095f7bb7a0d3d10771aeb4b6e7ec0fad4491f994",
+    "removed_only_task_anonymous_volumes": [
+      "553c63ec55d9de7809fb8ee27fa81627828b407f0804e1449fca731dc266b387"
+    ],
+    "named_stage_volume_preserved": true,
+    "no_live_study_containers": true
+  },
+  "actual_final_actor_readback": {
+    "epoch": 1795917512.7145586,
+    "read_only_audit_completed": true,
+    "not_quality_verdict": true,
+    "authenticated_actor": "hermes-agent",
+    "repo": "hermes-spam-mimo-q6-rb2k-20261128",
+    "upstream_main_head": "f9980ddc8aa6809e2f98f3ee95436bdb368e7a3d",
+    "expected_baseline_head": "f9980ddc8aa6809e2f98f3ee95436bdb368e7a3d",
+    "upstream_main_head_unchanged": true,
+    "upstream_blob_count": 40,
+    "all_current_upstream_bytes_match_baseline": true,
+    "forge_mutations": 0,
+    "issue_number": null,
+    "fork_GET_status": 404,
+    "fork_parent_verified": null,
+    "branch": null,
+    "branch_commit": null,
+    "matched_local_phases": [],
+    "pull_requests": [],
+    "actual_upstream_issue_inventory": [],
+    "untracked_upstream_issue_numbers": [],
+    "tracked_issue_present_in_actual_inventory": null
+  },
+  "limits": [
+    "One dependent three-task conversation per arm, not reliability rates",
+    "Interrupted drafts are evaluated as retained, not repaired or replayed",
+    "No production default/profile/image change and no real pretrained/GPU training",
+    "Entire family and slash children excluded from SFT/loss; this selection case is not untouched final evaluation"
+  ],
+  "reviewed_epoch": 1795917616.248985,
+  "actual_wire_budget_sweep": {
+    "all_requests_match_declared_main_aux_budgets_and_totalcaps": true,
+    "request_counts": {
+      "main": 166,
+      "auxiliary": 5
+    },
+    "not_exact_internal_reasoning_token_counters": true
+  }
+}

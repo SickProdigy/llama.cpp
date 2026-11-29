@@ -40,4 +40,4 @@ A separate follow-up is registered for rejecting standalone tool-invocation-shap
 
 Observed GPU peak is 8,350 MiB; aggregate study cgroup peak 6.93 GiB, study swap 0, no guard event or measurement error. Minimum free space is 108.36 GiB on Docker storage and 159.15 GiB on the model filesystem. Strict 23-model-record/profile/owner-source-and-pending-work/runtime/full-Codex preservation passes, original alias/context is restored and exact owned cleanup completes. The useful named staging volume is retained. No production image/profile/default, training stack or driver is changed.
 
-[Machine-readable evidence and final readback](native-mimo-q6-unrestricted-autospam-summary.json). The capped arm still needs its own completed correctness/publication/documentation result before judging a practical improvement.
+[Machine-readable evidence and final readback](native-mimo-q6-unrestricted-autospam-summary.json). The [capped arm is now complete](native-mimo-q6-capped-autospam.md) and is not an improvement in this comparison: an final plugin that cannot load, no publication and 132.76 coding minutes. [Paired conclusion and limits](autospam-reasoning-comparison.md).

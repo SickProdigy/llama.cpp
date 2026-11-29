@@ -1,0 +1,122 @@
+{
+  "scope": "Completed three phases of both arms; backend numeric SSE timing metadata, no hidden reasoning",
+  "limits": [
+    "Totals exclude partial/transport-error requests; missing work is not zero",
+    "Prompt/generation timings are backend reports, not exclusive full wall time",
+    "Queue time is received-to-backend-start; cause not assigned",
+    "Different retained trajectories are not isolated throughput or reliability measurements"
+  ],
+  "arms": {
+    "mimo-q6-rbu": [
+      {
+        "phase": 0,
+        "native_seconds": 2767.703747397987,
+        "native_exit": 1,
+        "external_timeout": false,
+        "completed_requests_with_timings": 61,
+        "complete_missing_timings": [
+          62
+        ],
+        "incomplete_or_error_request_ids_excluded": [],
+        "totals": {
+          "prompt_seconds": 668.732804,
+          "generation_seconds": 1764.565773,
+          "processed_prompt_tokens": 137577,
+          "generated_tokens": 41659,
+          "queue_seconds": 0.032853126525878906
+        }
+      },
+      {
+        "phase": 1,
+        "native_seconds": 224.41718798299553,
+        "native_exit": 0,
+        "external_timeout": false,
+        "completed_requests_with_timings": 15,
+        "complete_missing_timings": [],
+        "incomplete_or_error_request_ids_excluded": [],
+        "totals": {
+          "prompt_seconds": 50.509201000000004,
+          "generation_seconds": 155.407588,
+          "processed_prompt_tokens": 9009,
+          "generated_tokens": 3711,
+          "queue_seconds": 0.0063076019287109375
+        }
+      },
+      {
+        "phase": 2,
+        "native_seconds": 795.3796433539828,
+        "native_exit": 1,
+        "external_timeout": false,
+        "completed_requests_with_timings": 1,
+        "complete_missing_timings": [],
+        "incomplete_or_error_request_ids_excluded": [
+          79
+        ],
+        "totals": {
+          "prompt_seconds": 4.523408000000001,
+          "generation_seconds": 6.330499,
+          "processed_prompt_tokens": 786,
+          "generated_tokens": 161,
+          "queue_seconds": 0.00040030479431152344
+        }
+      }
+    ],
+    "mimo-q6-rb2k": [
+      {
+        "phase": 0,
+        "native_seconds": 1928.2106253440143,
+        "native_exit": 1,
+        "external_timeout": false,
+        "completed_requests_with_timings": 60,
+        "complete_missing_timings": [
+          61
+        ],
+        "incomplete_or_error_request_ids_excluded": [],
+        "totals": {
+          "prompt_seconds": 270.18304,
+          "generation_seconds": 1447.686134,
+          "processed_prompt_tokens": 52141,
+          "generated_tokens": 34199,
+          "queue_seconds": 0.028571367263793945
+        }
+      },
+      {
+        "phase": 1,
+        "native_seconds": 3019.9110109969624,
+        "native_exit": 137,
+        "external_timeout": true,
+        "completed_requests_with_timings": 62,
+        "complete_missing_timings": [],
+        "incomplete_or_error_request_ids_excluded": [
+          124
+        ],
+        "totals": {
+          "prompt_seconds": 908.082607,
+          "generation_seconds": 1779.599828,
+          "processed_prompt_tokens": 189408,
+          "generated_tokens": 40201,
+          "queue_seconds": 0.032636404037475586
+        }
+      },
+      {
+        "phase": 2,
+        "native_seconds": 3017.6076847570366,
+        "native_exit": 137,
+        "external_timeout": true,
+        "completed_requests_with_timings": 46,
+        "complete_missing_timings": [],
+        "incomplete_or_error_request_ids_excluded": [
+          171
+        ],
+        "totals": {
+          "prompt_seconds": 1353.358167,
+          "generation_seconds": 1128.671645,
+          "processed_prompt_tokens": 263570,
+          "generated_tokens": 25968,
+          "queue_seconds": 95.65038657188416
+        }
+      }
+    ]
+  },
+  "generated_epoch": 1795917748.9682734
+}
