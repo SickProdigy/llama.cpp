@@ -36,6 +36,9 @@ native plugin manager or fallback path.
 Before enabling in any new model experiment, finish the unchanged main-budget
 comparison. Then exercise the actual pinned plugin loader, compressor, auxiliary
 HTTP handling and existing failure/fallback paths in a separate CPU-only control.
+The [prospective native probe](../../evaluations/2026-11-27-mimo-local-training/probes/compression_guard_native.py)
+is prepared for those checks but has not run. Its output must be assessed against
+paired guard-off controls; successful execution alone is not a qualification.
 Check a normal summary, a bare invocation, a genuine summary quoting calls,
 existing provider/length/cancellation errors, and preserved user/tool provenance.
 Use an isolated profile and record actual call counts; wrapper unit tests are
