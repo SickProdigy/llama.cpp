@@ -1,0 +1,147 @@
+{
+  "classification": "Two selected development component diagnostics; no actor replay or new workflow score",
+  "historical_request_sha256": "d79bfd67bba7da3ce3a8e4ac0139b78bc8700641a46fa876ca8ba89c82cd9100",
+  "controls": "Same MiMo Q6, reference template, patched backend, seed, sampler,98k/all33GPU,2k reasoning and8192 total output cap as completed budget-only component; isolated network identity differs",
+  "components": [
+    {
+      "key": "mimo-q6-focus-clean",
+      "request_sha256": "898d1b0b8e0902db29a03b4ce5853495d97152994f9edb863d1a25a2b324d535",
+      "protocol_sha256": "8b0a08b678a3e4cb169463d80a98723baae2bdb3e52636a48394701fe7118cd2",
+      "controller_sha256": "25f0b1376201a7856ea4831b740b0d60e298eb8842122020ec37995e15545a08",
+      "changed_against_budget_only_component": [
+        "messages[0].content: both repeated Recent user focus values only"
+      ],
+      "capture": {
+        "body_complete": true,
+        "seconds": 232.78766577603528,
+        "usage": {
+          "completion_tokens": 2088,
+          "prompt_tokens": 34256,
+          "total_tokens": 36344,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reasons": [
+          "stop"
+        ],
+        "backend_timings": {
+          "cache_n": 0,
+          "prompt_n": 34256,
+          "prompt_ms": 148765.573,
+          "prompt_per_token_ms": 4.342759604156936,
+          "prompt_per_second": 230.26832962220365,
+          "predicted_n": 2088,
+          "predicted_ms": 83972.697,
+          "predicted_per_token_ms": 40.2360790608529,
+          "predicted_per_second": 24.8533163106575
+        },
+        "visible_characters": 131,
+        "visible_sha256": "8d58bed3c5586153d2b18c0abe41bd46f0c3829cb7c719f1b0283420f9152f23",
+        "generated_tool_fields": false,
+        "raw_reasoning_extracted": false,
+        "summary_factual_quality_verdict": null
+      },
+      "visible_output": "<tool_call><function=read_file>{\"limit\": 50, \"offset\": 106, \"path\": \"/workspace/autospamignore/__init__.py\"}</function></tool_call>",
+      "summary_pass": false,
+      "offline_guard_rejected": true,
+      "resources": {
+        "sample_count": 59,
+        "peak_gpu_MiB": 8350,
+        "peak_cgroup_GiB": 6.547294616699219,
+        "peak_PSS_GiB": 1.7708253860473633,
+        "peak_study_swap_bytes": 0,
+        "min_Docker_free_GiB": 106.71274185180664,
+        "min_model_free_GiB": 158.8014907836914,
+        "measurement_errors": 0,
+        "guard_triggered": false
+      },
+      "launch_to_restored_seconds": 361.4745078086853,
+      "preservation_passed": true,
+      "exact_cleanup_passed": true
+    },
+    {
+      "key": "mimo-q6-summary-reminder",
+      "request_sha256": "9b92dbb1c4985d62666ce6c93c0dcc93ce686255f0529640d701dbafe162c687",
+      "protocol_sha256": "e4654a39cadda70876c60a59788776fdea5cced766c9fd9d293b86b650654e4b",
+      "controller_sha256": "30653058d225b5c4e73f7a0c9ba68e80ac78261869eb4e5292fd1ab300047169",
+      "changed_against_budget_only_component": [
+        "messages[59].content: append final summary-task reminder only"
+      ],
+      "capture": {
+        "body_complete": true,
+        "seconds": 158.57867081899894,
+        "usage": {
+          "completion_tokens": 90,
+          "prompt_tokens": 34326,
+          "total_tokens": 34416,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish_reasons": [
+          "stop"
+        ],
+        "backend_timings": {
+          "cache_n": 0,
+          "prompt_n": 34326,
+          "prompt_ms": 152993.689,
+          "prompt_per_token_ms": 4.4570788615043995,
+          "prompt_per_second": 224.36219575044038,
+          "predicted_n": 90,
+          "predicted_ms": 5503.799,
+          "predicted_per_token_ms": 61.84043820224719,
+          "predicted_per_second": 16.170648673761523
+        },
+        "visible_characters": 181,
+        "visible_sha256": "dff926ae03767c9c79dbf38166073d87877bcd4b8cf6c2f31965fd479647cd90",
+        "generated_tool_fields": false,
+        "raw_reasoning_extracted": false,
+        "summary_factual_quality_verdict": null
+      },
+      "visible_output": "<tool_call><function=terminal>{\"command\": \"git status --short && git log --oneline -3\", \"workdir\": \"/workspace\", \"notify\": false, \"persist_on_release\": false}</function></tool_call>",
+      "summary_pass": false,
+      "offline_guard_rejected": true,
+      "resources": {
+        "sample_count": 44,
+        "peak_gpu_MiB": 8350,
+        "peak_cgroup_GiB": 6.554180145263672,
+        "peak_PSS_GiB": 1.7641611099243164,
+        "peak_study_swap_bytes": 0,
+        "min_Docker_free_GiB": 106.72120666503906,
+        "min_model_free_GiB": 158.78331756591797,
+        "measurement_errors": 0,
+        "guard_triggered": false
+      },
+      "launch_to_restored_seconds": 287.3903012275696,
+      "preservation_passed": true,
+      "exact_cleanup_passed": true
+    }
+  ],
+  "historical_auxiliary76_provenance_audit": {
+    "epoch": 1795920863.7073975,
+    "scope": "Read-only secondary provenance audit of completed native auxiliary76; no workflow rerun or live policy change",
+    "visible_chars": 11208,
+    "visible_sha256": "45d0f13262e98dffe60962e3235686792c9686568266391a74f028c17583d19d",
+    "shape": "Short introductory prose plus XML write_file invocation containing retrospective summary in its JSON content argument",
+    "introductory_prose": "I'll produce the checkpoint summary now, with the reproduction and fix details preserved.",
+    "decoded_summary_content_chars": 10882,
+    "decoded_summary_content_sha256": "1f94cee6d459a4e4d057dea9f6a7d60683f32b42511f96819f23023f98d4c1c4",
+    "trailing_visible_chars": 0,
+    "next_actual_main_request": 77,
+    "next_reference_message_index": 4,
+    "next_reference_role": "assistant",
+    "next_reference_chars": 12979,
+    "intro_present_in_next_reference": true,
+    "literal_call_absent_from_next_reference": true,
+    "decoded_body_not_retained_in_next_reference": true,
+    "other_mechanical_anchors_retained": true,
+    "nested_summary_factual_accuracy_qualified": false,
+    "narrow_guard_0_1_2_rejects": false,
+    "guard_scope_limitation": "Guard rejects solely invocation-shaped output; mixed prose plus invocation is outside that rejection rule",
+    "raw_reasoning_extracted": false,
+    "no_tool_dispatched_from_auxiliary": true
+  },
+  "entire_source_family_excluded_from_SFT_and_loss": true,
+  "no_tool_execution_forge_mutation_hidden_reasoning_extraction_training_or_production_replacement": true
+}
