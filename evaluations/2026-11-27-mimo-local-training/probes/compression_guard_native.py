@@ -92,7 +92,14 @@ with contextlib.redirect_stdout(sys.stderr):
         payload = {"id": "synthetic-compression", "object": "chat.completion", "created": 0, "model": body["model"],
                    "choices": [{"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": finish}],
                    "usage": {"prompt_tokens": 100, "completion_tokens": 30, "total_tokens": 130}}
-        assert not body.get("stream"), "Unexpected streaming lane requires separate qualification"
+        if body.get("stream"):
+            common = {"id": payload["id"], "object": "chat.completion.chunk", "created": 0, "model": body["model"]}
+            events = [
+                {**common, "choices": [{"index": 0, "delta": {"role": "assistant", "content": content}, "finish_reason": None}]},
+                {**common, "choices": [{"index": 0, "delta": {}, "finish_reason": finish}], "usage": payload["usage"]},
+            ]
+            wire = "".join("data: " + json.dumps(event) + "\n\n" for event in events) + "data: [DONE]\n\n"
+            return httpx.Response(200, request=request, headers={"content-type": "text/event-stream"}, content=wire.encode())
         return httpx.Response(200, request=request, json=payload)
 
     try:
@@ -122,6 +129,7 @@ with contextlib.redirect_stdout(sys.stderr):
         result = {
             "case": args.case, "guard_requested": args.guard, "guard_active": active,
             "mock_HTTP_calls": len(seen), "request_models": [b["model"] for b in seen],
+            "actual_native_request_stream_flags": [bool(b.get("stream")) for b in seen],
             "input_messages": len(messages), "output_messages": len(output),
             "semantic_input_unchanged": True, "semantic_output_equals_input": semantic(output) == semantic(before),
             "fallback_used": bool(getattr(compressor, "_last_summary_fallback_used", False)),
