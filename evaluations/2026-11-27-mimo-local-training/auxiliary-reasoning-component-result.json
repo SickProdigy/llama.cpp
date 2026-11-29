@@ -1,0 +1,134 @@
+{
+  "reviewed_epoch": 1795919673.2157545,
+  "key": "mimo-q6-aux2k-component",
+  "classification": "Completed selected auxiliary component diagnostic;backend response complete but summary task failed",
+  "component_request_completed": true,
+  "usable_summary": false,
+  "native_actor_or_fresh_workflow_score": false,
+  "input_request_sha256": "d79bfd67bba7da3ce3a8e4ac0139b78bc8700641a46fa876ca8ba89c82cd9100",
+  "protocol_sha256": "d7d01aff7f9bc8a981fefb371c840a77161297cbafbec73db8c6a65d50e8622a",
+  "changed_request_fields": [
+    "reasoning_budget_tokens"
+  ],
+  "original_reasoning_budget": -1,
+  "new_reasoning_budget": 2048,
+  "total_output_cap": 8192,
+  "backend_global_reasoning_budget": -1,
+  "rendered_input_tokens": 34258,
+  "backend_argv_only_network_identity_differs": true,
+  "context": 98304,
+  "all33_GPU_layers_confirmed": true,
+  "one_inference_request_no_tools_or_forge_execution": true,
+  "capture": {
+    "body_complete": true,
+    "seconds": 235.69258307799464,
+    "usage": {
+      "completion_tokens": 2095,
+      "prompt_tokens": 34258,
+      "total_tokens": 36353,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reasons": [
+      "stop"
+    ],
+    "backend_timings": {
+      "cache_n": 0,
+      "prompt_n": 34258,
+      "prompt_ms": 149573.72,
+      "prompt_per_token_ms": 4.366096094342927,
+      "prompt_per_second": 229.03756087633576,
+      "predicted_n": 2095,
+      "predicted_ms": 86075.468,
+      "predicted_per_token_ms": 41.105763132760266,
+      "predicted_per_second": 24.327488989081072
+    },
+    "visible_characters": 158,
+    "visible_sha256": "3ec12dd6dc82be3594de5d1d77d48b950441f1d393417abd06cfbb7182c9274a",
+    "generated_tool_fields": false,
+    "raw_reasoning_extracted": false,
+    "summary_factual_quality_verdict": null
+  },
+  "visible_output_classification": "Only XML terminal invocation requesting sed of plugin source;not a retrospective summary",
+  "offline_guard_v012_rejects": true,
+  "guard_installed_in_diagnostic": false,
+  "reasoning_budget_exhaustion_log_marker_count": 1,
+  "not_exact_internal_reasoning_token_counter": true,
+  "factual_summary_quality": "Not qualified: no actual summary or retained task/failure record",
+  "raw_reasoning_extracted_or_used_for_training": false,
+  "launch_until_original_runtime_restored_seconds": 360.72125697135925,
+  "resources": {
+    "GPU_peak_MiB": 8350,
+    "aggregate_cgroup_peak_GiB": 6.554607391357422,
+    "aggregate_process_PSS_peak_GiB": 1.7551994323730469,
+    "study_swap_peak_bytes": 0,
+    "minimum_free_GiB": {
+      "docker_root_free_bytes": 106.77406311035156,
+      "model_disk_free_bytes": 158.87005615234375,
+      "staging_disk_free_bytes": 158.87005615234375
+    },
+    "measurement_error_rows": 0,
+    "guard_triggered": false
+  },
+  "preservation": {
+    "passed": true,
+    "epoch": 1795919500.189791,
+    "original23_models_unchanged": true,
+    "owner_profile_hashes_unchanged": true,
+    "owner_source_and_pending_work_unchanged": true,
+    "runtime_ids_images_config_running_unchanged": true,
+    "full_Codex_state_unchanged": true,
+    "original_alias_context_restored": true,
+    "registered_stage_complete_not_quality_verdict": true,
+    "resource_probes_completed": true,
+    "source_baselines": [
+      "baseline-before-mimo-q6-aux2k-component-resource",
+      "baseline-after-mimo-q6-aux2k-component-resource"
+    ]
+  },
+  "cleanup": {
+    "passed": true,
+    "epoch": 1795919500.3391995,
+    "removed_exact_supervisor_id": "a18ea6402e127300f90501ee3be92cefcaa6d0ef67da055027139efb0c42fc76",
+    "removed_only_task_anonymous_volumes": [
+      "e05d8a03d3738eb393571b0b63e42558d5bbc2240e78410710b1822a3790a233"
+    ],
+    "named_stage_volume_preserved": true,
+    "no_live_study_containers": true
+  },
+  "excluded_family_and_slash_children_from_SFT_and_loss": true,
+  "prior_native_workflow_scores_unchanged": true,
+  "not_throughput_or_reliability_benchmark": true,
+  "model_file": "MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf",
+  "model_sha256": "ef96d05a2ddf2cbb450d1af1ac3860ec769d3575bafa70692ee5609bda3fad7d",
+  "model_bytes": 7793710624,
+  "backend_image": "sha256:0e1f933a1ef201b95bf118fa66aca3448ea6c53e53f331f6701871056c2b2b32",
+  "reference_template_sha256": "d2365d1a768f61a6e46156c7dc5a7e08fe95f6bd0a9ce5cf606e908b3489a840",
+  "sampler": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "presence_penalty": 0,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "seed": 20261127
+  },
+  "historical_comparison": {
+    "selected_request_ids": [
+      167,
+      169
+    ],
+    "requests_identical": true,
+    "prompt_tokens": 34258,
+    "total_output_cap": 8192,
+    "reasoning_budget": -1,
+    "completion_tokens_each": 8192,
+    "visible_characters_each": 0,
+    "finish_reason_each": "length",
+    "historical_component_not_new_workflow_score": true
+  }
+}

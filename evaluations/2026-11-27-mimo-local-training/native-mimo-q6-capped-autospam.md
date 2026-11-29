@@ -30,7 +30,7 @@ Five actual auxiliary requests produce two retained native compression transitio
 
 Requests 167 and 169 are identical in their full serialized request objects, including seed and budgets. Each ends `length` at 8,192 completion tokens with **zero visible summary characters**. No hidden reasoning text is extracted. After the first truncation, the next main request preserves all 123 prior HTTP messages and adds only the latest assistant/tool exchange. Its backend reports 455.58 seconds processing 86,036 prompt tokens with zero cache reuse, then 22.04 seconds generating 448 tokens. The second identical auxiliary call takes about 8.12 minutes. The last auxiliary request is interrupted and has no usage/finish receipt; do not assign it an exact generated-token count.
 
-These observations establish repeated unsuccessful compression and expensive prompt processing, not a causal explanation for every code error. The narrow, disabled compression guard would not resolve truncation or validate summary facts. Subsequent [0.1.2 native software qualification](compression-guard-native-qualification.md) passes; the separately declared auxiliary-budget diagnostic remains pending. Neither is applied to this trial.
+These observations establish repeated unsuccessful compression and expensive prompt processing, not a causal explanation for every code error. The narrow, disabled compression guard would not resolve truncation or validate summary facts. Subsequent [0.1.2 native software qualification](compression-guard-native-qualification.md) passes; the subsequent [auxiliary-budget diagnostic](auxiliary-reasoning-component.md) also fails to produce a usable summary. Neither is applied to this trial.
 
 ## Actual forge state and preservation
 
