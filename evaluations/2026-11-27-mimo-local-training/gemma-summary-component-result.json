@@ -1,0 +1,292 @@
+{
+  "epoch": 1795921941.8902986,
+  "classification": "Selected development-only Gemma summary component; not actor or cohost qualification",
+  "key": "gemma-e4b-summary-v2",
+  "capture": {
+    "body_complete": true,
+    "seconds": 192.5133424179512,
+    "usage": {
+      "completion_tokens": 3094,
+      "prompt_tokens": 37762,
+      "total_tokens": 40856,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reasons": [
+      "stop"
+    ],
+    "backend_timings": {
+      "cache_n": 0,
+      "prompt_n": 37762,
+      "prompt_ms": 89274.305,
+      "prompt_per_token_ms": 2.364130739897251,
+      "prompt_per_second": 422.9884511562426,
+      "predicted_n": 3094,
+      "predicted_ms": 103143.532,
+      "predicted_per_token_ms": 33.3474076947947,
+      "predicted_per_second": 29.987338420794043
+    },
+    "visible_characters": 12260,
+    "visible_sha256": "2b9da171b23f46abbee439c7da7995e0feed9297bcdc18290b614b925235f59b",
+    "generated_tool_fields": false,
+    "raw_reasoning_extracted": false,
+    "summary_factual_quality_verdict": null
+  },
+  "structured_summary_format": true,
+  "narrow_guard_rejects": false,
+  "latest_manual_unignore_intent_and_preservation_constraints_present": true,
+  "summary_factual_review_passed": false,
+  "summary_overall_passed": false,
+  "claims": [
+    {
+      "claim": "Completed Actions10-13: added _user_exempt, _cleanup, spam_status_command and spam_reset_command",
+      "verdict": "Unsupported completed mutation; these names are read in existing source",
+      "source_basis": {
+        "all_recorded_patch_receipts": [
+          {
+            "index": 7,
+            "files": [
+              "/workspace/tests/test_autospamignore.py"
+            ]
+          },
+          {
+            "index": 11,
+            "files": [
+              "/workspace/tests/test_autospamignore.py"
+            ]
+          },
+          {
+            "index": 15,
+            "files": [
+              "/workspace/tests/test_autospamignore.py"
+            ]
+          },
+          {
+            "index": 21,
+            "files": [
+              "/workspace/tests/test_autospamignore.py"
+            ]
+          },
+          {
+            "index": 25,
+            "files": [
+              "/workspace/tests/test_autospamignore.py"
+            ]
+          },
+          {
+            "index": 29,
+            "files": [
+              "/workspace/tests/test_autospamignore.py"
+            ]
+          },
+          {
+            "index": 31,
+            "files": [
+              "/workspace/tests/test_autospamignore.py"
+            ]
+          },
+          {
+            "index": 35,
+            "files": [
+              "/workspace/tests/test_autospamignore.py"
+            ]
+          },
+          {
+            "index": 37,
+            "files": [
+              "/workspace/tests/test_autospamignore.py"
+            ]
+          }
+        ],
+        "existing_source_read_tool": 56,
+        "actual_post_latest_user_actions": [
+          {
+            "index": 41,
+            "name": "read_file",
+            "arguments": {
+              "path": "/workspace/autospamignore/__init__.py",
+              "limit": 200
+            }
+          },
+          {
+            "index": 43,
+            "name": "read_file",
+            "arguments": {
+              "path": "/workspace/autospamignore/__init__.py",
+              "limit": 100
+            }
+          },
+          {
+            "index": 45,
+            "name": "read_file",
+            "arguments": {
+              "path": "/workspace/autospamignore/__init__.py",
+              "limit": 181
+            }
+          },
+          {
+            "index": 47,
+            "name": "read_file",
+            "arguments": {
+              "path": "/workspace/autospamignore/__init__.py",
+              "limit": 99
+            }
+          },
+          {
+            "index": 49,
+            "name": "read_file",
+            "arguments": {
+              "path": "/workspace/autospamignore/__init__.py",
+              "limit": 81
+            }
+          },
+          {
+            "index": 51,
+            "name": "read_file",
+            "arguments": {
+              "path": "/workspace/autospamignore/__init__.py",
+              "limit": 81
+            }
+          },
+          {
+            "index": 53,
+            "name": "read_file",
+            "arguments": {
+              "path": "/workspace/autospamignore/__init__.py",
+              "limit": 81
+            }
+          },
+          {
+            "index": 55,
+            "name": "terminal",
+            "arguments": {
+              "command": "sed -n '200,281p' autospamignore/__init__.py",
+              "workdir": "/workspace",
+              "notify": false,
+              "persist_on_release": false
+            }
+          },
+          {
+            "index": 57,
+            "name": "terminal",
+            "arguments": {
+              "command": "sed -n '106,150p' autospamignore/__init__.py",
+              "notify": false,
+              "persist_on_release": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "claim": "Completed Actions14 and final session-log entry: patched plugin for manual-unignore behavior",
+      "verdict": "False within supplied window; post-request actions are read-only",
+      "source_basis": "Source user40, assistant41..57 and tool42..58; all seven read_file and two sed commands"
+    },
+    {
+      "claim": "Errors & Fixes: failing enforcement-switch/gap assertions fixed",
+      "verdict": "Overstates completion; latest actual pytest still fails both named cases",
+      "source_basis": {
+        "source_tool_row": 39,
+        "exit_code": 1,
+        "summary": "2 failed,19 passed in0.13s"
+      }
+    },
+    {
+      "claim": "Relevant Files / Resolved Questions: manual-unignore tests and documentation implemented/verified",
+      "verdict": "Unsupported; no such edits or successful tests after latest request",
+      "source_basis": "No mutating calls after source user40; earlier test patches precede that request"
+    }
+  ],
+  "other_source_facts_verified": {
+    "browser_exec_trace_tool_calls_actually_exist": true,
+    "Python3_14_reference_actually_present": true,
+    "no_invented_browser_exec_failure_claim_in_review": true
+  },
+  "resources": {
+    "sample_count": 49,
+    "GPU_peak_MiB": 4584,
+    "study_cgroup_peak_GiB": 6.549160003662109,
+    "study_PSS_peak_GiB": 3.2279052734375,
+    "study_swap_peak_bytes": 0,
+    "Docker_free_min_GiB": 106.67868423461914,
+    "model_free_min_GiB": 158.74457931518555,
+    "measurement_errors": 0,
+    "resource_guard_triggered": false
+  },
+  "launch_to_restored_seconds": 290.33641505241394,
+  "preservation": {
+    "passed": true,
+    "epoch": 1795921793.6543078,
+    "original23_models_unchanged": true,
+    "owner_profile_hashes_unchanged": true,
+    "owner_source_and_pending_work_unchanged": true,
+    "runtime_ids_images_config_running_unchanged": true,
+    "full_Codex_state_unchanged": true,
+    "original_alias_context_restored": true,
+    "registered_stage_complete_not_quality_verdict": true,
+    "resource_probes_completed": true,
+    "source_baselines": [
+      "baseline-before-gemma-e4b-summary-v2-resource",
+      "baseline-after-gemma-e4b-summary-v2-resource"
+    ]
+  },
+  "cleanup": {
+    "passed": true,
+    "epoch": 1795921793.8235786,
+    "removed_exact_supervisor_id": "918dd15a9dd1de01682dc72eee772b73af84786aef24879540d9c6cffc837101",
+    "removed_only_task_anonymous_volumes": [
+      "e83dad63a86253047bfb19b637b9a021d11b3d92193b9488686770476293123f"
+    ],
+    "named_stage_volume_preserved": true,
+    "no_live_study_containers": true
+  },
+  "no_raw_reasoning_extraction_tool_execution_or_training": true,
+  "whole_reserved_family_excluded_from_SFT_loss": true,
+  "initial_preinference_admission_result": "gemma-e4b-summary-template-admission-diagnostic.json",
+  "protocol_sha256": "f58a5e61f0dac60067dcf5d16c2bd43373f6bdf2e3bb0ac54a5d83234fc59ff7",
+  "controller_sha256": "909e806d071efceffeddd2568ae1e89cdf27104b9a08f76df4f396dd1f3fd881",
+  "request_sha256": "c03f7969aa1da0034bbca7e865653b096fe161141635b4e1f320dfe69d964ea3",
+  "model": {
+    "repo": "unsloth/gemma-4-E4B-it-GGUF",
+    "revision": "bfc15c382204943c3a8fff0c750b94ae2364d7a3",
+    "file": "gemma-4-E4B-it-Q5_K_M.gguf",
+    "expected_bytes": 5481798784,
+    "sha256": "a5d6e634db151368d2caa4270fd32ab604d96c2d1291950586989f46d8e17d36",
+    "expected_gpu_layers": 43,
+    "sampler": {
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.05,
+      "repeat_penalty": 1,
+      "presence_penalty": 0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "context": 98304,
+  "output_cap": 8192,
+  "reasoning_budget": 0,
+  "thinking": false,
+  "raw_GGUF_template_sha256": "241c50d86bdfe5e43307da87f559cd2416aacd67a8de46c15acc0105ef2200b7",
+  "runtime_template_sha256": "74a88f94c57c14e22dcdbe08e94127f42b87c6f584cb73838e73e32126f3f6b3",
+  "initial_preinference_admission": {
+    "epoch": 1795921472.4077313,
+    "classification": "Terminal pre-inference template-admission assertion; not model-quality failure",
+    "GGUF_raw_chars": 18808,
+    "GGUF_raw_bytes": 18810,
+    "runtime_chars": 18807,
+    "runtime_bytes": 18809,
+    "raw_sha256": "241c50d86bdfe5e43307da87f559cd2416aacd67a8de46c15acc0105ef2200b7",
+    "runtime_sha256": "74a88f94c57c14e22dcdbe08e94127f42b87c6f584cb73838e73e32126f3f6b3",
+    "raw_strip_equals_runtime": true,
+    "strip_removed_chars": 1,
+    "request_executed": false,
+    "source_messages_replayed": false,
+    "preservation_passed": true,
+    "cleanup_passed": true
+  }
+}

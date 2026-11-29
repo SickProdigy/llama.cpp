@@ -23,6 +23,6 @@ The prior “not a standalone invocation” classification remains accurate but 
 
 Both components peak at8,350MiB GPU memory. Aggregate study cgroup peaks are6.55GiB, process PSS below1.78GiB, and study swap is zero. Minimum observed Docker reserves exceed106.71GiB and model reserves158.78GiB; no guard event or measurement error occurs. All23 models, owner profile/source/pending work, original service identities/images/configuration/running state and full separate Codex state pass preservation. The original alias/context is restored and exact owned cleanup passes. No model/image download, real forge mutation, production replacement or training occurs.
 
-A different retained model is a distinct next summary-route diagnostic, requiring its own template, resource and factual/provenance admission. Simultaneous cohosting is not established by adding solo VRAM numbers. No full-workflow win follows from these components.
+The subsequent [retained Gemma diagnostic](gemma-summary-component.md) passes structured format but fails factual/provenance review by inventing completed writes and verification. Its own restoration/preservation/cleanup pass. Simultaneous cohosting is not established by adding solo VRAM numbers. No full-workflow win follows from these components.
 
 [Machine-readable results, hashes and provenance audit](auxiliary-prompt-components-result.json).
