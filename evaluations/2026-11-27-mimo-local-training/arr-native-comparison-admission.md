@@ -22,3 +22,9 @@ Freeze controller, protocols, profiles and source hashes before the first actor 
 Do not provide private grader results or operator repairs to actors, modify live inputs, or replay scored turns on timeout. Independently review local and actual remote bytes, original tests, authored regressions, behavior, README and final claims. Forge publication alone does not establish correctness. Close only these test issues after capturing evidence; leave PRs unmerged.
 
 The entire `nicotine-arr-worker-admission-cooldown-v1` family and children were excluded from SFT/loss data before exposure. Actual pretrained GPU training remains gated on compatible hardware qualification.
+
+## Launch status
+
+The first supervisor stopped before model hashing, inference or owner-service interruption because Python3.12 host and Python3.14 runtime AST serialization differed. This is an operator admission failure, not a model result. The exact failed supervisor and anonymous volume were removed after verifying all runtime state including start times/restarts, owner files, profile hashes and all23models unchanged. Its protocol, logs and inputs remain archived. A supplemental qualification binds the unchanged qualified grader body by exact source SHA and verifies actual source lookup plus the Python3.14 AST representation.
+
+The corrected fresh MiMoQ6 supervisor is launched with frozen inputs and a durable exact-handle postflight. Coding results remain pending. The retained27B arm must wait for full MiMo preservation and owned cleanup.
