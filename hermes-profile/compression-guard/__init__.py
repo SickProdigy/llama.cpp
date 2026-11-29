@@ -10,7 +10,7 @@ import re
 import threading
 from pathlib import Path
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 SUPPORTED_SOURCE_SHA256 = "498871a5b8c0f3a8b53c2547fb25867f32357c62d8dbf81fdd3c0f17275f065f"
 _MARKER = "_hermes_compression_guard_version"
 _ORIGINAL = "_hermes_compression_guard_original"
@@ -21,6 +21,11 @@ _OPENERS = (
     (re.compile(r"<tool_call(?:\s[^>]*)?>", re.IGNORECASE), "</tool_call>"),
     (re.compile(r"<function_call(?:\s[^>]*)?>", re.IGNORECASE), "</function_call>"),
     (re.compile(r"<function=[\w.:-]+>", re.IGNORECASE), "</function>"),
+)
+_XML_CALL_BLOCK = re.compile(
+    r"<tool_call(?:\s[^>]*)?>.*?</tool_call>"
+    r"|<function_call(?:\s[^>]*)?>.*?</function_call>"
+    r"|<function=[\w.:-]+>.*?</function>", re.IGNORECASE | re.DOTALL,
 )
 
 
@@ -80,7 +85,22 @@ def validate_summary_text(content, *, strip_reasoning=lambda text: text):
     """
     if not isinstance(content, str):
         raise MalformedCompressionSummary("Compression summary must be text")
-    view = strip_reasoning(content).strip()
+    # The native helper removes tool XML as well as reasoning. Shield complete
+    # call blocks in this classification-only copy, so stripping cannot erase
+    # precisely the malformed output we need to recognize. Blocks inside a
+    # removed thinking section disappear with it; visible historical quotes
+    # are restored before the whole-output shape check.
+    prefix = "__HERMES_COMPRESSION_CALL_"
+    while prefix in content:
+        prefix += "_"
+    calls = []
+    def shield(match):
+        calls.append(match[0])
+        return prefix + str(len(calls) - 1) + "__"
+    view = strip_reasoning(_XML_CALL_BLOCK.sub(shield, content))
+    for index, call in enumerate(calls):
+        view = view.replace(prefix + str(index) + "__", call)
+    view = view.strip()
     fenced = _FENCE.fullmatch(view)
     if fenced:
         view = fenced[1].strip()

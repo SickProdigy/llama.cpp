@@ -14,5 +14,8 @@
   "raw_reasoning_used": false,
   "all_live_capped_code_hashes_still_match": true,
   "enabled_in_current_profiles": false,
-  "production_changes": false
+  "production_changes": false,
+  "superseded_by": "compression-guard-v012-native-qualification.json",
+  "subsequent_actual_native_bare_invocation_check_failed": true,
+  "failure_reason": "Native strip_think_blocks also removes tool XML,erasing the classification view; fixed in0.1.2."
 }

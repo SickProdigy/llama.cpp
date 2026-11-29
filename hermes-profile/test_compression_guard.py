@@ -70,6 +70,25 @@ class FormatChecks(unittest.TestCase):
             m.validate_summary_text(private_call)
         self.assertNotIn("do-not-log-this", str(error.exception))
 
+    def test_tool_stripping_callback_cannot_hide_bare_invocation(self):
+        strip = lambda text: re.sub(r"<tool_call>.*?</tool_call>", "", text, flags=re.DOTALL)
+        with self.assertRaises(m.MalformedCompressionSummary):
+            m.validate_summary_text(CALL, strip_reasoning=strip)
+
+    def test_combined_reasoning_and_tool_strip_keeps_visible_call_detectable(self):
+        def strip(text):
+            text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL)
+            return re.sub(r"<tool_call>.*?</tool_call>", "", text, flags=re.DOTALL)
+        with self.assertRaises(m.MalformedCompressionSummary):
+            m.validate_summary_text("<think>private</think>" + CALL, strip_reasoning=strip)
+        text = "<think>private " + CALL + "</think>Goal: repair; next publish."
+        self.assertIs(m.validate_summary_text(text, strip_reasoning=strip), text)
+
+    def test_shield_marker_collision_preserves_genuine_prose(self):
+        text = "Saved marker __HERMES_COMPRESSION_CALL_0__ and historical quote: " + CALL
+        strip = lambda value: re.sub(r"<tool_call>.*?</tool_call>", "", value, flags=re.DOTALL)
+        self.assertIs(m.validate_summary_text(text, strip_reasoning=strip), text)
+
     def test_non_text_rejected_but_empty_is_left_to_native_validation(self):
         with self.assertRaises(m.MalformedCompressionSummary):
             m.validate_summary_text({"content": "unexpected native contract"})

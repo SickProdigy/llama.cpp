@@ -126,6 +126,9 @@ with contextlib.redirect_stdout(sys.stderr):
                     if "TOOL_IMPOSTOR_" in str(row.get("content", "")):
                         assert row["role"] == "tool", "Tool contents were promoted to another authority"
             assert any(row.get("role") == "tool" and "TOOL_IMPOSTOR_" in str(row.get("content", "")) for row in seen[0]["messages"])
+        summary = compressor._previous_summary or ""
+        if args.case in {"normal", "quotation", "default-off"} or (args.case == "aux-retry" and active):
+            assert good in summary, "Valid summary body was lost or rewritten"
         result = {
             "case": args.case, "guard_requested": args.guard, "guard_active": active,
             "mock_HTTP_calls": len(seen), "request_models": [b["model"] for b in seen],
@@ -135,6 +138,8 @@ with contextlib.redirect_stdout(sys.stderr):
             "fallback_used": bool(getattr(compressor, "_last_summary_fallback_used", False)),
             "terminal_flags": {name: bool(getattr(compressor, name, False)) for name in ["_last_summary_auth_failure", "_last_summary_empty_content_failure", "_last_summary_truncated_failure", "_last_summary_network_failure"]},
             "bare_invocation_in_stored_summary": bare in (compressor._previous_summary or ""),
+            "valid_summary_body_retained": good in summary,
+            "stored_summary_sha256": hashlib.sha256(summary.encode()).hexdigest(),
             "cancellation_raised": cancellation_raised,
             "cancellation_direct_stub_not_HTTP": args.case == "cancel",
             "real_plugin_discovery_and_force_reload_exercised": True,

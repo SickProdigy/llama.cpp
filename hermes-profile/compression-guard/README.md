@@ -1,6 +1,7 @@
 # Experimental compression guard
 
-This source is disabled by default and has not been deployed or native-qualified.
+This source is disabled by default and has not been deployed. Version 0.1.2 has
+passed narrow native software qualification on the pinned evaluator image.
 It addresses a measured failure: a no-tools compression call returned a bare
 tool invocation, and native code accepted it into the next compaction reference.
 
@@ -28,20 +29,25 @@ Run the standalone behavior and wrapper checks without model/framework imports:
 python3 -m unittest discover -s hermes-profile -p test_compression_guard.py -v
 ```
 
-The [0.1.1 standalone qualification](../../evaluations/2026-11-27-mimo-local-training/compression-guard-v011-standalone-qualification.json)
-passes 19 checks and rejects the actual captured visible output. Registration
-and unload tests use an emulated callback context; they do not qualify the real
-native plugin manager or fallback path.
+The [native qualification](../../evaluations/2026-11-27-mimo-local-training/compression-guard-native-qualification.md)
+passes 17 final controls and 22 standalone checks. Actual discovery, force
+rediscovery, streaming auxiliary SDK handling, `compress(force=True)` and unload
+execute with synthetic history and mocked replies. Normal and quoted summaries
+have identical stored hashes with the guard off/on. A bare invocation instead
+uses the existing deterministic fallback after one request; a distinct auxiliary
+model can still trigger the existing one-shot main-model retry. Empty, length,
+authentication and direct cancellation semantics are preserved.
 
-Before enabling in any new model experiment, finish the unchanged main-budget
-comparison. Then exercise the actual pinned plugin loader, compressor, auxiliary
-HTTP handling and existing failure/fallback paths in a separate CPU-only control.
-The [prospective native probe](../../evaluations/2026-11-27-mimo-local-training/probes/compression_guard_native.py)
-is prepared for those checks but has not run. Its output must be assessed against
-paired guard-off controls; successful execution alone is not a qualification.
-Check a normal summary, a bare invocation, a genuine summary quoting calls,
-existing provider/length/cancellation errors, and preserved user/tool provenance.
-Use an isolated profile and record actual call counts; wrapper unit tests are
-not native fallback qualification. A later inference comparison needs its own
-registered protocol and independent behavior/publication/documentation review.
-Do not install this into the running benchmark or production profile.
+The earlier 0.1.1 native check failed despite its 19 standalone checks: the native
+reasoning helper also removes tool XML, hiding the bare call from classification.
+Version 0.1.2 shields complete call blocks in a temporary classification copy,
+then restores visible calls after stripping. Reasoning blocks disappear from
+that copy; accepted output is returned unchanged. The negative evidence is retained.
+
+The [probe](../../evaluations/2026-11-27-mimo-local-training/probes/compression_guard_native.py)
+does not qualify automatic feasibility selection, SQLite persistence, HTTP/user
+cancellation or actual model summary accuracy. It does not solve auxiliary
+truncation. The completed main-budget comparison is unchanged. Any new inference
+comparison needs a declared protocol and independent behavior/publication/docs
+review. Keep production settings unchanged unless separately deploying a
+qualified profile.
