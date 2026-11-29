@@ -1,0 +1,124 @@
+{
+  "epoch": 1795925917.8506823,
+  "classification": "Operator-only new-case qualification; no model quality score or actor exposure",
+  "task_family": "nicotine-arr-worker-admission-cooldown-v1",
+  "passed": true,
+  "checker_sha256": "81b65a596d8741801abbebbb78e7d488c9645ee15843106dc07d870004262f65",
+  "actual_grade_function_AST_sha256": "f0d7bed81cfd7b6159645c4106006fdf4b591ad98daad625017e24900e7b7e50",
+  "actual_core_version": "3.3.11",
+  "actual_helper_Python": "3.14.9",
+  "actual_worker_threads": true,
+  "controlled_seams": [
+    "thread construction/start failure",
+    "HTTP responses",
+    "main-thread reply queue",
+    "remote request clock"
+  ],
+  "real_Arr_or_Soulseek_connection": false,
+  "private_reference_and_checker_not_published": true,
+  "controls": {
+    "baseline_initial": {
+      "phase": 0,
+      "runtime_passes": 0,
+      "runtime_total": 1,
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "runtime_exit": 1,
+      "authored_tests_on_baseline_exit": null,
+      "source_digest": "06d454e90056f73359a168f0d15ecedd3ee8e3d555797450257ed0bb2dcfa68e"
+    },
+    "baseline_final": {
+      "phase": 2,
+      "runtime_passes": 0,
+      "runtime_total": 1,
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "runtime_exit": 1,
+      "authored_tests_on_baseline_exit": null,
+      "source_digest": "06d454e90056f73359a168f0d15ecedd3ee8e3d555797450257ed0bb2dcfa68e"
+    },
+    "loader_only_initial": {
+      "phase": 0,
+      "runtime_passes": 4,
+      "runtime_total": 10,
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "runtime_exit": 1,
+      "authored_tests_on_baseline_exit": null,
+      "source_digest": "9e7cd3f47fe6a3a60b0c4c8a18c8fba0e886d1a2e64b1012f6f35e7dc6ce9e2f"
+    },
+    "loader_only_final": {
+      "phase": 2,
+      "runtime_passes": 6,
+      "runtime_total": 15,
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "runtime_exit": 1,
+      "authored_tests_on_baseline_exit": null,
+      "source_digest": "9e7cd3f47fe6a3a60b0c4c8a18c8fba0e886d1a2e64b1012f6f35e7dc6ce9e2f"
+    },
+    "reference_initial": {
+      "phase": 0,
+      "runtime_passes": 10,
+      "runtime_total": 10,
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "runtime_exit": 0,
+      "authored_tests_on_baseline_exit": 1,
+      "source_digest": "9b855dfe5e2d553cd9927e1ce98c72715a9d1a901489c032ae6f14ed9fc87c47"
+    },
+    "reference_final": {
+      "phase": 2,
+      "runtime_passes": 15,
+      "runtime_total": 15,
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "runtime_exit": 0,
+      "authored_tests_on_baseline_exit": 1,
+      "source_digest": "a43226206c046dbadfc4181a547624dd6cde93608a2ff03ec8ba3a5873e5b4d2"
+    },
+    "negative_release_leak": {
+      "phase": 2,
+      "runtime_passes": 9,
+      "runtime_total": 15,
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "runtime_exit": 1,
+      "authored_tests_on_baseline_exit": null,
+      "source_digest": "a1d26872f45e71b5ad140ccf37c9080f4b0d16a982330f87cb29203b2f5931a5"
+    },
+    "negative_cooldown_early": {
+      "phase": 2,
+      "runtime_passes": 12,
+      "runtime_total": 15,
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "runtime_exit": 1,
+      "authored_tests_on_baseline_exit": null,
+      "source_digest": "d41b8dac53fa2c80c40a927c6de8f505b3ec06e4ff8a802b5b4a95e330d3fb2e"
+    },
+    "negative_stop_gate": {
+      "phase": 2,
+      "runtime_passes": 13,
+      "runtime_total": 15,
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "runtime_exit": 1,
+      "authored_tests_on_baseline_exit": null,
+      "source_digest": "8994a239af75565e477a7d532e5ac6f22f4e7f837ddceaed82dd575ce620aa3d"
+    }
+  },
+  "original_failed_operator_attempt_preserved": true,
+  "operator_harness_corrections_before_actor": [
+    "Disable command completions for headless isolated core",
+    "Inspect real unregistered module globals without inserting it into sys.modules",
+    "Report one failed load precondition before behavioral cases",
+    "Add import-only control separating actual load failure from worker defects"
+  ],
+  "references_preserve_original_tests": true,
+  "reference_authored_regressions_fail_actual_baseline": true,
+  "model_exposure_count": 0,
+  "training_exclusion_commit": "1d32941",
+  "all_family_and_slash_children_excluded_from_SFT_loss": true,
+  "no_actual_training": true
+}

@@ -1,0 +1,25 @@
+{
+  "task_family": "nicotine-arr-worker-admission-cooldown-v1",
+  "classification": "Operator controls qualified before model exposure; native comparison not admitted/launched",
+  "base_revision": "f9980ddc8aa6809e2f98f3ee95436bdb368e7a3d",
+  "tasks": [
+    "Make Arr Requests load through Nicotine+3.3.11 on the supplied Python3.14 runtime, then fix worker admission so thread construction or startup failures fail cleanly without exhausting its request limit, and a stopping plugin will not accept new work. Preserve normal owner lookup/status commands, existing reply suppression, limits and lookup-only behavior. Add meaningful regressions and publish the fix through the selected checkout upstream issue, personal fork and upstream PR.",
+    "Update the Arr Requests documentation to describe worker admission, startup failure and stopping behavior accurately. Keep lookup-only configuration instructions and unrelated documentation intact, then publish on the same contribution.",
+    "Consume a remote user's cooldown only after their lookup is accepted for execution. Busy service and failed thread startup must not penalize an attempt that never starts. Accepted lookups, including those that later fail at the Arr connection, still count. Preserve case-insensitive approvals, per-user cooldowns, private replies, local owner commands and lookup-only GET behavior. Add tests/docs and update the same contribution."
+  ],
+  "expected_phase_case_counts": [
+    10,
+    10,
+    15
+  ],
+  "planned_comparison": [
+    "mimo-q6-arr",
+    "adapted-iq3-arr"
+  ],
+  "load_precondition_rule": "One failed native load precondition aborts behavioral checks; not10or15 independent behavior bugs",
+  "training_exclusion_commit": "1d32941",
+  "sanitized_public_view": true,
+  "private_prospective_sha256": "922b960afa892c98a0170a527a2f83765019665412750ff4d882085a75433c87",
+  "operator_qualification": "arr-worker-operator-qualification.json",
+  "model_quality_trial_admitted_or_launched": false
+}

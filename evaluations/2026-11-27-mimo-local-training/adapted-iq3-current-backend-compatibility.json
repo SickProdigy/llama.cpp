@@ -1,0 +1,109 @@
+{
+  "epoch": 1795925694.7281158,
+  "classification": "Current patched-backend short compatibility, not repeated long-context probes or native coding/MCP success",
+  "passed": true,
+  "model_sha256": "390a54c26ed8fc42a558f073e5745b7c0c1922086bbcc07e2e6357a7b527c345",
+  "model_bytes": 11637692064,
+  "context": 98304,
+  "all_GPU_layers": 66,
+  "protocol_sha256": "4b423c14c4263e3df17f3eced848ed247f17888e18e037d91822f018d919fcbc",
+  "controller_sha256": "7000852395452263bd653e805b4579988906b6df6f55f99c8bfc9600d9a7bea5",
+  "probes": {
+    "tool": {
+      "body_complete": true,
+      "seconds": 19.69684877304826,
+      "usage": {
+        "completion_tokens": 28,
+        "prompt_tokens": 293,
+        "total_tokens": 321,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish_reason": "tool_calls",
+      "response_sha256": "234aba816f0707298dabcec5d68f02cfccb8d0bbce03fba5f7d35044a09326d9",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 293,
+        "prompt_ms": 14965.879,
+        "prompt_per_token_ms": 51.078085324232084,
+        "prompt_per_second": 19.577867761726523,
+        "predicted_n": 28,
+        "predicted_ms": 4727.455,
+        "predicted_per_token_ms": 175.09092592592592,
+        "predicted_per_second": 5.71131824628685
+      }
+    },
+    "tool-result": {
+      "body_complete": true,
+      "seconds": 3.911245177965611,
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 356,
+        "total_tokens": 386,
+        "prompt_tokens_details": {
+          "cached_tokens": 320
+        }
+      },
+      "finish_reason": "stop",
+      "response_sha256": "c149545442099b637e46d48909de43121b6b9a715b8ba2d3030a3665d32a2391",
+      "timings": {
+        "cache_n": 320,
+        "prompt_n": 36,
+        "prompt_ms": 1261.364,
+        "prompt_per_token_ms": 35.03788888888889,
+        "prompt_per_second": 28.540532312639332,
+        "predicted_n": 30,
+        "predicted_ms": 2646.727,
+        "predicted_per_token_ms": 91.26644827586206,
+        "predicted_per_second": 10.956929067485994
+      }
+    },
+    "tool-followup": {
+      "body_complete": true,
+      "seconds": 1.8826886210008524,
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 412,
+        "total_tokens": 418,
+        "prompt_tokens_details": {
+          "cached_tokens": 385
+        }
+      },
+      "finish_reason": "stop",
+      "response_sha256": "6b93b329946b252b3060232f38df6b680d8c234265b441b29110c3f31e9247f4",
+      "timings": {
+        "cache_n": 385,
+        "prompt_n": 27,
+        "prompt_ms": 1407.462,
+        "prompt_per_token_ms": 52.12822222222222,
+        "prompt_per_second": 19.183466409750316,
+        "predicted_n": 6,
+        "predicted_ms": 472.191,
+        "predicted_per_token_ms": 94.4382,
+        "predicted_per_second": 10.58893540961179
+      }
+    }
+  },
+  "checks": {
+    "exact_lookup_arguments": true,
+    "actual_tool_result_and_model_answer_retained": true,
+    "exact_dependent_followup": true,
+    "not_actual_MCP_or_actor_quality": true,
+    "raw_reasoning_extracted": false
+  },
+  "resources": {
+    "GPU_peak_MiB": 12904,
+    "study_cgroup_peak_GiB": 6.522148132324219,
+    "study_PSS_peak_GiB": 1.7299985885620117,
+    "study_swap_peak_bytes": 0,
+    "Docker_min_free_GiB": 106.61510467529297,
+    "model_min_free_GiB": 158.95570755004883,
+    "measurement_errors": 0,
+    "guard_triggered": false
+  },
+  "preservation_passed": true,
+  "exact_cleanup_passed": true,
+  "original_runtime_restored": true,
+  "no_new_model_download_or_real_training": true
+}
