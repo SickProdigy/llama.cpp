@@ -10,6 +10,8 @@ The [matched isolated backend patch qualification](reasoning-common-pair-GPU-res
 
 The retained [Gemma summary-route diagnostic](gemma-summary-component.md) now produces a structured checkpoint in3.21minutes at4,584MiB GPU memory, but invents completed implementation and verification. It passes format and fails factual review; no dedicated auxiliary route or cohosting is promoted. Both Gemma stages restore/preserve/clean successfully; the first is a documented pre-inference trailing-newline admission correction.
 
+An evaluation-only [checkpoint evidence ledger](checkpoint-evidence.md) now passes19 provenance checks and matches75 source receipts across two development inputs. It distinguishes reported writes, reads, unknown effects and latest test outcomes. A paired Gemma comparison on the different Announcer input is prospectively frozen but not launched; no model quality or production change follows from the software pass.
+
 Sections below retain their original experiment inventories and outcomes. Counts of 20, 21 or 22 models refer to those earlier stages; fresh stage baselines now preserve all 23.
 
 The pinned public MiMo V2.6 Distill Qwen 9B Q6_K loads **98,304 context / 33 of 33 GPU layers / 8,350 MiB observed peak GPU memory** on the existing P100 backend. The 7,793,710,624-byte download matches full SHA-256 `ef96d05a2ddf2cbb450d1af1ac3860ec769d3575bafa70692ee5609bda3fad7d`. This is capacity/serialization evidence, not a native coding/Gitea success or a new everyday-model recommendation.

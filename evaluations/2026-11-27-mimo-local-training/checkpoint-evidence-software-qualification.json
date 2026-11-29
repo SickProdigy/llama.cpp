@@ -1,0 +1,68 @@
+{
+  "epoch": 1795922581.7625384,
+  "classification": "Offline software/source-correspondence qualification; not model or native workflow success",
+  "passed": true,
+  "standalone_tests_passed": 19,
+  "extractor_sha256": "318154ee20b563227241c5c503a7e89b6712509693dc308fe8fb1611887067b2",
+  "test_source_sha256": "ae4b91c18e0fd996159d6a14ff7b138c21f350cef13a675e31ba6754f9c42920",
+  "sources": [
+    {
+      "source_kind": "autospam",
+      "source_relative": "native-mimo-q6-rb2k-cold-20261128/autospam_rate_transition/llm-records/00167.request.json",
+      "source_request_sha256": "d79bfd67bba7da3ce3a8e4ac0139b78bc8700641a46fa876ca8ba89c82cd9100",
+      "source_interval": [
+        1,
+        59
+      ],
+      "explicit_scaffolding_user_indices": [],
+      "matched_receipts": 28,
+      "unmatched_or_pending": false,
+      "latest_user_source_index": 40,
+      "effect_counts": {
+        "unknown_effect": 3,
+        "read_request_receipt": 10,
+        "reported_patch_mutation": 9,
+        "pytest_process": 4,
+        "read_only_sed": 2
+      },
+      "latest_reported_test_result_index": 39,
+      "latest_reported_test_counts": {
+        "failed": 2,
+        "passed": 19
+      },
+      "compact_json_characters": 1436
+    },
+    {
+      "source_kind": "announcer",
+      "source_relative": "native-vibe-q4-ann-cold-20261128/announcer_queued_send_authority/llm-records/00056.request.json",
+      "source_request_sha256": "416785749cbf1109a4e4a34d164270749e1bc7073c70a5c97bd6653ed43eaba2",
+      "source_interval": [
+        1,
+        95
+      ],
+      "explicit_scaffolding_user_indices": [
+        1
+      ],
+      "matched_receipts": 47,
+      "unmatched_or_pending": false,
+      "latest_user_source_index": null,
+      "effect_counts": {
+        "unknown_effect": 33,
+        "read_request_receipt": 3,
+        "reported_patch_mutation": 7,
+        "reported_file_write": 1,
+        "pytest_process": 3
+      },
+      "latest_reported_test_result_index": 94,
+      "latest_reported_test_counts": {
+        "failed": 5,
+        "passed": 11
+      },
+      "compact_json_characters": 1558
+    }
+  ],
+  "all_sources_are_selected_development_evidence": true,
+  "both_reserved_families_stay_excluded_from_SFT_loss": true,
+  "no_input_executed_or_hidden_reasoning_extracted": true,
+  "no_production_install_GPU_request_or_training_data_change": true
+}

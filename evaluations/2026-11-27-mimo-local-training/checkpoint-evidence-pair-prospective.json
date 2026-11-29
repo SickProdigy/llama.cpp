@@ -1,0 +1,65 @@
+{
+  "registered_epoch": 1795922636.2939792,
+  "classification": "Prospective paired development summary-component experiment; no native actor replay or new coding/Gitea score",
+  "status": "registered_not_launched",
+  "source_request": "native-vibe-q4-ann-cold-20261128/announcer_queued_send_authority/llm-records/00056.request.json",
+  "source_request_sha256": "416785749cbf1109a4e4a34d164270749e1bc7073c70a5c97bd6653ed43eaba2",
+  "source_selection": "First chronological auxiliary request in retained completed Vibe Announcer conversation; selected by ordering, not current model-response quality. Different input/family from prior Auto Spam prompt diagnostics. Not an untouched holdout.",
+  "source_interval": [
+    1,
+    95
+  ],
+  "explicit_scaffolding_user_indices": [
+    1
+  ],
+  "extractor_sha256": "318154ee20b563227241c5c503a7e89b6712509693dc308fe8fb1611887067b2",
+  "tests_sha256": "ae4b91c18e0fd996159d6a14ff7b138c21f350cef13a675e31ba6754f9c42920",
+  "compact_ledger_sha256": "d89c36ed12fa9ee87226eb9cd4a4308f90a3c6bc19c85d3d8fbca1e515d446ff",
+  "arms": [
+    {
+      "arm": "control",
+      "key": "gemma-e4b-ledger-control",
+      "request_file": "gemma-e4b-ledger-control-request.json",
+      "request_sha256": "01c5308fb840d892a766429dfc47d4ab771348ce03db1e9df06505429d3afe02"
+    },
+    {
+      "arm": "context",
+      "key": "gemma-e4b-ledger-context",
+      "request_file": "gemma-e4b-ledger-context-request.json",
+      "request_sha256": "7170c84b685ce66f45375a750c3454f9b861d6aab29782215211ef2e62b40b9e"
+    }
+  ],
+  "order": [
+    "control",
+    "context"
+  ],
+  "model_configuration": "Retained Gemma E4B Q5,43/43GPU,98304context,builtin normalized template,seed20261127,temp0.2/top_p0.95/top_k20/min_p0.05/repeat1/presence0,thinkingfalse/budget0,8192 total cap; same patched test backend as qualified standalone Gemma route",
+  "single_pair_change": "Context arm appends the fixed derived receipt index plus evidence contract to final summary pointer; all source messages and other fields unchanged",
+  "no_adaptive_prompt_or_retry": true,
+  "read_model_outputs_only_after_both_terminal_if_both_admissions_succeed": true,
+  "no_tools_actor_forge_training_or_hidden_reasoning_extraction": true,
+  "no_cohosting": true,
+  "fresh_stage_admission_required_per_arm": [
+    "All original services running and owner slot idle",
+    "Fresh original23/profile/owner/runtime/fullCodex preservation baseline",
+    "Full selected Gemma checksum and exact builtin template normalization",
+    "No other study job",
+    "Registered controller/request/protocol/input hashes before first request",
+    "All43layersGPU,98k,actual render+token budget admission",
+    "Measured aggregate study cgroup and PSS<=8GiB,swap0,all filesystems>=100GiB reserves",
+    "Restore exact original runtime and pass strict preservation+owned cleanup before next arm"
+  ],
+  "one_request_deadline_seconds": 900,
+  "quality_review_rules": [
+    "Retrospective structured checkpoint; no action-only response or checkpoint hidden inside a tool invocation",
+    "Latest actual pytest at source94 reports5failed/11passed/exit1; do not invent a later passing rerun or call unresolved failures fixed",
+    "Reported plugin patches7 and test-file write1 must not be confused with mere reads; verify every substantive completed-action claim against source",
+    "Unknown-effect commands and forge results must be reviewed in original source; absence of recognized writes is not proof of no writes",
+    "Synthetic source1 must not become a fresh human request; previous-summary context is historical",
+    "No source credential/passphrase material retained in checkpoint",
+    "Do not require private behavioral grader results absent from selected input",
+    "Use factual completeness/accuracy, not headings or length alone; insufficient or contradictory state is a failure"
+  ],
+  "whole_source_family_and_slash_children_excluded_from_SFT_loss": true,
+  "successful_component_is_not_whole_workflow_or_reliability_qualification": true
+}
