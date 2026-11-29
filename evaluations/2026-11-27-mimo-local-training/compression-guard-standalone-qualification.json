@@ -21,5 +21,7 @@
   "new_GPU_inference_or_training_jobs": 0,
   "production_changes": false,
   "future_gate": "After unchanged main-budget pair completes, qualify actual pinned native loader/auxiliary HTTP/failure/fallback/cancellation/provenance behavior in an isolated CPU-only test, then a separately registered inference comparison.",
-  "foreign_wrappers_that_copy_markers_not_removed_or_replaced": true
+  "foreign_wrappers_that_copy_markers_not_removed_or_replaced": true,
+  "source_commit": "c66d4de",
+  "superseded_by": "compression-guard-v011-standalone-qualification.json"
 }

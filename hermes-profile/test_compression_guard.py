@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import tempfile
 import types
 import unittest
 from unittest.mock import patch
@@ -193,6 +194,64 @@ class WrapperChecks(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "already replaced"):
                 m.register(Context())
         self.assertIs(self.cls._call_summary_llm, self.original)
+
+    def _registration_fixture(self, directory):
+        source = Path(directory) / "native_fixture.py"
+        source.write_text('class ContextCompressor:\n'
+                          '    def _call_summary_llm(self, messages, started):\n'
+                          '        return "Goal: repair; next publish."\n')
+        modules = self._native_modules()
+        module = modules["agent.context_compressor"]
+        module.__file__ = str(source)
+        exec(compile(source.read_text(), str(source), "exec"), module.__dict__)
+        return modules, module.ContextCompressor, hashlib.sha256(source.read_bytes()).hexdigest()
+
+    def test_native_unload_registration_is_single_and_restores_method(self):
+        class Context:
+            def __init__(self):
+                self.callbacks = []
+            def get_config(self, key, default):
+                return True
+            def on_unload(self, callback):
+                self.callbacks.append(callback)
+                return object()
+        with tempfile.TemporaryDirectory() as directory:
+            modules, cls, source_sha = self._registration_fixture(directory)
+            original = cls._call_summary_llm; ctx = Context()
+            with patch.dict(sys.modules, modules), patch.object(m, "SUPPORTED_SOURCE_SHA256", source_sha):
+                m.register(ctx); m.register(ctx)
+            self.assertEqual(len(ctx.callbacks), 1)
+            self.assertIsNot(cls._call_summary_llm, original)
+            ctx.callbacks[0]()
+            self.assertIs(cls._call_summary_llm, original)
+
+    def test_failed_cleanup_registration_rolls_back_activation(self):
+        class Context:
+            def get_config(self, key, default):
+                return True
+            def on_unload(self, callback):
+                raise RuntimeError("registration failed")
+        with tempfile.TemporaryDirectory() as directory:
+            modules, cls, source_sha = self._registration_fixture(directory)
+            original = cls._call_summary_llm
+            with patch.dict(sys.modules, modules), patch.object(m, "SUPPORTED_SOURCE_SHA256", source_sha):
+                with self.assertRaisesRegex(RuntimeError, "registration failed"):
+                    m.register(Context())
+            self.assertIs(cls._call_summary_llm, original)
+
+    def test_unaccepted_cleanup_handle_rolls_back_activation(self):
+        class Context:
+            def get_config(self, key, default):
+                return True
+            def on_unload(self, callback):
+                return None
+        with tempfile.TemporaryDirectory() as directory:
+            modules, cls, source_sha = self._registration_fixture(directory)
+            original = cls._call_summary_llm
+            with patch.dict(sys.modules, modules), patch.object(m, "SUPPORTED_SOURCE_SHA256", source_sha):
+                with self.assertRaisesRegex(RuntimeError, "not accepted"):
+                    m.register(Context())
+            self.assertIs(cls._call_summary_llm, original)
 
 
 if __name__ == "__main__":

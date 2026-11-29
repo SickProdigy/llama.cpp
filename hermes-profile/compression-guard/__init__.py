@@ -10,7 +10,7 @@ import re
 import threading
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 SUPPORTED_SOURCE_SHA256 = "498871a5b8c0f3a8b53c2547fb25867f32357c62d8dbf81fdd3c0f17275f065f"
 _MARKER = "_hermes_compression_guard_version"
 _ORIGINAL = "_hermes_compression_guard_original"
@@ -154,4 +154,14 @@ def register(ctx):
         if (Path(method.__code__.co_filename).resolve() != source
                 or method.__qualname__ != "ContextCompressor._call_summary_llm"):
             raise RuntimeError("Compression summary method was already replaced")
-    install_guard(cls, strip_reasoning=lambda text: strip_think_blocks(None, text))
+    cleanup = getattr(ctx, "on_unload", None)
+    if not callable(cleanup):
+        raise RuntimeError("Compression guard requires native plugin unload callbacks")
+    if install_guard(cls, strip_reasoning=lambda text: strip_think_blocks(None, text)):
+        try:
+            handle = cleanup(lambda: uninstall_guard(cls))
+            if handle is None:
+                raise RuntimeError("Compression guard cleanup registration was not accepted")
+        except BaseException:
+            uninstall_guard(cls)
+            raise

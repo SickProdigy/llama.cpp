@@ -1,4 +1,4 @@
 name: compression-guard
-version: "0.1.0"
+version: "0.1.1"
 description: "Experimental source-pinned rejection of standalone tool invocations as compression summaries; disabled by default."
 provides_hooks: []

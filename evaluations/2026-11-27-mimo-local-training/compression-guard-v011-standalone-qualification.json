@@ -1,0 +1,18 @@
+{
+  "epoch": 1795911056.9970493,
+  "scope": "Standalone format/wrapper/registration-contract tests; actual native loader/fallback still unqualified",
+  "plugin_version": "0.1.1",
+  "source_sha256": "5ed30af0bc1b68b5c1a1135bfcbf99e562ec6c092e16ccde59b72d6f496e1bcd",
+  "test_sha256": "a5e96140d74ddfcb5781089e481c70427f225c7e5a17432ca3fec8314b8bc1c7",
+  "standalone_tests_passed": 19,
+  "captured_visible_format_replay_rejected": true,
+  "captured_visible_sha256": "f1681264f0e2f80fc75f28b72dec8dbb45ba1bd7d937fc3a051d4ab874bfa306",
+  "new_registration_tests": "Emulated pinned-source class and callback API: unload restores exact original, duplicate register does not stack cleanup, exception or None handle rolls activation back",
+  "native_API_source_inspected": "PluginContext.on_unload(callback) returns a tracked PluginRegistration and is torn down in reverse acquisition order",
+  "not_actual_plugin_manager_unload_qualification": true,
+  "no_LLM_or_GPU_or_forge_calls": true,
+  "raw_reasoning_used": false,
+  "all_live_capped_code_hashes_still_match": true,
+  "enabled_in_current_profiles": false,
+  "production_changes": false
+}
