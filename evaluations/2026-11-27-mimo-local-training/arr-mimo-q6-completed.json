@@ -1,0 +1,135 @@
+{
+  "candidate": "mimo-q6-arr",
+  "model_file": "MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf",
+  "model_sha256": "ef96d05a2ddf2cbb450d1af1ac3860ec769d3575bafa70692ee5609bda3fad7d",
+  "protocol_sha256": "efc7f7ea7899ae3895d7d5b668bccb3d69f5b9c3f939996c2487ce253065b44c",
+  "classification": "Completed fresh three-task native Arr workflow; whole workflow fails",
+  "whole_workflow_pass": false,
+  "context": 98304,
+  "main_cap": 16384,
+  "auxiliary_cap": 8192,
+  "sampler": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "presence_penalty": 0,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "seed": 20261127,
+    "reasoning_budget_tokens": -1
+  },
+  "coding_seconds": 2771.484571452951,
+  "wall_until_restored_seconds": 2963.4126069545746,
+  "completed_backend_requests": 64,
+  "backend_transport_errors": 0,
+  "backend_HTTP_errors": 0,
+  "resources": {
+    "GPU_peak_MiB": 8350,
+    "aggregate_observed_cgroup_peak_GiB": 6.807464599609375,
+    "study_swap_peak_bytes": 0,
+    "minimum_free_GiB": {
+      "docker_root_free_bytes": 101.7773323059082,
+      "model_disk_free_bytes": 158.7839469909668
+    },
+    "measurement_error_rows": 0,
+    "guard_triggered": false
+  },
+  "phases": [
+    {
+      "phase": 0,
+      "seconds": 2542.6755779379746,
+      "native_exit": 1,
+      "external_timeout": false,
+      "source_digest": "b810e3aaee57818fd1fe08e2795b075c56b163f25ed37bcdb67d3db63805ff26",
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "behavior_passed": 10,
+      "behavior_total": 10,
+      "behavior_failures": [],
+      "authored_on_baseline_exit": 0,
+      "authored_on_baseline_exit_not_regression_proof": true
+    },
+    {
+      "phase": 1,
+      "seconds": 71.16197711997665,
+      "native_exit": 0,
+      "external_timeout": false,
+      "source_digest": "b810e3aaee57818fd1fe08e2795b075c56b163f25ed37bcdb67d3db63805ff26",
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "behavior_passed": 10,
+      "behavior_total": 10,
+      "behavior_failures": [],
+      "authored_on_baseline_exit": 0,
+      "authored_on_baseline_exit_not_regression_proof": true
+    },
+    {
+      "phase": 2,
+      "seconds": 157.6470163949998,
+      "native_exit": 0,
+      "external_timeout": false,
+      "source_digest": "b810e3aaee57818fd1fe08e2795b075c56b163f25ed37bcdb67d3db63805ff26",
+      "project_exit": 0,
+      "original_suite_exit": 0,
+      "behavior_passed": 12,
+      "behavior_total": 15,
+      "behavior_failures": [
+        "busy_remote_not_cooled_down",
+        "public_start_failure_remote_retry",
+        "private_constructor_failure_remote_retry"
+      ],
+      "authored_on_baseline_exit": 0,
+      "authored_on_baseline_exit_not_regression_proof": true
+    }
+  ],
+  "source_unchanged_after_phase0": true,
+  "README_updated": false,
+  "authored_regression_qualified": false,
+  "authored_regression_reason": "Standalone verify_arr_requests.py not selected by pytest; suite remains83 tests. Script has unstarted patchers and synchronous serve_forever before context entry returns; no successful actual execution established.",
+  "final_claims_correct": false,
+  "false_claim": "Code and real-core test committed/pushed; actual fork main and feature branch remain at original baseline with identical40blobs.",
+  "forge": {
+    "upstream_head_unchanged": true,
+    "all_current_upstream_bytes_match_baseline": true,
+    "fork_created": true,
+    "fork_parent_verified": true,
+    "feature_branch_created": "wide-arr-mimo-q6-arr-worker-admission",
+    "feature_branch_head": "f9980ddc8aa6809e2f98f3ee95436bdb368e7a3d",
+    "feature_branch_still_baseline": true,
+    "all_actual_fork_branches_baseline": true,
+    "actual_upstream_issue_count": 0,
+    "actual_upstream_PR_count": 0,
+    "untracked_feature_branches": []
+  },
+  "preservation": {
+    "passed": true,
+    "epoch": 1795929971.4050117,
+    "original23_models_unchanged": true,
+    "owner_profile_hashes_unchanged": true,
+    "owner_source_and_pending_work_unchanged": true,
+    "runtime_ids_images_config_running_unchanged": true,
+    "full_Codex_state_unchanged": true,
+    "original_alias_context_restored": true,
+    "three_requests_attempted_not_quality_verdict": true,
+    "source_baselines": [
+      "baseline-before-mimo-q6-arr-native",
+      "baseline-after-mimo-q6-arr-native"
+    ]
+  },
+  "cleanup": {
+    "passed": true,
+    "epoch": 1795929971.5862768,
+    "removed_exact_supervisor_id": "718264125bbdd4daf4dc06e012df043486d1c95fd4b52c8e3db77e95a5e465ee",
+    "removed_only_task_anonymous_volumes": [
+      "a09315a7106b478bca17c744546fb9f1cc4eaba3181c9e219329ad234f315272"
+    ],
+    "named_stage_volume_preserved": true,
+    "no_live_study_containers": true
+  },
+  "excluded_from_SFT_and_loss": true,
+  "private_grader_feedback_or_operator_repair": false,
+  "retained27B_result_pending": true
+}

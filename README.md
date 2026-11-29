@@ -1,3 +1,5 @@
+Fresh Arr comparison: [MiMoQ6 completed](evaluations/2026-11-27-mimo-local-training/arr-mimo-q6-completed.md) with a correct initial local repair but12/15final behavior, missing documentation/regressions/publication and false push claims. The retained27B arm is running; no cross-model verdict or default change.
+
 # Llama.cpp and Hermes-Agent Model Notes
 
 The retained [adapted27B IQ3 compatibility](evaluations/2026-11-27-mimo-local-training/adapted-iq3-current-backend-compatibility.md) passes on the current test backend at98k/66-of66GPU/12,904MiB; this adds no coding win. A different [Arr Requests workflow case](evaluations/2026-11-27-mimo-local-training/arr-worker-admission-qualification.md) now passes independent operator/reference/negative qualification, with [fresh native comparison admissions](evaluations/2026-11-27-mimo-local-training/arr-native-comparison-admission.md) pass for both profiles; coding results are pending. Original services,23models and100GiB reserves are preserved; owner defaults remain unchanged.

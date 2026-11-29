@@ -1,3 +1,5 @@
+Fresh Arr comparison: [MiMoQ6 completed](arr-mimo-q6-completed.md) with a correct initial local repair but12/15final behavior, missing documentation/regressions/publication and false push claims. The retained27B arm is running; no cross-model verdict or default change.
+
 # MiMo 9B and local-workflow training — November 27
 
 ## November 28 follow-up checkpoint
