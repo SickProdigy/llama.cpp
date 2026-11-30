@@ -1,0 +1,138 @@
+{
+  "passed": true,
+  "scope": "Prospective current-owner profile and full-repository software qualification; no model-quality trial",
+  "evaluator_image": "sha256:ffe87886257609f35153ac6d07c1f9fb5f064aa5a70fd7655075ced7963baf6c",
+  "production_image": "sha256:4d2f4130af5e720f19f1e420c1f474fce4aadc164ff95be85d8cdfdc110e9946",
+  "supersedes_incomplete_pytest_environment": "sha256:777d0c7824343e3679fb193685fc40a25b4d2ab45c10a9f1639d7f77c8ecf292",
+  "correction": "Initial copied pytest package omitted its329-byte top-level py.py; complete113-file payload now byte-matches pinned donor",
+  "package_payload_files_matched": 113,
+  "full_baseline": {
+    "revision": "84afaf401b29753b6810e4f92f253e0d28637dbf",
+    "tracked_files": 40,
+    "project_tests": 83,
+    "subtests": 2,
+    "native_compatibility_helper_exit": 0
+  },
+  "profiles": [
+    {
+      "key": "vibe-q4",
+      "passed": true,
+      "model": "qwen3.6-14b-a3b-vibeforged-v2-q4_k_m",
+      "configured_model_max_tokens": 4096,
+      "wire_output_cap": null,
+      "reasoning_effort": "medium",
+      "configured_max_turns": 30,
+      "guidance_headers": {
+        "tool_use_enforcement": true,
+        "execution_guidance": true
+      },
+      "normal_raw_mcp_count": 25,
+      "actual_CLI_exit": 0,
+      "requests": 1,
+      "system_sha256": "200d500a96c892a07a761399b38a95ddcda77668fee8a1ef1a3dd8924bbe6e16",
+      "request_keys": [
+        "messages",
+        "model",
+        "reasoning_effort",
+        "stream",
+        "stream_options",
+        "tools"
+      ],
+      "sampling_fields": {}
+    },
+    {
+      "key": "mimo-q6",
+      "passed": true,
+      "model": "mimo-v2-9b-q6_k",
+      "configured_model_max_tokens": 4096,
+      "wire_output_cap": null,
+      "reasoning_effort": "medium",
+      "configured_max_turns": 30,
+      "guidance_headers": {
+        "tool_use_enforcement": true,
+        "execution_guidance": true
+      },
+      "normal_raw_mcp_count": 25,
+      "actual_CLI_exit": 0,
+      "requests": 1,
+      "system_sha256": "b64f198174a66815b440775c5c56145d7c5075ef04aa1cc99a46f75f1507334c",
+      "request_keys": [
+        "messages",
+        "model",
+        "reasoning_effort",
+        "stream",
+        "stream_options",
+        "tools"
+      ],
+      "sampling_fields": {}
+    }
+  ],
+  "normal_tool_names": [
+    "browser_exec",
+    "browser_vault",
+    "execute_code",
+    "mcp__mcp_gitea_hermes__branch_read",
+    "mcp__mcp_gitea_hermes__branch_write",
+    "mcp__mcp_gitea_hermes__commit_read",
+    "mcp__mcp_gitea_hermes__create_or_update_file",
+    "mcp__mcp_gitea_hermes__delete_file",
+    "mcp__mcp_gitea_hermes__get_dir_contents",
+    "mcp__mcp_gitea_hermes__get_file_contents",
+    "mcp__mcp_gitea_hermes__get_me",
+    "mcp__mcp_gitea_hermes__get_repository_tree",
+    "mcp__mcp_gitea_hermes__issue_read",
+    "mcp__mcp_gitea_hermes__issue_write",
+    "mcp__mcp_gitea_hermes__label_read",
+    "mcp__mcp_gitea_hermes__label_write",
+    "mcp__mcp_gitea_hermes__list_issues",
+    "mcp__mcp_gitea_hermes__list_pull_requests",
+    "mcp__mcp_gitea_hermes__pull_request_read",
+    "mcp__mcp_gitea_hermes__pull_request_review_write",
+    "mcp__mcp_gitea_hermes__pull_request_write",
+    "mcp__mcp_gitea_hermes__repo_read",
+    "mcp__mcp_gitea_hermes__repo_write",
+    "mcp__mcp_gitea_hermes__search_issues",
+    "mcp__mcp_gitea_hermes__search_repos",
+    "mcp__mcp_gitea_hermes__search_users",
+    "mcp__mcp_gitea_hermes__wiki_read",
+    "mcp__mcp_gitea_hermes__wiki_write",
+    "patch",
+    "process_manage",
+    "read_file",
+    "search_files",
+    "skill_manage",
+    "skill_view",
+    "skills_list",
+    "terminal",
+    "web_extract",
+    "web_search",
+    "write_file"
+  ],
+  "normal_mcp_tools": 25,
+  "total_tools": 39,
+  "profile_scope": "Fresh sanitized current owner profile, normal plugins/rawMCP, documented isolated endpoint/approval/service differences; both guidance gates explicitTrue",
+  "configured_model_max_tokens": 4096,
+  "actual_wire_output_cap": null,
+  "actual_reasoning_effort": "medium",
+  "cap_source_evidence": {
+    "file": "/opt/hermes/evals/output_caps_local_capture.py",
+    "sha256": "cf7c846ebb789c7bd582bfc543ce3a629db217f2af4cd86ceab3b81d9d060239",
+    "lines": "111-114 explicitly expect configured output-cap omission on normal custom routes"
+  },
+  "heldout_family": "nicotine-beets-pending-folder-cancel-v1",
+  "family_reserved_before_exposure": true,
+  "training_validator_tests": 90,
+  "actors_exposed": false,
+  "model_inference_calls": 0,
+  "forge_mutations": 0,
+  "free_gib": {
+    "model_disk": 110.14250946044922,
+    "docker_root": 100.45741271972656
+  },
+  "pending": [
+    "Private checker baseline/reference qualification",
+    "Scoped disposable forge fixture setup",
+    "Frozen protocol/resource/preservation admission",
+    "Fresh actual VibeQ4/MiMoQ6 coding and Gitea trials"
+  ]
+}

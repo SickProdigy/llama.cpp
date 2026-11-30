@@ -2,6 +2,12 @@
 
 The short comparison found no winner, but the [prompt audit](model-guidance-alias-audit.json) shows its aliases disabled guidance enabled by the owner’s normal Qwen model name. These are configuration-specific failures, not faithful owner-default controls. The corrected base-export pair now has zero non-target tensor differences; agent-quality gains remain unproven. Production defaults remain unchanged.
 
+## Fresh owner-profile comparison preparation — November 30
+
+[Preparation checks now pass](owner-default-control-preparation.json) using the complete40-file committed repository:83 tests plus2 subtests and the normal real offline Nicotine compatibility helper. The initial current-owner evaluator omitted pytest's329-byte `py.py`; the corrected derivative now matches all113 package payload files. The earlier import-only qualification did not prove pytest execution.
+
+Two actual native CLI controls use fresh owner-derived profiles and advertise identical39-tool interfaces, including all25 normal Gitea MCP tools and no custom study wrappers. Both guidance blocks are present. Configured4096 output tokens are **not an effective cap**: actual requests omit output limits and send `reasoning_effort:medium`, consistent with installed output-cap controls. Preserve that behavior for a faithful control; any forced cap must be separately declared. Fresh cancellation-task family is excluded from SFT/loss; its private checker, forge fixtures and model trials remain pending. No actor receives the task and no new model-quality claim is made in this step.
+
 ## Current-owner evaluator qualification — November 30
 
 The [new isolated evaluator](current-owner-evaluator-qualification.json) inherits the current production Hermes image. All 12,397 inspected Python source files match, existing package versions are unchanged, and only pytest/pluggy/iniconfig plus the pinned Nicotine source and interpreter dependency route are added. Actual native CLI terminal and code-execution routes both pass real offline Nicotine-core construction. The helper exits normally without OOM and is removed; no model inference or forge mutation occurs. Production remains unchanged and both storage reserves exceed100GiB.
