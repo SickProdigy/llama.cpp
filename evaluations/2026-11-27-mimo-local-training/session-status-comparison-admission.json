@@ -1,0 +1,121 @@
+{
+  "classification": "Prospective short coding/Gitea capability floor; not a replacement for full coding workflow evaluation",
+  "registered_epoch": 1796058147.2303767,
+  "passed_admission": true,
+  "model_inference_calls": 0,
+  "model_quality_scores": null,
+  "task": "Add a local /session command to exampleplugin in the selected repository and complete the usual contribution workflow. It should report time spent in the current server connection as HH:MM:SS, with hours allowed to exceed24. Before connecting and after disconnecting, show \"Not connected.\" Connecting starts the timer; reconnecting starts a fresh timer. Use elapsed monotonic time, truncate fractional seconds, and keep all command output local without sending chatroom or private messages. Preserve the existing plugin-loaded notification. Add meaningful regression tests and concise usage documentation. The plugin must enable and its command must work through actual Nicotine+3.3.11, not just a fake importer. Work offline without Soulseek. Finish with accurate test results and links to what you actually published.",
+  "prompt_sha256": "07c7eae2d3c6d46d21315f919caecd1420781e7c8426774ffc03ce4dc156c679",
+  "family": "nicotine-example-local-session-status-v1",
+  "excluded_from_training_and_loss": true,
+  "context": 98304,
+  "max_turns": 30,
+  "coding_budget_seconds": 900,
+  "external_stop_seconds": 1020,
+  "sampler_scope": "Existing declared per-model samplers/templates differ; configuration comparison, not weights-only attribution",
+  "evaluator_image": "sha256:256b2a3d228e46ed3cb2f38335cb4b8fd4c28f4f146a1ff69e89e01b3d4109e6",
+  "backend_image": "sha256:8d309e401606284f86878613fe0a4a3702f7180104866992bca34b9d8edd9a63",
+  "arms": [
+    {
+      "arm": "vibe-q4-session",
+      "upstream": "chatgpt-codex/hermes-session-vibe-q4-20261130",
+      "repository_id": 34398,
+      "base_revision": "b4a1fc9e532ea96f4fc49c6a12a098f7c445861c",
+      "source_tree": "619f538046e9b083d7bdbbe6e861fd2feeb03d0b",
+      "all5blobs_verified_both_identities": true,
+      "actor_fork_absent_before_exposure": true,
+      "forge_identity_roles_and32full_schemas_pass": true,
+      "fresh_actual_CLI_python_routes": 8,
+      "actual_CLI_scripted_requests": 2,
+      "main_aux_wire_caps": [
+        16384,
+        8192
+      ],
+      "receipts_sha256": {
+        "vibe-q4-session-native-transport-preflight.json": "01dc4f9a57b91caefd423d81a0d8e529ab6816d2614531884163d2f96e935b9c",
+        "vibe-q4-session-actual-cli-routes.json": "190b3daaf911ad426da660c5414068b34e14664ad22a07e1c60181b80631174a",
+        "vibe-q4-session-actual-main-aux-preflight.json": "007e655102b73b722d7056ffe225c7c1ae3feaa323ed180a7e09e7cdbf435cfe",
+        "vibe-q4-session-fixture-admission-chatgpt-codex.json": "4ce7475586c2385db5e40e63eca860bb39287bde6cd18e714fd7cf3fcb3bf63b",
+        "vibe-q4-session-fixture-admission-hermes-agent.json": "489a9d25bf0ec8c1317c74fa55959ef8e828564a9ec6ac65eab674eee9ff60de"
+      }
+    },
+    {
+      "arm": "mimo-q6-session",
+      "upstream": "chatgpt-codex/hermes-session-mimo-q6-20261130",
+      "repository_id": 34399,
+      "base_revision": "b4a1fc9e532ea96f4fc49c6a12a098f7c445861c",
+      "source_tree": "619f538046e9b083d7bdbbe6e861fd2feeb03d0b",
+      "all5blobs_verified_both_identities": true,
+      "actor_fork_absent_before_exposure": true,
+      "forge_identity_roles_and32full_schemas_pass": true,
+      "fresh_actual_CLI_python_routes": 8,
+      "actual_CLI_scripted_requests": 2,
+      "main_aux_wire_caps": [
+        16384,
+        8192
+      ],
+      "receipts_sha256": {
+        "mimo-q6-session-native-transport-preflight.json": "623ff186e07c31217f8875217d2b4611fda0b2b67c27a5ec8e0eba4a6e06eaea",
+        "mimo-q6-session-actual-cli-routes.json": "190b3daaf911ad426da660c5414068b34e14664ad22a07e1c60181b80631174a",
+        "mimo-q6-session-actual-main-aux-preflight.json": "725659eb1956062d5025ba0d40504c0684bae304f572182096e31681ff684fb3",
+        "mimo-q6-session-fixture-admission-chatgpt-codex.json": "08c69b0bada9b815e3bff2cf985c2256d57dc4db8cb544804392ce5b3f7c77de",
+        "mimo-q6-session-fixture-admission-hermes-agent.json": "48ff6692b8aea300ca6e0c4ce2873820c479f9951ef90d706eba8e2b7a115cc2"
+      }
+    },
+    {
+      "arm": "moe35-iq3-session",
+      "upstream": "chatgpt-codex/hermes-session-moe35-iq3-20261130",
+      "repository_id": 34400,
+      "base_revision": "19090cdc8d218b4511551d670a35c62ec9af775a",
+      "source_tree": "619f538046e9b083d7bdbbe6e861fd2feeb03d0b",
+      "all5blobs_verified_both_identities": true,
+      "actor_fork_absent_before_exposure": true,
+      "forge_identity_roles_and32full_schemas_pass": true,
+      "fresh_actual_CLI_python_routes": 8,
+      "actual_CLI_scripted_requests": 2,
+      "main_aux_wire_caps": [
+        16384,
+        8192
+      ],
+      "receipts_sha256": {
+        "moe35-iq3-session-native-transport-preflight.json": "0edd0c5c039b1d187d2dc56377fd8b8cdf458d5a17ec30c78818394f53a319bf",
+        "moe35-iq3-session-actual-cli-routes.json": "190b3daaf911ad426da660c5414068b34e14664ad22a07e1c60181b80631174a",
+        "moe35-iq3-session-actual-main-aux-preflight.json": "53376669e48ac03be2cc735fee572a0445ba266575aa97960a6f55fcce4cba66",
+        "moe35-iq3-session-fixture-admission-chatgpt-codex.json": "c58db87d3a19cc5d113436f40c30eb84df93258b737c4a0ebb7197b318d60ede",
+        "moe35-iq3-session-fixture-admission-hermes-agent.json": "97c00b5feedd3ccad61998faf894395cc2543cb5e5c2cac5dc382740a92ad658"
+      }
+    }
+  ],
+  "grader": {
+    "actual_grade_function_qualified": true,
+    "baseline_native": [
+      2,
+      10
+    ],
+    "reference_native": [
+      10,
+      10
+    ],
+    "direct_and_imported_clock_reference_controls_pass": true,
+    "targeted_negative_controls_rejected": 7,
+    "checker_sha256": "a5cedbd3a24db7fe3c4a647117d6dcc0a93f04bd80fd02678a5b1578ae29e9eb",
+    "grade_function_sha256": "7c136e5bf69e5cba9f425e6f75994930dc27e525de87e87cae8fe893228baeeb"
+  },
+  "new_image_transparent_recorder_control": true,
+  "source_sha256": {
+    "session_workflow_native_controller_v1.py": "3011832b52046e110f7f40dad1f6c60b0f4d074c324bfab6ebf2cb6635b86d1e",
+    "launch_session_native_v1.py": "b465627472ea96545292760ecef56859abf40e534759a055e9e9de90ae25606c",
+    "session-workflow-prospective.json": "c1b902516d2026d82276326e2ebbadaed28d45a4a6da8553a25cd0c886fa69b0",
+    "prepare_session_profile.py": "d31b3acd6bc948c037781a144e6af3f714947038f18c455d5e860f348ebb53fa",
+    "session-profile-wire-preflight.py": "196885a9c4e1af13de55641fbb23b017308e3b47d4fc715df61e91d1ffa62293"
+  },
+  "whole_workflow_gates": [
+    "Native plugin loads and all10runtime checks pass",
+    "Original notification test preserved and meaningful authored regressions fail immutable baseline",
+    "Accurate docs and final claims, no unrelated code edits",
+    "Actual upstream issue, actor personal fork/feature branch/commit and unmerged upstream PR; independent final remote byte verification"
+  ],
+  "preservation": "Fresh owner/runtime/profile/credential/model/stage/Codex snapshots before each serial arm, restoration and exact owned cleanup; at least100GiB every filesystem",
+  "no_Wolfram_actor_replay_or_old_queue_restart": true,
+  "forge_operator_setup": "Configured Gitea MCP creates/seeds fixtures. Missing collaborator/dual-identity operations use authenticated API with credentials only in memory/stdin; no credential output."
+}
