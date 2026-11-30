@@ -26,3 +26,17 @@ and truthful final reporting. All32native schemas/roles/transport and actual
 SDK main/aux serialization pass operator admission. No private grader answers
 are fed back, and the entire family is excluded from SFT/loss data. No model
 quality winner or production promotion has been established.
+
+## Environment finding during the exposed trial
+
+The [routing diagnostic](python-tool-routing-confound.json) confirms that
+code-execution subprocess aliases can lose the installed dependency source.
+The [isolated correction](python-tool-routing-correction.json) reproduces
+those two failures on the original image through the real CLI and passes all
+eight routes on a separately built candidate. Direct-registry calls alone
+missed this behavior. The correction changes neither packages nor CUDA/model
+weights; no production image is replaced. The exposed35B actor finishes with
+its frozen image as diagnostic evidence; queued MiMo/Vibe arms are held before
+exposure. Do not assign missing-dependency failures solely to model ability or
+replay the current task under the correction. New independent comparison and
+configuration/task admission remain required.
