@@ -1,6 +1,6 @@
 # Short native session-status comparison
 
-Status: all three configurations pass pre-inference admission; no model score yet. This is a basic coding and configured-forge capability floor. Passing it will not replace the larger coding/debugging tasks or establish GPT-class capability, reliability or a training benefit.
+Status: VibeQ4 completes and fails; MiMoQ6 is running,35B IQ3 remains queued. All three configurations pass pre-inference admission. This is a basic coding and configured-forge capability floor. Passing it will not replace the larger coding/debugging tasks or establish GPT-class capability, reliability or a training benefit.
 
 Each fresh actor receives the same small feature request on an identical five-file source tree. It must implement a local connection-duration command, preserve existing behavior, add meaningful regressions/docs and infer the normal configured-forge contribution workflow from its selected project and profile. The task does not name individual forge calls. Private grader/reference answers remain outside actor mounts and feedback.
 
@@ -13,3 +13,9 @@ The exact runtime grading function passes its operator controls: unchanged basel
 Fresh restoration/preservation and100GiB reserve checks remain mandatory per arm. Close only benchmark-created issues after preserving readback; retain unmerged PR evidence. Never resume the old Wolfram queue or replay that exposed conversation.
 
 [Admission receipt and exact task](session-status-comparison-admission.json).
+
+## Completed Vibe Q4 arm
+
+The declared thinking configuration spends5.43coding minutes, exits1without external timeout and leaves the five-file checkout unchanged. It passes the two baseline native checks and fails all eight feature checks. It authors no regressions and creates no issue, fork or PR. Configured-Gitea readback confirms both resource absence and all five upstream blobs unchanged. Two attempts to patch installed Nicotine core are denied by the intended checkout write boundary; no operator hint is supplied. This does not disqualify every Vibe configuration or establish a reliability rate.
+
+All23models/profiles/credentials/owner work/staging/fullCodex pass preservation; original inference is restored and exact cleanup passes before MiMo begins. The failed trace is excluded from positive training data. [Actual result](native-vibe-q4-session-summary.json).
