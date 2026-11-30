@@ -1,10 +1,12 @@
 # MiMo 9B and local-workflow training — November 27
 
-The [current-owner comparison](owner-default-cancel-comparison.md) has no full-workflow winner: VibeQ4 passes the feature's13 native checks but adds no regression tests or issue/fork/PR; MiMoQ6 leaves the project unchanged and stops on output-budget exhaustion. Both are bound by the backend's512-token limit despite configured4096. Explicit4096 output now passes native wire controls, but needs a new behavioral case. Production defaults remain unchanged and original services are restored.
+The [completed4096-budget comparison](api-pagination-comparison.md) has no full-workflow winner. VibeQ4 andMiMo9BQ6 each pass4/28native pagination checks, leave broken search reads, and add no regression tests or issue/fork/PR. MiMo preserves more existing behavior (81project tests pass versus64), but neither qualifies as a replacement. Actual times are19.53/16.85minutes. Both use verified4096 request/backend caps,39normal tools, full owner guidance,98kcontext and all GPU layers; no response ends for length. Original services are restored and all preservation/cleanup gates pass. Production defaults remain unchanged.
 
-## Next4096-budget comparison prepared — November30
+The separate training repository now has a [compatible10-record seed](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/src/branch/main/reports/current-mcp-curated-components.json):9train,1development loss, actual current-MCP forge calls, both-tokenizer4096fit and90passing tests. No new training or agent-quality gain is claimed. Earlier [512-budget results](owner-default-cancel-comparison.md) remain configuration-specific historical evidence.
 
-[API pagination preparation](api-pagination-budget-prospective.md) passes actual real-core HTTP/SQLite controls: original8/28, private reference28/28, seven broken variants detected, original83 tests +2 subtests and documented native helper preserved. The new family is excluded from SFT/loss with all90 validator tests passing. Both protocols are frozen, and the exact grader passes baseline/reference dispatch. [Vibe is admitted](api-pagination-budget-live-admission.json) at98k/all41GPU layers with explicit4096 on the wire and backend,39schemas and the full generic guide. [Vibe has finished](api-pagination-vibe-q4-summary.md):4/28native checks, broken existing search routing, no tests or publication. All restoration/preservation/cleanup gates pass. MiMo is now running serially with its separate frozen protocol; its final quality is pending.
+## 4096-budget comparison complete — November30
+
+[Both episodes are complete](api-pagination-comparison.md), with restoration, preservation and exact helper cleanup passing. Neither passes the requested feature or contribution. [Prospective preparation](api-pagination-budget-prospective.md) preserves the pre-exposure checker controls: baseline8/28, reference28/28, seven broken variants detected and exact grader dispatch qualified. Frozen actor captures are not replayed or changed.
 
 ## Current-owner comparison complete — November 30
 

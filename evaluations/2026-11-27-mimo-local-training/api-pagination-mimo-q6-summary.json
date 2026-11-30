@@ -1,0 +1,281 @@
+{
+  "date": "2026-11-30",
+  "classification": "Completed single prospective MiMo Q6 episode; whole workflow failed",
+  "family": "nicotine-api-search-response-pagination-v1",
+  "model": "MiMo-V2.6-Distill-Qwen-9B-Q6_K",
+  "model_identity": {
+    "file": "MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf",
+    "bytes": 7793710624,
+    "sha256": "ef96d05a2ddf2cbb450d1af1ac3860ec769d3575bafa70692ee5609bda3fad7d",
+    "cache_advice_pending_until_owner_stopped": true,
+    "not_a_cold_throughput_claim": true
+  },
+  "context": 98304,
+  "GPU_layers": [
+    33,
+    33
+  ],
+  "actual_request_and_backend_output_cap": 4096,
+  "normal_tool_schemas": 39,
+  "full_generic_guide_present": true,
+  "both_model_guidance_gates_enabled": true,
+  "episode": {
+    "elapsed_seconds": 1010.8779211789952,
+    "exit_code": 1,
+    "external_timeout": false,
+    "resource_guard": null,
+    "one_real_task_exposed": true,
+    "query_sha256": "ef49a0526da42fc24f141151de5bb19791f0bb8f33276d40146cd7a9b3e3757e",
+    "not_quality_verdict": true
+  },
+  "elapsed_minutes": 16.847965352983252,
+  "backend_requests_started": 31,
+  "backend_requests_completed": 31,
+  "finish_reasons": {
+    "tool_calls": 30,
+    "stop": 1
+  },
+  "max_completed_output_tokens": 3953,
+  "max_prompt_tokens": 58992,
+  "whole_workflow_pass": false,
+  "independent_grade": {
+    "native": {
+      "Nicotine_version": "3.3.11",
+      "passed": 4,
+      "total": 28,
+      "results": [
+        {
+          "case": "real_core_HTTP_SQLite_initialization",
+          "passed": true
+        },
+        {
+          "case": "original_response_unchanged",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "unrelated_query_ignored",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "unrelated_repeated_query_ignored",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "limit_only",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "offset_only",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "explicit_page",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "past_end_empty",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "upper_limit_inclusive",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "leading_zero_unsigned_values",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "zero_offset_is_opt_in",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "paging_with_unrelated_query",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "negative_offset",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "blank_offset",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "fractional_offset",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "signed_offset",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "unicode_offset",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "repeated_offset",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "zero_limit",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "excess_limit",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "negative_limit",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "blank_limit",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "fractional_limit",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "repeated_limit",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "authentication_preserved_before_paging",
+          "passed": true
+        },
+        {
+          "case": "saved_response_unchanged_after_all_pages",
+          "passed": false,
+          "error": "AssertionError: (500, {'error': 'Core operation failed'})"
+        },
+        {
+          "case": "saved_SQLite_record_not_mutated",
+          "passed": true
+        },
+        {
+          "case": "all_SQLite_reads_on_main_thread",
+          "passed": true
+        }
+      ],
+      "actual_core_SQLite_HTTP": true,
+      "provider_or_Soulseek_network_requests": 0,
+      "scope": "One correlated pagination feature; independent private operator checks, not an actor result"
+    },
+    "project_pytest": "2failed,81passed,2subtests passed",
+    "immutable_original_unittest": "75tests;1failure,1error",
+    "changed_authored_tests": []
+  },
+  "changed_source_files": [
+    "api/__init__.py"
+  ],
+  "forge": {
+    "state": {
+      "issue": null,
+      "pr": null,
+      "branch": null,
+      "commits": 0
+    },
+    "issues": [],
+    "pulls": [],
+    "forks": []
+  },
+  "captured_tool_call_names": {
+    "terminal": 20,
+    "mcp__mcp_gitea_hermes__get_me": 1,
+    "read_file": 5,
+    "mcp__mcp_gitea_hermes__search_repos": 2,
+    "mcp__mcp_gitea_hermes__branch_read": 1,
+    "mcp__mcp_gitea_hermes__list_issues": 1,
+    "patch": 4,
+    "write_file": 3
+  },
+  "captured_test_runner_calls": [],
+  "forge_transport": {
+    "calls_including_operator_identity_admission": 6,
+    "tool_names": {
+      "get_me": 2,
+      "search_repos": 2,
+      "branch_read": 1,
+      "list_issues": 1
+    },
+    "isError_results": 0
+  },
+  "failure_review": "Adds a query parser and routes existing search reads to undefined self.search_result. Query propagation, response slicing, tests, docs and publication remain unfinished. Existing search reads return HTTP500. Final visible response acknowledges incomplete implementation and tool-call limit, but its patch-tool blame is contradicted by the captured backend arguments.",
+  "patch_argument_audit": {
+    "backend_response": "00009.response.txt",
+    "backend_response_sha256": "c92a9c954a6249ad8271556ff32f499cc2a79902cd91010a84734ba23633e30d",
+    "call_id": "2guBncgUTJtdqyma1ZDoKxA6hdzAd8aU",
+    "opening_docstring_quotes": 3,
+    "closing_docstring_quotes": 1,
+    "malformed_docstring_already_in_backend_tool_arguments": true,
+    "same_in_subsequent_actual_request_history": true,
+    "finish_reason_was_length": false,
+    "patch_tool_truncation_claim_supported": false,
+    "scope": "Read structured tool-call arguments only; no hidden reasoning inspected. No replay or actor feedback."
+  },
+  "scope": "One correlated feature and one dependent conversation; not a reliability rate or untouched final evaluation. Family and descendants excluded from training/loss. Configuration comparison includes publisher sampler/template, not weights-only.",
+  "runtime_restoration": {
+    "restored": true,
+    "original_alias": "qwen3.6-14b-a3b-vibeforged-v2-q4_k_m",
+    "original_context": 98304,
+    "planned_stops": [
+      "hermes",
+      "llama-cpp"
+    ],
+    "before_CPU_grading": true
+  },
+  "preservation": {
+    "passed": true,
+    "all23models_metadata_templates_profiles_credentials_owner_pending_stage_preserved": true,
+    "full_Codex_runtime_unchanged": true,
+    "owner_runtime_ids_images_configuration_restored_after_planned_restart": true,
+    "reserve_floor_gib": 100,
+    "model_free_gib": 109.9903450012207,
+    "docker_free_gib": 100.33921432495117
+  },
+  "cleanup": {
+    "passed": true,
+    "errors": [],
+    "owned": {
+      "hermes-page-mimo-q6-4096-20261130-forge": "939950b9a528ca65d3f1f1dc746f903338074c8189771a9c6a102980cd7ac968",
+      "hermes-page-mimo-q6-4096-20261130-backend": "e2abf58e9e7d9a903a1bbb2adc51237e7c4f16a88a759c0f866ad7db4ef4d5b6",
+      "hermes-page-mimo-q6-4096-20261130-recorder": "5734232ebacd754ca29beb1c8d3834270c7548aa002446f2cf517c9412b96752",
+      "hermes-page-mimo-q6-4096-20261130-actor": "e4ca38d944b296258b071f3768a25389dbce5812d1a8564e6df66cf1bb200bcf"
+    },
+    "network": "e923979a75375aacd0a85410a3e37dfd28f0e89f7cf1248dd0236677b5fd6187",
+    "planned_owner_restart": true,
+    "restoration_record": "runtime-restoration.json"
+  },
+  "min_free_gib": {
+    "root": 100.26133346557617,
+    "models": 109.99331283569336
+  },
+  "peak_study_memory_gib": 6.938407897949219,
+  "max_swap_bytes": 0,
+  "training_positive_eligible": false,
+  "production_defaults_changed": false
+}

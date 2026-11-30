@@ -254,7 +254,7 @@
   "max_swap_bytes": 0,
   "training_positive_eligible": false,
   "production_defaults_changed": false,
-  "MiMo_comparison": "Serial episode launched after Vibe cleanup/restoration/preservation passed; result pending",
+  "MiMo_comparison": "Complete; neither workflow passes. See api-pagination-comparison.json.",
   "changed_source_files": [
     "api/__init__.py"
   ],
