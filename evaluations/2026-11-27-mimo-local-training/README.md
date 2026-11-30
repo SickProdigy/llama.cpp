@@ -4,7 +4,7 @@ The [current-owner comparison](owner-default-cancel-comparison.md) has no full-w
 
 ## Next4096-budget comparison prepared — November30
 
-[API pagination preparation](api-pagination-budget-prospective.md) passes actual real-core HTTP/SQLite controls: original8/28, private reference28/28, seven broken variants detected, original83 tests +2 subtests and documented native helper preserved. The new family is excluded from SFT/loss with all90 validator tests passing. Both protocols are frozen, and the exact grader passes baseline/reference dispatch. [Vibe is admitted](api-pagination-budget-live-admission.json) at98k/all41GPU layers with explicit4096 on the wire and backend,39schemas and the full generic guide. Final quality is pending; MiMo remains held for serial launch after Vibe restoration/postflight.
+[API pagination preparation](api-pagination-budget-prospective.md) passes actual real-core HTTP/SQLite controls: original8/28, private reference28/28, seven broken variants detected, original83 tests +2 subtests and documented native helper preserved. The new family is excluded from SFT/loss with all90 validator tests passing. Both protocols are frozen, and the exact grader passes baseline/reference dispatch. [Vibe is admitted](api-pagination-budget-live-admission.json) at98k/all41GPU layers with explicit4096 on the wire and backend,39schemas and the full generic guide. [Vibe has finished](api-pagination-vibe-q4-summary.md):4/28native checks, broken existing search routing, no tests or publication. All restoration/preservation/cleanup gates pass. MiMo is now running serially with its separate frozen protocol; its final quality is pending.
 
 ## Current-owner comparison complete — November 30
 
