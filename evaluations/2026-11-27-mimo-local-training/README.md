@@ -1,6 +1,6 @@
 # MiMo 9B and local-workflow training — November 27
 
-The [35B IQ3 Wolfram run is complete](native-moe35-iq3-wolfram.md):33.65coding minutes, failed native plugin loading and no issue/fork/PR. A confirmed evaluator Python-routing defect confounds model ranking; its isolated correction passes actual CLI controls. MiMoQ6/VibeQ4 comparators remain unexposed and held. No improved agent or production promotion is established.
+The [short native comparison is complete](session-status-comparison.md):VibeQ4/MiMoQ6 make no edits;35B IQ3 writes a plugin that cannot import. None publishes an issue/fork/PR. All three preserve/restore the owner setup. The30turn ceiling, inherited full-project guide and missing native-test scaffold limit generalization. No improved agent or production promotion is established.
 
 ## November30 bounded P100 training qualification
 

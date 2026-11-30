@@ -1,6 +1,6 @@
 # Short native session-status comparison
 
-Status: VibeQ4 and MiMoQ6 complete and fail;35B IQ3 is running. All three configurations pass pre-inference admission. This is a basic coding and configured-forge capability floor. Passing it will not replace the larger coding/debugging tasks or establish GPT-class capability, reliability or a training benefit.
+Status: all three configurations complete and fail. No model/configuration is promoted. All three configurations pass pre-inference admission. This is a basic coding and configured-forge capability floor. Passing it will not replace the larger coding/debugging tasks or establish GPT-class capability, reliability or a training benefit.
 
 Each fresh actor receives the same small feature request on an identical five-file source tree. It must implement a local connection-duration command, preserve existing behavior, add meaningful regressions/docs and infer the normal configured-forge contribution workflow from its selected project and profile. The task does not name individual forge calls. Private grader/reference answers remain outside actor mounts and feedback.
 
@@ -29,3 +29,21 @@ The operator clone helper also injects the full original repository AGENTS guide
 MiMo spends9.76coding minutes, exits1without an external timeout and leaves the checkout unchanged. It passes2/10native checks, authors no regressions and publishes no issue/fork/PR. Independent configured-Gitea readback verifies resource absence and all five upstream blobs unchanged. Its visible final answer gives a future implementation plan and admits a failed scratch loading probe; it does not falsely claim completed work. One stated command-registration mapping is inaccurate.
 
 All23models/profiles/credentials/owner work/staging/fullCodex pass restoration/preservation and exact cleanup before35B starts. No study swap is observed. This is one bounded configuration result with a30turn ceiling and the disclosed inherited guide, not proof that all MiMo settings fail or that extra steps could never help. [Actual result](native-mimo-q6-session-summary.json).
+
+## Completed35B IQ3 arm and comparison conclusion
+
+35B spends6.45coding minutes and edits the module, README and tests, but both project/preservation suites stop at collection: its class-level command registry uses `self` before an instance exists. The real handler cannot load it, yielding **0/1 load precondition**, with feature cases unexecuted. Added tests fail8/10on the original baseline, but also assume mocked status and a disabled CLI interface; they do not establish the requested real behavior. Independent forge/source readback finds no issue/fork/PR and all five upstream blobs unchanged. [Actual result](native-moe35-iq3-session-summary.json).
+
+| Configuration | Coding minutes | Native checks executed | Final patch | Publication |
+| --- | ---: | --- | --- | --- |
+| Vibe Q4 thinking | 5.43 | 2/10 | Unchanged | None |
+| MiMo Q6 thinking | 9.76 | 2/10 | Unchanged | None |
+|35B IQ3 thinking | 6.45 | 0/1load gate | Cannot import | None |
+
+All three runs restore inference and pass23-model/profile/credential/owner/stage/fullCodex preservation and exact cleanup. None uses study swap or native compression. These failures do not establish a VRAM/context shortage. A30turn cap is a condition of this test, and can stop investigation before the900second budget. No actor is continued or replayed to improve the score.
+
+The extracted fixture also omits the full repository's native-test helper while requiring a real-loader check. Its only project test checks the existing loaded notification. Operator controls prove the environment can load the baseline/reference, but ordinary agents must reconstruct that setup. Future full-workflow cases should retain normal working test support and accurately scoped guidance; do not remove the actual runtime/behavior/publication gates or feed private grading answers.
+
+The serial observer process ended after launching35B; independent durable postflight completed it. Actual terminal receipts, absent exact worker IDs and no remaining study containers reconcile this safely without any trial restart. Cache-removal attempts reclaimed0B; the100GiB floors still pass. No model files were deleted.
+
+[Consolidated result and limitations](session-status-comparison-summary.json). The next comparison must be a new independent full coding case with prospectively admitted context/tool scope and an adequate action budget. This basic floor does not replace the owner's larger objective.
