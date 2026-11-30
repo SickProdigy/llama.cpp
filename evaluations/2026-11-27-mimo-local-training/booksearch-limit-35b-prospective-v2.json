@@ -1,0 +1,47 @@
+{
+  "registered_epoch": 1796082036.2347922,
+  "family": "nicotine-booksearch-local-limit-option-v1",
+  "model": "Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+  "protocol_sha256": "383417f2a4bfb84ddac94371fe8a90dcc070abc9a33ec5495227bdeeccb8d703",
+  "frozen_input_files": 966,
+  "context": 98304,
+  "expected_layers_GPU": 41,
+  "request_and_backend_cap": 4096,
+  "thinking": false,
+  "guidance": "both owner gates explicitlyTrue; normal39tools and full generic selected-project guide",
+  "source_files": 40,
+  "private_checker": {
+    "baseline": [
+      6,
+      22
+    ],
+    "reference": [
+      22,
+      22
+    ],
+    "six_broken_variants_detected": true,
+    "real_Nicotine_command_dispatch_threads_main_thread_events": true,
+    "existing83tests_and2subtests_and_documented_native_helper_pass": true
+  },
+  "exact_grader_qualified_on_baseline_and_reference": true,
+  "immutable_original_suite": "full pytest, including8standalone Announcer tests missed by unittest discovery",
+  "native_wire_control": {
+    "passed": true,
+    "real_model_calls": 0,
+    "forge_mutations": 0,
+    "all_sampler_fields_and_false_thinking_and4096_verified": true
+  },
+  "private_upstream_id": 34409,
+  "source_tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+  "operator_seed_revision": "7a0a7ebcb3a2966546ba65aa4613daaa1eb0d720",
+  "all40blobs_verified_as_both_roles": true,
+  "training_and_loss_family_excluded_before_exposure": true,
+  "heldout_guard_commit": "6bfe50c",
+  "no_model_exposure_yet": true,
+  "no_production_default_changes": true,
+  "scope": "Fresh development selection episode; not an untouched final test. Older35Bfailures and alias-guidance confound remain preserved.",
+  "prior_unexposed_attempt": "Controller expected candidate alias in original-owner admission; caught before snapshot/service stop/query",
+  "original_attempt_preserved": true,
+  "model_profile_task_and_grader_unchanged": true,
+  "expected_original_owner_alias": "qwen3.6-14b-a3b-vibeforged-v2-q4_k_m"
+}
