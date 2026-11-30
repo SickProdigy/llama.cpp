@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-30",
+  "scope": "Exact unused/unshared leaf BuildKit compiler-cache removal; no images, containers, volumes, source, models or checkpoints removed",
+  "cache_id": "yrd0p0cs97w45krlee32c8hi7",
+  "builder": "default",
+  "cache_created": "2026-11-02 17:26:19.98738189 +0000 UTC",
+  "cache_last_used": "4 weeks ago",
+  "advertised_bytes": 4461000000,
+  "root_before_GiB": 99.95985412597656,
+  "root_after_GiB": 104.20666122436523,
+  "observed_free_increase_GiB": 4.246807098388672,
+  "all_container_identity_image_start_running_restart_records_unchanged": true,
+  "reserve_restored": true,
+  "cause_of_post_test_storage_drift_not_established": true,
+  "note": "Experimental resource samples and final controller preservation were above100GiB; later live check found the root atabout99.95GiB. Recovered space before starting any further experiment."
+}

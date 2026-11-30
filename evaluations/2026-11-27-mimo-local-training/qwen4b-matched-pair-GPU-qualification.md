@@ -21,3 +21,5 @@ The initial unexposed load reached 98k context but stopped because log level 3 o
 Owner Hermes/llama services are restored, Codex remains unchanged, exact helpers are removed, and full preservation passes for all 23 models, profiles, credentials, templates, staged volume and pending owner source. Observed reserves remain above 100 GiB. No weights, production defaults or training data are changed.
 
 [Detailed receipt](qwen4b-matched-pair-GPU-qualification.json). A new independent native task is required for agent-quality claims.
+
+A later live check found Docker-root space briefly below the reserve after these measured runs. [One exact unused compiler-cache entry was reclaimed](root-reserve-cache-recovery.json), restoring about 104.2 GiB without changing any container runtime record or deleting models/checkpoints. The cause of the intervening storage drift was not established.
