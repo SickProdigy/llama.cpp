@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "scope": "Current-production-source evaluator and offline native dependency routing only; no scored model trial",
+  "base_image": "sha256:4d2f4130af5e720f19f1e420c1f474fce4aadc164ff95be85d8cdfdc110e9946",
+  "candidate_image": "sha256:777d0c7824343e3679fb193685fc40a25b4d2ab45c10a9f1639d7f77c8ecf292",
+  "unchanged_python_source_files": 12397,
+  "existing_package_versions_unchanged": true,
+  "added_packages": {
+    "iniconfig": "2.3.0",
+    "pluggy": "1.6.0",
+    "pytest": "9.1.1"
+  },
+  "source_map_sha256": "c862e0ec23f3060669acfb5874d2cd341e6b503273a927803a8ea55ff110bdda",
+  "route_result": {
+    "passed": true,
+    "observations": {
+      "terminal:terminal_self": {
+        "available": true,
+        "executable": "/opt/hermes/.venv/bin/python",
+        "pytest_available": true
+      },
+      "terminal:python": {
+        "executable": "/opt/hermes/.venv/bin/python",
+        "available": true,
+        "core_constructed": true,
+        "pytest_available": true,
+        "version": "3.3.11",
+        "origin": "/opt/dependencies/nicotine-plus/pynicotine/__init__.py"
+      },
+      "terminal:python3": {
+        "executable": "/opt/hermes/.venv/bin/python3",
+        "available": true,
+        "core_constructed": true,
+        "pytest_available": true,
+        "version": "3.3.11",
+        "origin": "/opt/dependencies/nicotine-plus/pynicotine/__init__.py"
+      },
+      "terminal:/opt/hermes/.venv/bin/python": {
+        "executable": "/opt/hermes/.venv/bin/python",
+        "available": true,
+        "core_constructed": true,
+        "pytest_available": true,
+        "version": "3.3.11",
+        "origin": "/opt/dependencies/nicotine-plus/pynicotine/__init__.py"
+      },
+      "execute_code:kernel_self": {
+        "available": true,
+        "executable": "/opt/hermes/.venv/bin/python",
+        "pytest_available": true
+      },
+      "execute_code:python": {
+        "executable": "/opt/hermes/tools/python-3.14.9+20261021-linux-x64/bin/python",
+        "available": true,
+        "core_constructed": true,
+        "pytest_available": true,
+        "version": "3.3.11",
+        "origin": "/opt/dependencies/nicotine-plus/pynicotine/__init__.py"
+      },
+      "execute_code:python3": {
+        "executable": "/opt/hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3",
+        "available": true,
+        "core_constructed": true,
+        "pytest_available": true,
+        "version": "3.3.11",
+        "origin": "/opt/dependencies/nicotine-plus/pynicotine/__init__.py"
+      },
+      "execute_code:/opt/hermes/.venv/bin/python": {
+        "executable": "/opt/hermes/.venv/bin/python",
+        "available": true,
+        "core_constructed": true,
+        "pytest_available": true,
+        "version": "3.3.11",
+        "origin": "/opt/dependencies/nicotine-plus/pynicotine/__init__.py"
+      }
+    },
+    "actual_cli_returncode": 0,
+    "scripted_API_requests": 2,
+    "model_inference_calls": 0,
+    "forge_mutations": 0,
+    "scope": "Real Hermes CLI/bootstrap and native tools against a local scripted API; no GPU/external network/Soulseek"
+  },
+  "terminal": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-11-30T18:21:16.480681866Z",
+    "FinishedAt": "2026-11-30T18:21:56.952931095Z"
+  },
+  "profile_scope": "Historical isolated profile used solely for scripted route qualification; fresh owner-default profile is still pending",
+  "production_image_unchanged": true,
+  "free_gib": {
+    "model_disk": 110.19598007202148,
+    "docker_root": 100.47463607788086
+  },
+  "new_model_quality_result": false,
+  "next": "Prepare fresh safe owner profile and full native-test-supported coding fixture; predeclare canonical model identity/gates and owner4096-token/30-turn settings before exposing actors."
+}

@@ -2,6 +2,12 @@
 
 The short comparison found no winner, but the [prompt audit](model-guidance-alias-audit.json) shows its aliases disabled guidance enabled by the owner’s normal Qwen model name. These are configuration-specific failures, not faithful owner-default controls. The corrected base-export pair now has zero non-target tensor differences; agent-quality gains remain unproven. Production defaults remain unchanged.
 
+## Current-owner evaluator qualification — November 30
+
+The [new isolated evaluator](current-owner-evaluator-qualification.json) inherits the current production Hermes image. All 12,397 inspected Python source files match, existing package versions are unchanged, and only pytest/pluggy/iniconfig plus the pinned Nicotine source and interpreter dependency route are added. Actual native CLI terminal and code-execution routes both pass real offline Nicotine-core construction. The helper exits normally without OOM and is removed; no model inference or forge mutation occurs. Production remains unchanged and both storage reserves exceed100GiB.
+
+This qualifies the software environment only. Its scripted smoke uses a historical isolated profile, so it is not an owner-default behavioral control. A fresh safe current profile, full native-test-supported fixture and predeclared model identity/guidance gates remain required before the next scored trial.
+
 ## November30 bounded P100 training qualification
 
 The separate [training repository](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training) now records a successful bounded pretrained Qwen3.5-4B FP16 LoRA run on this P100:4096-token backward, two finite optimizer updates, checkpoint save and resume1to2. All64adapter tensors change and resumed/uninterrupted results match exactly. The pinned CUDA12.6/Torch-loss/initial-scale128route peaks around13.21GiB allocated/14.82GiB reserved. This is training execution evidence, not an agent-quality result or98k training claim. [Detailed receipt](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/src/branch/main/reports/p100-qwen35-4b-bounded-training.json).
