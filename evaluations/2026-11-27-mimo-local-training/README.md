@@ -4,7 +4,7 @@ The [current-owner comparison](owner-default-cancel-comparison.md) has no full-w
 
 ## Next4096-budget comparison prepared — November30
 
-[API pagination preparation](api-pagination-budget-prospective.md) passes actual real-core HTTP/SQLite controls: original8/28, private reference28/28, seven broken variants detected, original83 tests +2 subtests and documented native helper preserved. The new family is excluded from SFT/loss with all90 validator tests passing. Both40-blob upstreams and explicit4096 request profiles are ready; no model has received this task. Exact grader/controller binding and real GPU trials remain next, with backend4096 required as well.
+[API pagination preparation](api-pagination-budget-prospective.md) passes actual real-core HTTP/SQLite controls: original8/28, private reference28/28, seven broken variants detected, original83 tests +2 subtests and documented native helper preserved. The new family is excluded from SFT/loss with all90 validator tests passing. Both protocols are frozen, and the exact grader passes baseline/reference dispatch. [Vibe is admitted](api-pagination-budget-live-admission.json) at98k/all41GPU layers with explicit4096 on the wire and backend,39schemas and the full generic guide. Final quality is pending; MiMo remains held for serial launch after Vibe restoration/postflight.
 
 ## Current-owner comparison complete — November 30
 
