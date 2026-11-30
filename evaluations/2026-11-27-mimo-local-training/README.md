@@ -1,6 +1,6 @@
 # MiMo 9B and local-workflow training — November 27
 
-The [new35B IQ3 candidate](moe35-iq3-capacity.md) passes98k/41-of41GPU short tool-history compatibility at13,788MiB sampled peak. Its fresh bounded coding/Gitea comparison with MiMoQ6 and retained VibeQ4 is starting; no coding-quality win or default promotion is claimed.
+The [35B IQ3 Wolfram run is complete](native-moe35-iq3-wolfram.md):33.65coding minutes, failed native plugin loading and no issue/fork/PR. A confirmed evaluator Python-routing defect confounds model ranking; its isolated correction passes actual CLI controls. MiMoQ6/VibeQ4 comparators remain unexposed and held. No improved agent or production promotion is established.
 
 ## November30 bounded P100 training qualification
 

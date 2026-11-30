@@ -1,6 +1,6 @@
 # Llama.cpp and Hermes-Agent Model Notes
 
-The [new35B IQ3 candidate](evaluations/2026-11-27-mimo-local-training/moe35-iq3-capacity.md) passes98k/41-of41GPU short tool-history compatibility at13,788MiB sampled peak. Its exposed coding trial is running with frozen inputs; queued MiMoQ6/VibeQ4 comparators are held after a confirmed evaluator Python-routing defect. A separate corrected image passes actual CLI route controls; new independent model comparison remains pending. No coding-quality win or default promotion is claimed.
+The [35B IQ3 Wolfram run is complete](evaluations/2026-11-27-mimo-local-training/native-moe35-iq3-wolfram.md):33.65coding minutes, failed native plugin loading and no issue/fork/PR. A confirmed evaluator Python-routing defect confounds model ranking; its isolated correction passes actual CLI controls. MiMoQ6/VibeQ4 comparators remain unexposed and held. No improved agent or production promotion is established.
 
 ## November30 bounded P100 training qualification
 
