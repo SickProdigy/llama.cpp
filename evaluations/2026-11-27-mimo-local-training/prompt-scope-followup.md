@@ -1,0 +1,11 @@
+# Prompt and tool scope follow-up — November30
+
+The frozen three-configuration comparison continues unchanged. This is a prospective direction for a new independent full coding case, not an amendment to scored inputs or a claim that a smaller prompt fixes agent behavior.
+
+The actual Vibe first request contains12,784input tokens and32tools; it fails the short task without code edits. The [context audit](session-context-guidance-audit.json) confirms a whole-repository API-plugin guide in the five-file fixture, referring to eight absent folders. That guide does not direct dependency writes. Its effect on outcomes is unmeasured.
+
+The [official Hermes local-setup guide](https://hermes-agent.nousresearch.com/docs/guides/local-ollama-setup) recommends measuring fixed prompt overhead and removing unused toolsets/skills. The documented commands and installed implementation must be checked locally before use; current website features are not proof that the pinned evaluator provides them. Its generic model recommendations and speed examples are not P100 coding measurements.
+
+The [Tool Slimmer project's marketplace description](https://hermes-agent.nousresearch.com/marketplace/tool-slimmer) describes local keyword-based schema selection, an explicit full-tool fallback, and an optional external selector. Its reported token savings are the project's own measurements, not demonstrated coding gains here. No plugin is installed, no external selector is enabled and no production setting changes. A fixed essential toolset is the simpler first control: retain ordinary repository read/edit/test operations and the entire configured-forge issue/fork/branch/commit/PR path, while excluding unrelated browser, memory and skill-management capabilities. That still needs native interface and actual-wire qualification on a new case.
+
+Next scope checks: select guidance that describes the actual fixture; record its byte hash and inclusion in the real request; measure actual message/schema bytes and input tokens; declare the profile before model exposure; and verify that scope reduction retains every required publication action. Compare correctness and final remote bytes, not just token savings or tool-call parsing. Do not feed private grader answers or retry the completed short actors. A pass must still cover the owner's full unattended coding/Gitea workflow.
