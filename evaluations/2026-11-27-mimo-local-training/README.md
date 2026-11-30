@@ -1,10 +1,12 @@
 # MiMo 9B and local-workflow training — November 27
 
+The [new35B IQ3 candidate](moe35-iq3-capacity.md) passes98k/41-of41GPU short tool-history compatibility at13,788MiB sampled peak. Its fresh bounded coding/Gitea comparison with MiMoQ6 and retained VibeQ4 is starting; no coding-quality win or default promotion is claimed.
+
 ## November30 bounded P100 training qualification
 
 The separate [training repository](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training) now records a successful bounded pretrained Qwen3.5-4B FP16 LoRA run on this P100:4096-token backward, two finite optimizer updates, checkpoint save and resume1to2. All64adapter tensors change and resumed/uninterrupted results match exactly. The pinned CUDA12.6/Torch-loss/initial-scale128route peaks around13.21GiB allocated/14.82GiB reserved. This is training execution evidence, not an agent-quality result or98k training claim. [Detailed receipt](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/src/branch/main/reports/p100-qwen35-4b-bounded-training.json).
 
-The helper exits0naturally; original Vibe98k inference, all23models/templates/profiles/owner work, the staged volume and full Codex runtime pass restoration/preservation. Model-disk/Docker-root reserves remain above100GiB. No production model or image is promoted. The eight-component corpus remains small; real trained GGUF export and independent behavioral evaluation are pending. The owner's [larger MoE inference lead](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/src/branch/main/docs/moe-inference-followup.md) is queued as a further model-search direction.
+The helper exits0naturally; original Vibe98k inference, all23models/templates/profiles/owner work, the staged volume and full Codex runtime pass restoration/preservation. Model-disk/Docker-root reserves remain above100GiB. No production model or image is promoted. The eight-component corpus remains small; real trained F16/Q6 GGUF export and a bounded CPU load now pass; independent behavioral evaluation remains pending. The owner's [larger MoE inference lead](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/src/branch/main/docs/moe-inference-followup.md) is queued as a further model-search direction.
 
 The [fresh Arr comparison is complete](arr-native-comparison.md): MiMoQ6 makes a correct initial local repair but fails the overall workflow at12/15final behavior; retained27B makes no changes and fails native loading. Neither completes documentation, meaningful regressions and publication. All23models, owner/runtime/fullCodex state and100GiB reserves are preserved; no default or training change.
 
