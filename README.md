@@ -4,6 +4,8 @@ The [completed4096-budget comparison](evaluations/2026-11-27-mimo-local-training
 
 The separate training repository now has a [compatible10-record seed](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/src/branch/main/reports/current-mcp-curated-components.json):9train,1development loss, actual current-MCP forge calls, both-tokenizer4096fit and90passing tests. No new training or agent-quality gain is claimed. Earlier [512-budget results](evaluations/2026-11-27-mimo-local-training/owner-default-cancel-comparison.md) remain configuration-specific historical evidence.
 
+The fresh [35B Book Search workflow](evaluations/2026-11-27-mimo-local-training/booksearch-limit-35b-live-admission.json) is now running with verified 98k context, all 41 GPU layers, 39 tools, full owner guidance and 4096 request/backend caps. The private checker and exact grader are qualified; final coding/Gitea quality remains pending.
+
 ## Matched 4B export runtime checks — November 30
 
 [The base/adapter Q6 pair](evaluations/2026-11-27-mimo-local-training/qwen4b-matched-pair-GPU-qualification.md) both load at 98,304 context with all 33 layers on the P100, peak GPU use 6,804 MiB and zero swap. Synthetic tool/result/history checks pass. Both exact marker-format checks fail identically at ~16k/~80k actual input, because each reply includes an assignment prefix. These are compatibility controls, not native Hermes/Gitea quality or evidence that two training updates improve the model. Owner services are restored and full preservation passes.

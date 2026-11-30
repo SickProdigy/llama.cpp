@@ -1,5 +1,7 @@
 # GPU-resident quantization comparison
 
+Fresh [35B Book Search actor admission](../2026-11-27-mimo-local-training/booksearch-limit-35b-live-admission.json) now passes at 98k/all-41-GPU, normal 39 tools, both owner guidance headers and explicit 4096 caps. The actor is running; final feature, tests and issue/fork/PR quality are pending.
+
 Latest November30 owner-profile follow-up: the [completed4096-budget pagination comparison](../2026-11-27-mimo-local-training/api-pagination-comparison.md) has no winner. VibeQ4/MiMo9BQ6 each pass4/28native checks and publish nothing; independent project results are64passed/21failed versus81passed/2failed/2subtests passed. Both actual caps are4096, guidance is enabled, all layers fitGPU at98k, and preservation/restoration/cleanup pass. No response ends for length. Historical quantization cells below retain their own source/profile/budget scope.
 
 The separate [matched 4B Q6 export controls](../2026-11-27-mimo-local-training/qwen4b-matched-pair-GPU-qualification.md) establish 98k/all-33-GPU loading and synthetic tool history for base and two-update adapter. Exact marker formatting fails identically; no native coding/Gitea improvement or model promotion is established.

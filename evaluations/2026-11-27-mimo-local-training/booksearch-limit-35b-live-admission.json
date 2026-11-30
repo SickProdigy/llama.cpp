@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-30",
+  "classification": "Real35B BookSearch-limit actor admitted; quality pending",
+  "passed_admission": true,
+  "model": "qwen3.6-35b-a3b-iq3-s-owner-control",
+  "context": 98304,
+  "actual_request": {
+    "max_tokens": 4096,
+    "temperature": 0.8,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "tools": 39,
+    "both_guidance_headers_and_full_generic_guide_verified": true
+  },
+  "actual_GPU_layers": [
+    41,
+    41
+  ],
+  "started_epoch": 1796082712.9490469,
+  "protocol_sha256": "7b032626c283d22142b75436fffda200dd1af5ed6cd8c227535b0e606f2e010a",
+  "actual_first_request_sha256": "8fbc417db87beaeba5a8510f0b0539029789c19f97638963cd7555bddb5c445e",
+  "observed_GPU_csv": "13788, 2487, 99",
+  "observed_RAM_GiB": 7.102088928222656,
+  "swap_bytes": 0,
+  "reserves_GiB": {
+    "root": 104.0386962890625,
+    "models": 109.92557525634766
+  },
+  "private_grader_on_actor": false,
+  "operator_admission_corrections_before_coding_exposure": 2,
+  "no_model_quality_claim": true,
+  "production_defaults_changed": false
+}
