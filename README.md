@@ -4,6 +4,10 @@ The [completed4096-budget comparison](evaluations/2026-11-27-mimo-local-training
 
 The separate training repository now has a [compatible10-record seed](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/src/branch/main/reports/current-mcp-curated-components.json):9train,1development loss, actual current-MCP forge calls, both-tokenizer4096fit and90passing tests. No new training or agent-quality gain is claimed. Earlier [512-budget results](evaluations/2026-11-27-mimo-local-training/owner-default-cancel-comparison.md) remain configuration-specific historical evidence.
 
+## Matched 4B export runtime checks — November 30
+
+[The base/adapter Q6 pair](evaluations/2026-11-27-mimo-local-training/qwen4b-matched-pair-GPU-qualification.md) both load at 98,304 context with all 33 layers on the P100, peak GPU use 6,804 MiB and zero swap. Synthetic tool/result/history checks pass. Both exact marker-format checks fail identically at ~16k/~80k actual input, because each reply includes an assignment prefix. These are compatibility controls, not native Hermes/Gitea quality or evidence that two training updates improve the model. Owner services are restored and full preservation passes.
+
 ## November30 bounded P100 training qualification
 
 The separate [training repository](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training) now records a successful bounded pretrained Qwen3.5-4B FP16 LoRA run on this P100:4096-token backward, two finite optimizer updates, checkpoint save and resume1to2. All64adapter tensors change and resumed/uninterrupted results match exactly. The pinned CUDA12.6/Torch-loss/initial-scale128route peaks around13.21GiB allocated/14.82GiB reserved. This is training execution evidence, not an agent-quality result or98k training claim. [Detailed receipt](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/src/branch/main/reports/p100-qwen35-4b-bounded-training.json).

@@ -4,6 +4,10 @@ The [completed4096-budget comparison](api-pagination-comparison.md) has no full-
 
 The separate training repository now has a [compatible10-record seed](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/src/branch/main/reports/current-mcp-curated-components.json):9train,1development loss, actual current-MCP forge calls, both-tokenizer4096fit and90passing tests. No new training or agent-quality gain is claimed. Earlier [512-budget results](owner-default-cancel-comparison.md) remain configuration-specific historical evidence.
 
+## Matched 4B export runtime checks — November 30
+
+[The base/adapter Q6 pair](qwen4b-matched-pair-GPU-qualification.md) both load at 98,304 context with all 33 layers on the P100, peak GPU use 6,804 MiB and zero swap. Synthetic tool/result/history checks pass. Both exact marker-format checks fail identically at ~16k/~80k actual input, because each reply includes an assignment prefix. These are compatibility controls, not native Hermes/Gitea quality or evidence that two training updates improve the model. Owner services are restored and full preservation passes.
+
 ## 4096-budget comparison complete — November30
 
 [Both episodes are complete](api-pagination-comparison.md), with restoration, preservation and exact helper cleanup passing. Neither passes the requested feature or contribution. [Prospective preparation](api-pagination-budget-prospective.md) preserves the pre-exposure checker controls: baseline8/28, reference28/28, seven broken variants detected and exact grader dispatch qualified. Frozen actor captures are not replayed or changed.

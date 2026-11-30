@@ -2,6 +2,9 @@
 
 Latest November30 owner-profile follow-up: the [completed4096-budget pagination comparison](../2026-11-27-mimo-local-training/api-pagination-comparison.md) has no winner. VibeQ4/MiMo9BQ6 each pass4/28native checks and publish nothing; independent project results are64passed/21failed versus81passed/2failed/2subtests passed. Both actual caps are4096, guidance is enabled, all layers fitGPU at98k, and preservation/restoration/cleanup pass. No response ends for length. Historical quantization cells below retain their own source/profile/budget scope.
 
+The separate [matched 4B Q6 export controls](../2026-11-27-mimo-local-training/qwen4b-matched-pair-GPU-qualification.md) establish 98k/all-33-GPU loading and synthetic tool history for base and two-update adapter. Exact marker formatting fails identically; no native coding/Gitea improvement or model promotion is established.
+
+
 [Current public adapted 27B Q3_K_M coding/Gitea](native-adapted-q3km-current-cold-beets.md) **fails in 48.01 coding / 52.16 wall minutes**, despite 98k context, 66/66 reported GPU layers and 54 successful backend calls. It opens an issue and personal fork, but leaves worker behavior unchanged, adds inaccurate documentation and no cancellation/tests/PR. All three turns stop at native edit safeguards. Strict original runtime/settings/models/pending-work/full Codex preservation and exact cleanup pass; the issue is confirmed closed.
 
 [Q3_K_M capacity](resource-adapted-q3km-current.md) completes all six probes at 98,304 context / 66 of 66 reported GPU layers / 14,920 MiB sampled peak, plus 521 MiB host model buffers. Tool history and exact 16k/60k/80k markers pass. The separately completed coding workflow fails; capacity is not a quality verdict.
