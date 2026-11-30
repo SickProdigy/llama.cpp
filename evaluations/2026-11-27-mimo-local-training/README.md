@@ -2,6 +2,12 @@
 
 The short comparison found no winner, but the [prompt audit](model-guidance-alias-audit.json) shows its aliases disabled guidance enabled by the owner’s normal Qwen model name. These are configuration-specific failures, not faithful owner-default controls. The corrected base-export pair now has zero non-target tensor differences; agent-quality gains remain unproven. Production defaults remain unchanged.
 
+## Fresh cancellation checker and fixture qualification — November 30
+
+[Checker and fixture controls pass](owner-default-cancel-checker-qualification.json): the unchanged baseline loads but lacks the new command (1/2 preconditions; feature cases not run), while the private operator reference passes13/13 native controls and preserves83 tests +2 subtests. Three broken implementations are detected. The exact independent grader function is also executed on both controls. This is software/component evidence, not a model contribution or training example.
+
+Both new private upstreams contain the same40 verified blobs and exact seed commit `7d92951346f9d1b4c94e055c2617356a018e1706`. Host permission failures stop before any model exposure and are retained separately. The first real Vibe owner-profile episode is launched with a frozen968-file protocol and the already-loaded owner backend; it makes no production stop/restart. Model result and MiMo comparison remain pending. Do not restart or replay an exposed episode.
+
 ## Fresh owner-profile comparison preparation — November 30
 
 [Preparation checks now pass](owner-default-control-preparation.json) using the complete40-file committed repository:83 tests plus2 subtests and the normal real offline Nicotine compatibility helper. The initial current-owner evaluator omitted pytest's329-byte `py.py`; the corrected derivative now matches all113 package payload files. The earlier import-only qualification did not prove pytest execution.
