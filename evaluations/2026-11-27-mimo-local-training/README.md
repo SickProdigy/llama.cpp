@@ -2,6 +2,10 @@
 
 The [current-owner comparison](owner-default-cancel-comparison.md) has no full-workflow winner: VibeQ4 passes the feature's13 native checks but adds no regression tests or issue/fork/PR; MiMoQ6 leaves the project unchanged and stops on output-budget exhaustion. Both are bound by the backend's512-token limit despite configured4096. Explicit4096 output now passes native wire controls, but needs a new behavioral case. Production defaults remain unchanged and original services are restored.
 
+## Next4096-budget comparison prepared — November30
+
+[API pagination preparation](api-pagination-budget-prospective.md) passes actual real-core HTTP/SQLite controls: original8/28, private reference28/28, seven broken variants detected, original83 tests +2 subtests and documented native helper preserved. The new family is excluded from SFT/loss with all90 validator tests passing. Both40-blob upstreams and explicit4096 request profiles are ready; no model has received this task. Exact grader/controller binding and real GPU trials remain next, with backend4096 required as well.
+
 ## Current-owner comparison complete — November 30
 
 [Comparison matrix](owner-default-cancel-comparison.md): neither workflow passes. VibeQ4 supplies correct local behavior13/13 and accurate docs, but no regression tests or publication; MiMoQ6 changes no files and stops with an output-budget-exhaustion diagnostic. Actual times are5.02/6.30 minutes. Both first requests contain the full generic guide and normal39 schemas; all preservation/cleanup and original-service restoration checks pass.
