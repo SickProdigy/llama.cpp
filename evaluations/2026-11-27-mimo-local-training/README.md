@@ -2,11 +2,17 @@
 
 The short comparison found no winner, but the [prompt audit](model-guidance-alias-audit.json) shows its aliases disabled guidance enabled by the owner’s normal Qwen model name. These are configuration-specific failures, not faithful owner-default controls. The corrected base-export pair now has zero non-target tensor differences; agent-quality gains remain unproven. Production defaults remain unchanged.
 
+## Current-owner Vibe cancellation result — November 30
+
+[The completed Vibe episode](owner-default-vibe-cancel-summary.md) passes13/13 native feature checks with accurate docs, but fails the full workflow: no authored regression tests or issue/fork/PR. It ends at the iteration limit after5.02 minutes and33 backend requests; independent83 tests +2 subtests pass and must not be attributed to the agent. Normal Gitea reads work, yet the agent also tries `gh`/GitHub. Production never restarts and all preservation/cleanup gates pass.
+
+The output-cap audit now distinguishes the missing **request** cap from the binding **backend512-token** cap: five responses end `length` at512 tokens. The earlier uncapped-wire statement does not imply unlimited generation. MiMo's matching owner-profile configuration explicitly keeps backend512; changing the cap later requires a fresh task, not a replay.
+
 ## Fresh cancellation checker and fixture qualification — November 30
 
 [Checker and fixture controls pass](owner-default-cancel-checker-qualification.json): the unchanged baseline loads but lacks the new command (1/2 preconditions; feature cases not run), while the private operator reference passes13/13 native controls and preserves83 tests +2 subtests. Three broken implementations are detected. The exact independent grader function is also executed on both controls. This is software/component evidence, not a model contribution or training example.
 
-Both new private upstreams contain the same40 verified blobs and exact seed commit `7d92951346f9d1b4c94e055c2617356a018e1706`. Host permission failures stop before any model exposure and are retained separately. The first real Vibe owner-profile episode is launched with a frozen968-file protocol and the already-loaded owner backend; it makes no production stop/restart. Model result and MiMo comparison remain pending. Do not restart or replay an exposed episode.
+Both new private upstreams contain the same40 verified blobs and exact seed commit `7d92951346f9d1b4c94e055c2617356a018e1706`. Host permission failures stop before any model exposure and are retained separately. The first real Vibe owner-profile episode is launched with a frozen968-file protocol and the already-loaded owner backend; it makes no production stop/restart. The Vibe result is now recorded above; MiMo remains pending. Do not restart or replay an exposed episode.
 
 ## Fresh owner-profile comparison preparation — November 30
 
