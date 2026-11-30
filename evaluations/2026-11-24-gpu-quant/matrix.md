@@ -1,5 +1,7 @@
 # GPU-resident quantization comparison
 
+Latest November30 owner-profile follow-up: [VibeQ4/MiMoQ6 comparison](../2026-11-27-mimo-local-training/owner-default-cancel-comparison.md) has no full-workflow winner. Vibe's local code passes13 native checks; MiMo leaves source unchanged. Neither authors regressions or publishes. Both use a binding512-token backend cap;4096 wire controls pass but fresh behavioral qualification remains pending. Historical quantization cells below retain their own source/profile/budget scope.
+
 [Current public adapted 27B Q3_K_M coding/Gitea](native-adapted-q3km-current-cold-beets.md) **fails in 48.01 coding / 52.16 wall minutes**, despite 98k context, 66/66 reported GPU layers and 54 successful backend calls. It opens an issue and personal fork, but leaves worker behavior unchanged, adds inaccurate documentation and no cancellation/tests/PR. All three turns stop at native edit safeguards. Strict original runtime/settings/models/pending-work/full Codex preservation and exact cleanup pass; the issue is confirmed closed.
 
 [Q3_K_M capacity](resource-adapted-q3km-current.md) completes all six probes at 98,304 context / 66 of 66 reported GPU layers / 14,920 MiB sampled peak, plus 521 MiB host model buffers. Tool history and exact 16k/60k/80k markers pass. The separately completed coding workflow fails; capacity is not a quality verdict.

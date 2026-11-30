@@ -1,6 +1,6 @@
 # Llama.cpp and Hermes-Agent Model Notes
 
-The short comparison found no winner, but the [prompt audit](evaluations/2026-11-27-mimo-local-training/model-guidance-alias-audit.json) shows its aliases disabled guidance enabled by the owner’s normal Qwen model name. These are configuration-specific failures, not faithful owner-default controls. The corrected base-export pair now has zero non-target tensor differences; agent-quality gains remain unproven. Production defaults remain unchanged.
+The [current-owner comparison](evaluations/2026-11-27-mimo-local-training/owner-default-cancel-comparison.md) has no full-workflow winner: VibeQ4 passes the feature's13 native checks but adds no regression tests or issue/fork/PR; MiMoQ6 leaves the project unchanged and stops on output-budget exhaustion. Both are bound by the backend's512-token limit despite configured4096. Explicit4096 output now passes native wire controls, but needs a new behavioral case. Production defaults remain unchanged and original services are restored.
 
 ## November30 bounded P100 training qualification
 

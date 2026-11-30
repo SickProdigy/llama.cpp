@@ -1,10 +1,16 @@
 # MiMo 9B and local-workflow training — November 27
 
-The short comparison found no winner, but the [prompt audit](model-guidance-alias-audit.json) shows its aliases disabled guidance enabled by the owner’s normal Qwen model name. These are configuration-specific failures, not faithful owner-default controls. The corrected base-export pair now has zero non-target tensor differences; agent-quality gains remain unproven. Production defaults remain unchanged.
+The [current-owner comparison](owner-default-cancel-comparison.md) has no full-workflow winner: VibeQ4 passes the feature's13 native checks but adds no regression tests or issue/fork/PR; MiMoQ6 leaves the project unchanged and stops on output-budget exhaustion. Both are bound by the backend's512-token limit despite configured4096. Explicit4096 output now passes native wire controls, but needs a new behavioral case. Production defaults remain unchanged and original services are restored.
+
+## Current-owner comparison complete — November 30
+
+[Comparison matrix](owner-default-cancel-comparison.md): neither workflow passes. VibeQ4 supplies correct local behavior13/13 and accurate docs, but no regression tests or publication; MiMoQ6 changes no files and stops with an output-budget-exhaustion diagnostic. Actual times are5.02/6.30 minutes. Both first requests contain the full generic guide and normal39 schemas; all preservation/cleanup and original-service restoration checks pass.
+
+The [4096-token native wire controls](output-budget-wire-qualification.json) now pass for both models. This corrects request configuration only; a fresh case must also align the backend cap before claiming improvement. Current captures stay frozen and excluded from SFT/loss.
 
 ## Current-owner Vibe cancellation result — November 30
 
-[The completed Vibe episode](owner-default-vibe-cancel-summary.md) passes13/13 native feature checks with accurate docs, but fails the full workflow: no authored regression tests or issue/fork/PR. It ends at the iteration limit after5.02 minutes and33 backend requests; independent83 tests +2 subtests pass and must not be attributed to the agent. Normal Gitea reads work, yet the agent also tries `gh`/GitHub. Production never restarts and all preservation/cleanup gates pass.
+[The completed Vibe episode](owner-default-vibe-cancel-summary.md) passes13/13 native feature checks with accurate docs, but fails the full workflow: no authored regression tests or issue/fork/PR. It ends at the iteration limit after5.02 minutes and33 backend requests; independent83 tests +2 subtests pass and must not be attributed to the agent. Gitea identity reads work; the file read uses a wrong owner/repository tuple and is denied, and the agent also tries `gh`/GitHub. Production never restarts and all preservation/cleanup gates pass.
 
 The output-cap audit now distinguishes the missing **request** cap from the binding **backend512-token** cap: five responses end `length` at512 tokens. The earlier uncapped-wire statement does not imply unlimited generation. MiMo's matching owner-profile configuration explicitly keeps backend512; changing the cap later requires a fresh task, not a replay.
 
