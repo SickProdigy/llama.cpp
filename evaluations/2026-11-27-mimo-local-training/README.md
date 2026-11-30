@@ -4,6 +4,12 @@ The [completed4096-budget comparison](api-pagination-comparison.md) has no full-
 
 The separate training repository now has a [compatible10-record seed](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/src/branch/main/reports/current-mcp-curated-components.json):9train,1development loss, actual current-MCP forge calls, both-tokenizer4096fit and90passing tests. No new training or agent-quality gain is claimed. Earlier [512-budget results](owner-default-cancel-comparison.md) remain configuration-specific historical evidence.
 
+## Fresh retained 35B workflow — November 30
+
+The [registered current-owner-guided Book Search test](booksearch-limit-35b-prospective-v3.json) is loading the retained 35B IQ3 model at 98k context with declared nonthinking sampling and explicit 4096 request/backend caps. It uses the complete 40-file project, normal 39 tools, both guidance headers and the generic contribution guide. The independent real-Nicotine checker qualifies baseline 6/22, reference 22/22 and detects six broken variants; original 83 tests plus two subtests and the documented native helper pass. The full-pytest immutable grader is qualified separately. The family and descendants are excluded from SFT/loss before exposure.
+
+Two operator admission defects were caught before any coding query: an original-owner/candidate alias mix-up and a candidate gate incorrectly waiting for the stopped owner's Docker health. Original attempts remain preserved; the second restores and passes full preservation. The corrected candidate/restoration predicates pass direct positive/negative tests. No model-quality verdict is available yet, and this fresh selection case is not an untouched final benchmark.
+
 ## Matched 4B export runtime checks — November 30
 
 [The base/adapter Q6 pair](qwen4b-matched-pair-GPU-qualification.md) both load at 98,304 context with all 33 layers on the P100, peak GPU use 6,804 MiB and zero swap. Synthetic tool/result/history checks pass. Both exact marker-format checks fail identically at ~16k/~80k actual input, because each reply includes an assignment prefix. These are compatibility controls, not native Hermes/Gitea quality or evidence that two training updates improve the model. Owner services are restored and full preservation passes.
