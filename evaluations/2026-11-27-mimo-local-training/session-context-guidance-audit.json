@@ -1,0 +1,37 @@
+{
+  "classification": "Read-only operator context audit during frozen short comparison",
+  "epoch": 1796059341.7506542,
+  "source": "clone_operator.py copies project-AGENTS-private.md into every evaluation checkout",
+  "guide_sha256": "1d1705e048f67f6149aa7ed2e8d2d8fd907f92cd263b2d9934d97df791b9eee9",
+  "guide_bytes": 4513,
+  "tracked_fixture_files": 5,
+  "irrelevant_guide_paths_absent_from_fixture": [
+    "api",
+    "arrrequests",
+    "booksearch",
+    "localai",
+    "beetsbridge",
+    "autospamignore",
+    "wolfram",
+    "announcer"
+  ],
+  "actual_request_checks": {
+    "vibe-q4-session": {
+      "whole_repository_heading_in_actual_system_prompt": true,
+      "request_sha256": "11191b09cfedfc53fb31ffe182979953fa01b0d551aa93b43a6f58a93f78c946",
+      "system_content_characters": 14492,
+      "scored_inputs_changed": false
+    },
+    "mimo-q6-session": {
+      "whole_repository_heading_in_actual_system_prompt": true,
+      "request_sha256": "ce3de708091ef66386c84439ab45ac559e23b74bbe4396dab29fac3787f5099f",
+      "system_content_characters": 18446,
+      "scored_inputs_changed": false
+    }
+  },
+  "interpretation": "Whole-project API-plugin guidance is unrelated context in this extracted example-plugin fixture. It does not direct edits to installed dependencies. No causal claim that removing it would fix model behavior.",
+  "current_action": "Preserve all frozen inputs and complete the declared3configuration comparison unchanged. Report condition with results; do not replay exposed actors.",
+  "future_action": "Before any new independent case, select guidance appropriate to its actual source tree; record and admit actual injected guide alongside source/task/schema. Do not substitute simpler successes for full coding workflow qualification.",
+  "hidden_grader_or_reference_answer_disclosed": false,
+  "training_positive_example": false
+}
