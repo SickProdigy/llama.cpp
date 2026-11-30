@@ -1,0 +1,48 @@
+{
+  "classification": "Read-only completed first-request byte accounting; not a tokenizer component breakdown or model-quality result",
+  "arms": [
+    {
+      "arm": "vibe-q4-session",
+      "message_canonical_JSON_bytes": 16765,
+      "system_text_UTF8_bytes": 14534,
+      "tool_schema_canonical_JSON_bytes": 33961,
+      "tool_count": 32,
+      "task_UTF8_bytes": 819,
+      "inherited_guide_UTF8_bytes": 4513,
+      "full_guide_present_verbatim_in_system": true,
+      "guide_selected_checkout_tail_present": true,
+      "actual_whole_prompt_input_tokens": 12784,
+      "request_sha256": "11191b09cfedfc53fb31ffe182979953fa01b0d551aa93b43a6f58a93f78c946"
+    },
+    {
+      "arm": "mimo-q6-session",
+      "message_canonical_JSON_bytes": 20809,
+      "system_text_UTF8_bytes": 18518,
+      "tool_schema_canonical_JSON_bytes": 33961,
+      "tool_count": 32,
+      "task_UTF8_bytes": 819,
+      "inherited_guide_UTF8_bytes": 4513,
+      "full_guide_present_verbatim_in_system": true,
+      "guide_selected_checkout_tail_present": true,
+      "actual_whole_prompt_input_tokens": 13477,
+      "request_sha256": "ce3de708091ef66386c84439ab45ac559e23b74bbe4396dab29fac3787f5099f"
+    },
+    {
+      "arm": "moe35-iq3-session",
+      "message_canonical_JSON_bytes": 16781,
+      "system_text_UTF8_bytes": 14538,
+      "tool_schema_canonical_JSON_bytes": 33961,
+      "tool_count": 32,
+      "task_UTF8_bytes": 819,
+      "inherited_guide_UTF8_bytes": 4513,
+      "full_guide_present_verbatim_in_system": true,
+      "guide_selected_checkout_tail_present": true,
+      "actual_whole_prompt_input_tokens": 12810,
+      "request_sha256": "0e95f782f121edbe41047219297e1a60dcf52cdbba63c78c5fd0de29f55f011f"
+    }
+  ],
+  "tokenization_caveat": "Canonical JSON byte lengths are reproducible measurements, not the server-rendered template or per-component token counts. Actual input tokens apply to whole prompts only.",
+  "hidden_reasoning_read": false,
+  "model_calls": 0,
+  "next": "Prospectively measure a scoped/essential-tool profile on an independent full coding case, retaining every required native test and forge action."
+}

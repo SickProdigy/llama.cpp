@@ -47,3 +47,7 @@ The extracted fixture also omits the full repository's native-test helper while 
 The serial observer process ended after launching35B; independent durable postflight completed it. Actual terminal receipts, absent exact worker IDs and no remaining study containers reconcile this safely without any trial restart. Cache-removal attempts reclaimed0B; the100GiB floors still pass. No model files were deleted.
 
 [Consolidated result and limitations](session-status-comparison-summary.json). The next comparison must be a new independent full coding case with prospectively admitted context/tool scope and an adequate action budget. This basic floor does not replace the owner's larger objective.
+
+## Model-alias prompt-policy mismatch
+
+A later [actual-wire/owner/CLI audit](model-guidance-alias-audit.json) confirms another condition: the test aliases suppress guidance enabled by the owner’s qwen-containing default name. Vibe/35B omit both execution and tool-use blocks; MiMo gets only execution guidance. The owner uses4096output tokens versus the study’s16384, and the optional focused/workspace plugins are also a configuration change. Tool search is off in both. These records must not be treated as faithful owner-default baselines or isolated model-weight rankings. Effects on outcomes are unmeasured. Future independent full-case admission must make prompt gates/aliases and intended code/config parity explicit. No historical request, score or actor is rewritten.

@@ -1,6 +1,6 @@
 # Llama.cpp and Hermes-Agent Model Notes
 
-The [short native comparison is complete](evaluations/2026-11-27-mimo-local-training/session-status-comparison.md):VibeQ4/MiMoQ6 make no edits;35B IQ3 writes a plugin that cannot import. None publishes an issue/fork/PR. All three preserve/restore the owner setup. The30turn ceiling, inherited full-project guide and missing native-test scaffold limit generalization. No improved agent or production promotion is established.
+The short comparison found no winner, but the [prompt audit](evaluations/2026-11-27-mimo-local-training/model-guidance-alias-audit.json) shows its aliases disabled guidance enabled by the owner’s normal Qwen model name. These are configuration-specific failures, not faithful owner-default controls. The corrected base-export pair now has zero non-target tensor differences; agent-quality gains remain unproven. Production defaults remain unchanged.
 
 ## November30 bounded P100 training qualification
 
