@@ -2,6 +2,8 @@
 
 The [current-owner comparison](evaluations/2026-11-27-mimo-local-training/owner-default-cancel-comparison.md) has no full-workflow winner: VibeQ4 passes the feature's13 native checks but adds no regression tests or issue/fork/PR; MiMoQ6 leaves the project unchanged and stops on output-budget exhaustion. Both are bound by the backend's512-token limit despite configured4096. Explicit4096 output now passes native wire controls, but needs a new behavioral case. Production defaults remain unchanged and original services are restored.
 
+The next [API pagination case](evaluations/2026-11-27-mimo-local-training/api-pagination-budget-prospective.md) is prepared for matched4096 request/backend budgets. Private reference28/28 controls, seven broken variants, existing83 tests +2 subtests and native HTTP compatibility pass. Both model profiles and identical40-file upstreams are ready; real model runs remain pending.
+
 ## November30 bounded P100 training qualification
 
 The separate [training repository](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training) now records a successful bounded pretrained Qwen3.5-4B FP16 LoRA run on this P100:4096-token backward, two finite optimizer updates, checkpoint save and resume1to2. All64adapter tensors change and resumed/uninterrupted results match exactly. The pinned CUDA12.6/Torch-loss/initial-scale128route peaks around13.21GiB allocated/14.82GiB reserved. This is training execution evidence, not an agent-quality result or98k training claim. [Detailed receipt](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/src/branch/main/reports/p100-qwen35-4b-bounded-training.json).
