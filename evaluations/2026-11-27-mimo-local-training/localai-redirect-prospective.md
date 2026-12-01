@@ -1,0 +1,11 @@
+# Fresh LocalAI redirect-refusal comparison — December 1
+
+A new task and independent HTTP oracle are qualified before model exposure. MiMo9B Q6 runs first, then retained Vibe Q4 on a separate private fixture containing the same40committed files. [Frozen protocol receipt and controls](localai-redirect-prospective.json).
+
+The task requests a real code fix, meaningful regression tests/docs, upstream issue, personal fork/feature branch and unmerged upstream PR. It requires refusal of same-origin/relative and cross-origin redirects for both chat backends, safe status-bearing errors, intact direct requests, and no process-wide urllib redirect change. Loopback servers use dummy credentials only. The baseline passes5/27HTTP cases; the private reference passes27/27. Five broken variants are detected, including global-opener mutation and cross-origin-only blocking. The exact future source grader runs on both controls, each preserving83tests and2subtests. The new family/slash descendants are excluded from SFT and loss;90training-tool tests pass.
+
+Both arms use98,304context,39native tools including25raw MCP schemas, both guidance headers, request/backend4096caps and30native turns with an absolute30-minute external deadline. ActualGPUplacement and first request must independently match admission. Temperature/min_p differ by retained per-model settings, with common top_p1/top_k0 and thinking off; this is configuration-specific, not a weights-only comparison. Byte-identical previously qualified native transport controls are reused rather than rerunning them; actual first-wire validation remains mandatory.
+
+The daemon-detached episode supervisor samples itself and its actors, retains exact exec identity/stdin/output, closes the scoped forge lease, removes owned resources and restores original production readiness before CPU grading. No reference/checker/grades enter an actor. No completed conversation is replayed and no hidden reasoning is inspected. Retain all23models, stage/exports/adapters and100GiB reserves. Disposable issues are closed after assessment; PRs remain unmerged.
+
+No model result or winner exists yet. This is a fresh task in a familiar repository; an unrelated LocalAI chunk-budget component exists in the development training corpus, so this is not an untouched-repository generalization claim.

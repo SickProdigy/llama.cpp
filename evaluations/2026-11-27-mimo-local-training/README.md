@@ -1,5 +1,7 @@
 # MiMo 9B and local-workflow training — November 27
 
+[A fresh LocalAI redirect-refusal comparison is qualified](localai-redirect-prospective.md): baseline5/27, reference27/27, five negative controls detected, immutable83tests/2subtests preserved. MiMoQ6 thenVibeQ4 are prospective; no model result yet.
+
 [Integrated detached episode supervision now passes](supervised-episode-qualification.md): five CPU failure/normal controls and a real 98k/all-41-GPU Vibe load/restore lifecycle preserve production and all23models. The native actor uses scripted replies; no new model-quality result. Next is a fresh independent coding/Gitea comparison using this lifecycle.
 
 The [completed4096-budget comparison](api-pagination-comparison.md) has no full-workflow winner. VibeQ4 andMiMo9BQ6 each pass4/28native pagination checks, leave broken search reads, and add no regression tests or issue/fork/PR. MiMo preserves more existing behavior (81project tests pass versus64), but neither qualifies as a replacement. Actual times are19.53/16.85minutes. Both use verified4096 request/backend caps,39normal tools, full owner guidance,98kcontext and all GPU layers; no response ends for length. Original services are restored and all preservation/cleanup gates pass. Production defaults remain unchanged.

@@ -1,5 +1,7 @@
 # GPU-resident quantization comparison
 
+[A fresh LocalAI redirect-refusal comparison is qualified](../2026-11-27-mimo-local-training/localai-redirect-prospective.md): baseline5/27, reference27/27, five negative controls detected, immutable83tests/2subtests preserved. MiMoQ6 thenVibeQ4 are prospective; no model result yet.
+
 [Integrated detached episode supervision now passes](../2026-11-27-mimo-local-training/supervised-episode-qualification.md): five CPU failure/normal controls and a real 98k/all-41-GPU Vibe load/restore lifecycle preserve production and all23models. The native actor uses scripted replies; no new model-quality result. Next is a fresh independent coding/Gitea comparison using this lifecycle.
 
 The [35B Book Search episode](../2026-11-27-mimo-local-training/booksearch-limit-35b-interrupted.md) is externally interrupted. Admission passes at98k/all41GPU with39tools and4096caps, but its partial21/22feature result is not a full model verdict. Authored tests remain failing and nothing is published. Owner services/full preservation are verified; fix and CPU-qualify durable supervision before further GPU trials.
