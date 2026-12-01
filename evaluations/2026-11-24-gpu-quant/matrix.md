@@ -1,6 +1,6 @@
 # GPU-resident quantization comparison
 
-[Durable CPU/native-Hermes lifecycle controls now pass](../2026-11-27-mimo-local-training/durable-exec-qualification.md): observer loss reconnects to the same exec without replay, and detached-supervisor SIGTERM cleans up and restores a stand-in service. Production was never stopped. Full GPU-controller integration/qualification remains next; no new model-quality result.
+[Integrated detached episode supervision now passes](../2026-11-27-mimo-local-training/supervised-episode-qualification.md): five CPU failure/normal controls and a real 98k/all-41-GPU Vibe load/restore lifecycle preserve production and all23models. The native actor uses scripted replies; no new model-quality result. Next is a fresh independent coding/Gitea comparison using this lifecycle.
 
 The [35B Book Search episode](../2026-11-27-mimo-local-training/booksearch-limit-35b-interrupted.md) is externally interrupted. Admission passes at98k/all41GPU with39tools and4096caps, but its partial21/22feature result is not a full model verdict. Authored tests remain failing and nothing is published. Owner services/full preservation are verified; fix and CPU-qualify durable supervision before further GPU trials.
 

@@ -1,5 +1,7 @@
 # Durable exec lifecycle qualification — December 1
 
+Follow-up: [the integrated detached episode lifecycle now passes CPU controls and real P100 restoration](supervised-episode-qualification.md). The component-only scope below records the earlier stage.
+
 CPU-only controls pass. This repairs a tested supervision component; it does not establish a better model or qualify the complete GPU experiment controller. [Machine-readable receipt and source hashes](durable-exec-qualification.json).
 
 The new [exec primitive](probes/durable_exec.py) reserves a journal before mutation, records the exact container, exec and command identity before starting, and observes that same exec after client loss. It never resubmits the command after an ambiguous start. Stdin and combined output use durable actor-mounted files; the journal remains outside the actor. The original absolute deadline and persisted resource-stop reason survive observer replacement.
