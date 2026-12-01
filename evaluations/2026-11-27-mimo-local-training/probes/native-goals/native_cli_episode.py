@@ -25,7 +25,7 @@ import time
 def goal_rows(profile):
     """Read only goal metadata, never session messages or model reasoning."""
     rows = []
-    for path in Path(profile).rglob('*'):
+    for path in [Path(profile) / 'state.db']:
         if not path.is_file() or path.suffix not in {'.db', '.sqlite', '.sqlite3'}:
             continue
         try:
@@ -50,6 +50,47 @@ def goal_rows(profile):
         except sqlite3.Error:
             pass
     return rows
+
+
+def current_goal_rows(profile, rows):
+    """Follow one native compression lineage; unrelated goals remain an error.
+
+    Native migration copies the goal onto a child session before clearing its
+    parent's goal. Both records are legitimate, and can briefly both be active.
+    Session parent links and compression end reasons provide the authority.
+    """
+    if len(rows) <= 1:
+        return rows
+    keys = [row['key'].removeprefix('goal:') for row in rows]
+    if len(set(keys)) != len(keys):
+        raise ValueError('Duplicate goal metadata keys')
+    path = (Path(profile) / 'state.db').resolve()
+    with sqlite3.connect(path.as_uri() + '?mode=ro', uri=True) as db:
+        sessions = {ident: (parent, reason) for ident, parent, reason in db.execute(
+            'SELECT id,parent_session_id,end_reason FROM sessions')}
+    candidates = []
+    for leaf in keys:
+        lineage = set()
+        cursor = leaf
+        while cursor is not None:
+            if cursor in lineage:
+                raise ValueError('Native session lineage cycle')
+            lineage.add(cursor)
+            if cursor not in sessions:
+                break
+            parent = sessions[cursor][0]
+            if parent is not None and (parent not in sessions or sessions[parent][1] != 'compression'):
+                break
+            cursor = parent
+        if set(keys) <= lineage:
+            candidates.append(leaf)
+    if len(candidates) != 1:
+        raise ValueError('Ambiguous unrelated native goals')
+    fingerprints = {(row['state'].get('goal'), row['state'].get('created_at'),
+                     row['state'].get('max_turns')) for row in rows}
+    if len(fingerprints) != 1:
+        raise ValueError('Goal identity changed across compression lineage')
+    return [rows[keys.index(candidates[0])]]
 
 
 def turn_metadata(path):
@@ -80,7 +121,7 @@ def run_episode(*, profile, workspace, output, observer, goal=None, resume=None,
             raise ValueError('Invalid gate command')
     if timeout <= startup_delay or startup_delay < 0:
         raise ValueError('Invalid wall/startup budget')
-    existing = goal_rows(profile)
+    existing = current_goal_rows(profile, goal_rows(profile))
     if goal and existing:
         raise ValueError('Fresh goal requires a profile without prior goals')
     if resume and (len(existing) != 1 or existing[0]['key'] != 'goal:' + resume or existing[0]['state']['status'] != 'paused'):
@@ -153,7 +194,7 @@ def run_episode(*, profile, workspace, output, observer, goal=None, resume=None,
                     if not submitted:
                         startup.extend(chunk)
                         startup = startup[-65536:]
-                rows = goal_rows(profile)
+                rows = current_goal_rows(profile, goal_rows(profile))
                 metadata = turn_metadata(metadata_path)
                 if any(row.get('failed') or row.get('native_failed_flag') for row in metadata):
                     status = 'native_failed_turn'

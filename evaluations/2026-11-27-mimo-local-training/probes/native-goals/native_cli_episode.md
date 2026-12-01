@@ -40,3 +40,7 @@ remain independent obligations. In particular, this driver does not yet attach
 public gates before the first turn of a brand-new session. Do not claim it does.
 No partial-provider-failure transport, automatic restart, successful model repair
 or native Discord gateway equivalence is established by the CPU controls.
+
+## Compression-lineage correction after the interrupted Vibe attempt
+
+The default native `state.db` is authoritative; backup databases are ignored. A compression can leave a cleared parent goal plus its active successor, or briefly copy before clearing. The driver selects the unique descendant only when native session-parent links, parent compression end reasons and the goal identity/creation time/budget agree. Unrelated or branching goals remain errors. Eight unit controls and read-only resolution of the actual saved failure metadata pass. Actual native CLI/durable-supervisor compression integration remains pending; this changed helper is not admitted for new model runs yet. The frozen interrupted driver and its evidence are untouched.
