@@ -1,0 +1,1600 @@
+{
+  "ttlMs": 0,
+  "cacheScope": "public",
+  "tools": [
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": true,
+        "title": "Read branches"
+      },
+      "description": "Read branches.",
+      "inputSchema": {
+        "properties": {
+          "branch": {
+            "description": "required for 'get'",
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "list"
+            ],
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "page": {
+            "default": 1,
+            "type": "number"
+          },
+          "per_page": {
+            "default": 30,
+            "type": "number"
+          },
+          "repo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "method",
+          "owner",
+          "repo"
+        ],
+        "type": "object"
+      },
+      "name": "branch_read"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "readOnlyHint": false,
+        "title": "Create, delete, or rename branches"
+      },
+      "description": "Create, delete or rename branches.",
+      "inputSchema": {
+        "properties": {
+          "branch": {
+            "description": "required for 'create', 'delete', 'rename'",
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "create",
+              "delete"
+            ],
+            "type": "string"
+          },
+          "new_name": {
+            "description": "required for 'rename'",
+            "type": "string"
+          },
+          "old_branch": {
+            "description": "source for 'create' (default: repo default)",
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "repo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "method",
+          "owner",
+          "repo"
+        ],
+        "type": "object"
+      },
+      "name": "branch_write"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": true,
+        "title": "Read commits"
+      },
+      "description": "Read commits with optional diff, combined statuses, and compare refs.",
+      "inputSchema": {
+        "properties": {
+          "base": {
+            "description": "branch, tag or SHA, required for 'compare'",
+            "type": "string"
+          },
+          "head": {
+            "description": "branch, tag or SHA, required for 'compare'",
+            "type": "string"
+          },
+          "include_diff": {
+            "description": "include unified diff for 'get'",
+            "type": "boolean"
+          },
+          "method": {
+            "enum": [
+              "get",
+              "list"
+            ],
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "page": {
+            "default": 1,
+            "minimum": 1,
+            "type": "number"
+          },
+          "path": {
+            "description": "only commits touching this path for 'list'",
+            "type": "string"
+          },
+          "per_page": {
+            "default": 30,
+            "minimum": 1,
+            "type": "number"
+          },
+          "ref": {
+            "description": "SHA, branch or tag, required for 'get_status'",
+            "type": "string"
+          },
+          "repo": {
+            "type": "string"
+          },
+          "sha": {
+            "description": "required for 'get', optional starting SHA or branch for 'list'",
+            "type": "string"
+          },
+          "wait_seconds": {
+            "description": "for 'get_status': seconds to wait while pending, max 45",
+            "type": "number"
+          }
+        },
+        "required": [
+          "method",
+          "owner",
+          "repo"
+        ],
+        "type": "object"
+      },
+      "name": "commit_read"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": false,
+        "title": "Create, update, rename, or delete files"
+      },
+      "description": "Create, update, rename or delete files in one commit.",
+      "inputSchema": {
+        "properties": {
+          "branch_name": {
+            "description": "branch to commit to",
+            "type": "string"
+          },
+          "content": {
+            "description": "literal file text, not base64",
+            "type": "string"
+          },
+          "edits": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "new_string": {
+                  "type": "string"
+                },
+                "old_string": {
+                  "type": "string"
+                },
+                "replace_all": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "old_string",
+                "new_string"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "files": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "content": {
+                  "description": "literal file text, not base64",
+                  "type": "string"
+                },
+                "delete": {
+                  "type": "boolean"
+                },
+                "edits": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "new_string": {
+                        "type": "string"
+                      },
+                      "old_string": {
+                        "type": "string"
+                      },
+                      "replace_all": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "old_string",
+                      "new_string"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "from_path": {
+                  "description": "rename source",
+                  "type": "string"
+                },
+                "path": {
+                  "description": "path relative to repo root",
+                  "type": "string"
+                },
+                "sha": {
+                  "description": "existing file SHA, of from_path when renaming (omit to create)",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "message": {
+            "description": "commit message",
+            "type": "string"
+          },
+          "new_branch_name": {
+            "description": "branch to create from branch_name and commit to",
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "path": {
+            "description": "path relative to repo root",
+            "type": "string"
+          },
+          "repo": {
+            "type": "string"
+          },
+          "sha": {
+            "description": "existing file SHA (omit to create)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "message",
+          "branch_name"
+        ],
+        "type": "object"
+      },
+      "name": "create_or_update_file"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "readOnlyHint": false,
+        "title": "Delete a file"
+      },
+      "description": "Delete a file in a new commit.",
+      "inputSchema": {
+        "properties": {
+          "branch_name": {
+            "description": "branch to commit to",
+            "type": "string"
+          },
+          "message": {
+            "description": "commit message",
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "path": {
+            "description": "path relative to repo root",
+            "type": "string"
+          },
+          "repo": {
+            "type": "string"
+          },
+          "sha": {
+            "description": "existing file SHA",
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "path",
+          "message",
+          "branch_name",
+          "sha"
+        ],
+        "type": "object"
+      },
+      "name": "delete_file"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": true,
+        "title": "Get directory contents"
+      },
+      "description": "List a repository directory.",
+      "inputSchema": {
+        "properties": {
+          "owner": {
+            "type": "string"
+          },
+          "path": {
+            "description": "path relative to repo root",
+            "type": "string"
+          },
+          "ref": {
+            "description": "branch, tag, or commit SHA",
+            "type": "string"
+          },
+          "repo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "ref",
+          "path"
+        ],
+        "type": "object"
+      },
+      "name": "get_dir_contents"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": true,
+        "title": "Get file or directory contents"
+      },
+      "description": "Get a file or list a directory.",
+      "inputSchema": {
+        "properties": {
+          "end_line": {
+            "minimum": 1,
+            "type": "number"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "path": {
+            "default": "/",
+            "description": "path relative to repo root",
+            "type": "string"
+          },
+          "ref": {
+            "description": "branch, tag, or commit SHA, defaults to the default branch",
+            "type": "string"
+          },
+          "repo": {
+            "type": "string"
+          },
+          "sha": {
+            "description": "commit SHA, overrides ref",
+            "type": "string"
+          },
+          "start_line": {
+            "minimum": 1,
+            "type": "number"
+          },
+          "with_lines": {
+            "description": "return numbered lines",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ],
+        "type": "object"
+      },
+      "name": "get_file_contents"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": true,
+        "title": "Get current user information"
+      },
+      "description": "Get the authenticated user.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "get_me"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": true,
+        "title": "Get repository file tree"
+      },
+      "description": "Get a repository's file tree.",
+      "inputSchema": {
+        "properties": {
+          "owner": {
+            "type": "string"
+          },
+          "page": {
+            "default": 1,
+            "type": "number"
+          },
+          "per_page": {
+            "default": 30,
+            "type": "number"
+          },
+          "recursive": {
+            "type": "boolean"
+          },
+          "repo": {
+            "type": "string"
+          },
+          "tree_sha": {
+            "description": "SHA, branch, or tag",
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "tree_sha"
+        ],
+        "type": "object"
+      },
+      "name": "get_repository_tree"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": true,
+        "title": "Read issue details"
+      },
+      "description": "Read an issue with its comments, labels, dependencies, assignee candidates and attachments.",
+      "inputSchema": {
+        "properties": {
+          "attachment_id": {
+            "description": "required for get_attachment, or download_attachment without attachment_uuid",
+            "type": "number"
+          },
+          "attachment_uuid": {
+            "description": "for download_attachment",
+            "type": "string"
+          },
+          "comment_id": {
+            "description": "required for get_comment, or scopes comment attachments",
+            "type": "number"
+          },
+          "issue_number": {
+            "description": "required except for get_comment, get_assignee_candidates, comment attachments or download_attachment with attachment_uuid",
+            "type": "number"
+          },
+          "method": {
+            "enum": [
+              "get",
+              "get_comments",
+              "get_comment",
+              "get_labels",
+              "get_blocked_by",
+              "get_blocking",
+              "get_assignee_candidates",
+              "get_attachments",
+              "get_attachment",
+              "download_attachment"
+            ],
+            "type": "string"
+          },
+          "output_path": {
+            "description": "exact download destination",
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "page": {
+            "default": 1,
+            "type": "number"
+          },
+          "per_page": {
+            "default": 30,
+            "type": "number"
+          },
+          "repo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "method",
+          "owner",
+          "repo"
+        ],
+        "type": "object"
+      },
+      "name": "issue_read"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": false,
+        "title": "Write issues, comments, labels, dependencies and attachments"
+      },
+      "description": "Write issues, comments, labels, dependencies and attachments.",
+      "inputSchema": {
+        "properties": {
+          "assignees": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "attachment_id": {
+            "description": "required for delete_attachment",
+            "type": "number"
+          },
+          "body": {
+            "description": "required for 'add_comment'/'update_comment'",
+            "type": "string"
+          },
+          "comment_id": {
+            "description": "required for update_comment/delete_comment, or scopes comment attachments",
+            "type": "number"
+          },
+          "content": {
+            "description": "base64 file content for add_attachment",
+            "type": "string"
+          },
+          "deadline": {
+            "description": "ISO 8601",
+            "type": "string"
+          },
+          "dependency_type": {
+            "description": "issue_number is blocked_by or blocking the related issue",
+            "enum": [
+              "blocked_by",
+              "blocking"
+            ],
+            "type": "string"
+          },
+          "issue_number": {
+            "description": "required except for create, update_comment, delete_comment or comment attachments",
+            "type": "number"
+          },
+          "label_id": {
+            "description": "label name or ID (for 'remove_label')",
+            "type": "string"
+          },
+          "labels": {
+            "description": "label names or IDs",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "method": {
+            "enum": [
+              "create",
+              "update",
+              "add_comment",
+              "update_comment",
+              "delete_comment",
+              "add_labels",
+              "remove_label",
+              "replace_labels",
+              "clear_labels",
+              "add_dependency",
+              "remove_dependency",
+              "add_attachment",
+              "delete_attachment"
+            ],
+            "type": "string"
+          },
+          "milestone": {
+            "type": "number"
+          },
+          "name": {
+            "description": "file name for add_attachment",
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "ref": {
+            "description": "branch to associate",
+            "type": "string"
+          },
+          "related_issue_number": {
+            "type": "number"
+          },
+          "related_owner": {
+            "description": "defaults to owner",
+            "type": "string"
+          },
+          "related_repo": {
+            "description": "defaults to repo",
+            "type": "string"
+          },
+          "remove_deadline": {
+            "type": "boolean"
+          },
+          "repo": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "open",
+              "closed",
+              "all"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "description": "required for 'create'",
+            "type": "string"
+          }
+        },
+        "required": [
+          "method",
+          "owner",
+          "repo"
+        ],
+        "type": "object"
+      },
+      "name": "issue_write"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": true,
+        "title": "Read labels"
+      },
+      "description": "Read repo or org labels.",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "description": "label ID (for 'get_repo_label')",
+            "type": "number"
+          },
+          "method": {
+            "enum": [
+              "list_repo_labels",
+              "get_repo_label",
+              "list_org_labels"
+            ],
+            "type": "string"
+          },
+          "org": {
+            "description": "for org methods",
+            "type": "string"
+          },
+          "owner": {
+            "description": "for repo methods",
+            "type": "string"
+          },
+          "page": {
+            "default": 1,
+            "type": "number"
+          },
+          "per_page": {
+            "default": 30,
+            "type": "number"
+          },
+          "repo": {
+            "description": "for repo methods",
+            "type": "string"
+          }
+        },
+        "required": [
+          "method"
+        ],
+        "type": "object"
+      },
+      "name": "label_read"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "readOnlyHint": false,
+        "title": "Create, update, or delete labels"
+      },
+      "description": "Write repo or org labels.",
+      "inputSchema": {
+        "properties": {
+          "color": {
+            "description": "hex (#RRGGBB); required for create",
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "exclusive": {
+            "description": "mutually exclusive with labels of the same scope, e.g. 'priority/'",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "for edit/delete",
+            "type": "number"
+          },
+          "is_archived": {
+            "description": "archived (repo only)",
+            "type": "boolean"
+          },
+          "method": {
+            "enum": [
+              "create_repo_label",
+              "update_repo_label",
+              "delete_repo_label",
+              "create_org_label",
+              "update_org_label",
+              "delete_org_label"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "description": "required for create",
+            "type": "string"
+          },
+          "org": {
+            "description": "for org methods",
+            "type": "string"
+          },
+          "owner": {
+            "description": "for repo methods",
+            "type": "string"
+          },
+          "repo": {
+            "description": "for repo methods",
+            "type": "string"
+          }
+        },
+        "required": [
+          "method"
+        ],
+        "type": "object"
+      },
+      "name": "label_write"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": true,
+        "title": "List repository issues"
+      },
+      "description": "List repository issues or pull requests, filterable by state, labels, milestones, users and update time.",
+      "inputSchema": {
+        "properties": {
+          "assigned_by": {
+            "description": "assignee username",
+            "type": "string"
+          },
+          "before": {
+            "description": "updated before ISO 8601",
+            "type": "string"
+          },
+          "created_by": {
+            "type": "string"
+          },
+          "labels": {
+            "description": "label name filter",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "mentioned_by": {
+            "description": "mentioned username",
+            "type": "string"
+          },
+          "milestones": {
+            "description": "milestone name or ID filter",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "page": {
+            "default": 1,
+            "type": "number"
+          },
+          "per_page": {
+            "default": 30,
+            "type": "number"
+          },
+          "repo": {
+            "type": "string"
+          },
+          "since": {
+            "description": "updated after ISO 8601",
+            "type": "string"
+          },
+          "state": {
+            "default": "all",
+            "type": "string"
+          },
+          "type": {
+            "description": "issues or pulls",
+            "enum": [
+              "issues",
+              "pulls"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ],
+        "type": "object"
+      },
+      "name": "list_issues"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": true,
+        "title": "List pull requests"
+      },
+      "description": "List repository pull requests, filterable by state and milestone.",
+      "inputSchema": {
+        "properties": {
+          "milestone": {
+            "type": "number"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "page": {
+            "default": 1,
+            "type": "number"
+          },
+          "per_page": {
+            "default": 30,
+            "type": "number"
+          },
+          "repo": {
+            "type": "string"
+          },
+          "sort": {
+            "default": "recentupdate",
+            "enum": [
+              "oldest",
+              "recentupdate",
+              "leastupdate",
+              "mostcomment",
+              "leastcomment",
+              "priority"
+            ],
+            "type": "string"
+          },
+          "state": {
+            "default": "all",
+            "enum": [
+              "open",
+              "closed",
+              "all"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ],
+        "type": "object"
+      },
+      "name": "list_pull_requests"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": true,
+        "title": "Read pull request details"
+      },
+      "description": "Read a pull request with its diff, files, commits, status, reviews, inline review comments and discussion comments, list reviewer candidates, or find one by branches or commit.",
+      "inputSchema": {
+        "properties": {
+          "base": {
+            "description": "base branch (for 'get_by_branches')",
+            "type": "string"
+          },
+          "binary": {
+            "description": "include binary diff",
+            "type": "boolean"
+          },
+          "head": {
+            "description": "head branch (for 'get_by_branches')",
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "get",
+              "get_diff",
+              "get_files",
+              "get_commits",
+              "get_status",
+              "get_reviews",
+              "get_review",
+              "get_review_comments",
+              "get_comments",
+              "get_by_branches",
+              "get_by_commit",
+              "get_reviewer_candidates"
+            ],
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "page": {
+            "default": 1,
+            "type": "number"
+          },
+          "path": {
+            "description": "for 'get_diff': only this file's diff",
+            "type": "string"
+          },
+          "per_page": {
+            "default": 30,
+            "type": "number"
+          },
+          "pull_number": {
+            "description": "required except for 'get_by_branches'/'get_by_commit'/'get_reviewer_candidates'",
+            "type": "number"
+          },
+          "repo": {
+            "type": "string"
+          },
+          "review_id": {
+            "description": "for 'get_review'; optional for 'get_review_comments', omit to list all",
+            "type": "number"
+          },
+          "sha": {
+            "description": "commit SHA (for 'get_by_commit')",
+            "type": "string"
+          },
+          "wait_seconds": {
+            "description": "for 'get_status': seconds to wait while pending, max 45",
+            "type": "number"
+          }
+        },
+        "required": [
+          "method",
+          "owner",
+          "repo"
+        ],
+        "type": "object"
+      },
+      "name": "pull_request_read"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": false,
+        "title": "Write pull request reviews"
+      },
+      "description": "Create, submit, delete or dismiss pull request reviews, reply to and resolve review comments.",
+      "inputSchema": {
+        "properties": {
+          "body": {
+            "description": "review body, or reply text for 'reply_comment'",
+            "type": "string"
+          },
+          "comment_id": {
+            "description": "comment ID from 'get_review_comments'; resolve takes the thread's first",
+            "type": "number"
+          },
+          "comments": {
+            "description": "inline comments (for 'create')",
+            "items": {
+              "properties": {
+                "body": {
+                  "type": "string"
+                },
+                "new_line_num": {
+                  "description": "new-file line (additions)",
+                  "type": "number"
+                },
+                "old_line_num": {
+                  "description": "old-file line (deletions)",
+                  "type": "number"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "commit_id": {
+            "description": "for 'create'",
+            "type": "string"
+          },
+          "message": {
+            "description": "dismissal reason",
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "create",
+              "submit",
+              "delete",
+              "dismiss",
+              "reply_comment",
+              "resolve_thread",
+              "unresolve_thread"
+            ],
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "pull_number": {
+            "description": "required except for 'resolve_thread'/'unresolve_thread'",
+            "type": "number"
+          },
+          "repo": {
+            "type": "string"
+          },
+          "review_id": {
+            "description": "for 'submit'/'delete'/'dismiss'",
+            "type": "number"
+          },
+          "state": {
+            "enum": [
+              "APPROVED",
+              "REQUEST_CHANGES",
+              "COMMENT",
+              "PENDING"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "method",
+          "owner",
+          "repo"
+        ],
+        "type": "object"
+      },
+      "name": "pull_request_review_write"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": false,
+        "title": "Create, update, close, reopen, or merge pull requests"
+      },
+      "description": "Create, update, merge, close or reopen pull requests, update their branch from base, manage reviewers.",
+      "inputSchema": {
+        "properties": {
+          "allow_maintainer_edit": {
+            "description": "for 'update'",
+            "type": "boolean"
+          },
+          "assignee": {
+            "description": "for 'create'/'update'",
+            "type": "string"
+          },
+          "assignees": {
+            "description": "for 'create'/'update'",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "base": {
+            "description": "base branch (required for 'create')",
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "deadline": {
+            "description": "ISO 8601",
+            "type": "string"
+          },
+          "delete_branch": {
+            "description": "for 'merge'",
+            "type": "boolean"
+          },
+          "draft": {
+            "description": "uses 'WIP: ' title prefix",
+            "type": "boolean"
+          },
+          "force_merge": {
+            "description": "merge even if checks fail",
+            "type": "boolean"
+          },
+          "head": {
+            "description": "head branch (required for 'create')",
+            "type": "string"
+          },
+          "head_commit_id": {
+            "description": "expected head SHA for conflict detection",
+            "type": "string"
+          },
+          "labels": {
+            "description": "label names or IDs",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "merge_style": {
+            "default": "merge",
+            "description": "for 'merge'",
+            "enum": [
+              "merge",
+              "rebase",
+              "rebase-merge",
+              "squash",
+              "fast-forward-only"
+            ],
+            "type": "string"
+          },
+          "merge_when_checks_succeed": {
+            "description": "for 'merge'",
+            "type": "boolean"
+          },
+          "message": {
+            "description": "merge commit message or dismissal reason",
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "create",
+              "update",
+              "close",
+              "reopen",
+              "merge",
+              "update_branch",
+              "add_reviewers",
+              "remove_reviewers"
+            ],
+            "type": "string"
+          },
+          "milestone": {
+            "description": "for 'create'/'update'",
+            "type": "number"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "pull_number": {
+            "description": "required except for 'create'",
+            "type": "number"
+          },
+          "remove_deadline": {
+            "description": "for 'update'",
+            "type": "boolean"
+          },
+          "repo": {
+            "type": "string"
+          },
+          "reviewers": {
+            "description": "for 'create'/'add_reviewers'/'remove_reviewers'",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "state": {
+            "description": "for 'update'",
+            "enum": [
+              "open",
+              "closed"
+            ],
+            "type": "string"
+          },
+          "team_reviewers": {
+            "description": "for 'create'/'add_reviewers'/'remove_reviewers'",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": {
+            "description": "required for 'create'; optional for 'update'/'merge'",
+            "type": "string"
+          }
+        },
+        "required": [
+          "method",
+          "owner",
+          "repo"
+        ],
+        "type": "object"
+      },
+      "name": "pull_request_write"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": true,
+        "title": "Read repositories"
+      },
+      "description": "Read a repository, list yours or an org's, and read branch protections.",
+      "inputSchema": {
+        "properties": {
+          "method": {
+            "enum": [
+              "list_my_repos"
+            ],
+            "type": "string"
+          },
+          "org": {
+            "description": "for \"list_org_repos\"",
+            "type": "string"
+          },
+          "owner": {
+            "description": "required except list_my_repos/list_org_repos",
+            "type": "string"
+          },
+          "page": {
+            "default": 1,
+            "minimum": 1,
+            "type": "number"
+          },
+          "per_page": {
+            "default": 30,
+            "minimum": 1,
+            "type": "number"
+          },
+          "repo": {
+            "description": "required for get and branch protections",
+            "type": "string"
+          },
+          "rule_name": {
+            "description": "required for get_branch_protection",
+            "type": "string"
+          }
+        },
+        "required": [
+          "method"
+        ],
+        "type": "object"
+      },
+      "name": "repo_read"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "readOnlyHint": false,
+        "title": "Write repositories"
+      },
+      "description": "Write repositories (create, fork, settings, topics) and branch protections.",
+      "inputSchema": {
+        "properties": {
+          "auto_init": {
+            "type": "boolean"
+          },
+          "default_branch": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "gitignores": {
+            "type": "string"
+          },
+          "issue_labels": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "fork"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "description": "required for create, optional fork name",
+            "type": "string"
+          },
+          "object_format_name": {
+            "enum": [
+              "sha1",
+              "sha256"
+            ],
+            "type": "string"
+          },
+          "options": {
+            "description": "update/branch protection API fields, required for update_branch_protection or update without topics, omitted fields unchanged",
+            "properties": {},
+            "type": "object"
+          },
+          "org": {
+            "description": "create/fork target, defaults to personal account",
+            "type": "string"
+          },
+          "owner": {
+            "description": "required except create, source owner for fork",
+            "type": "string"
+          },
+          "private": {
+            "type": "boolean"
+          },
+          "readme": {
+            "type": "string"
+          },
+          "repo": {
+            "description": "required except create, source repo for fork",
+            "type": "string"
+          },
+          "rule_name": {
+            "description": "required for branch protections, branch name or glob",
+            "type": "string"
+          },
+          "template": {
+            "type": "boolean"
+          },
+          "topics": {
+            "description": "for 'update': replaces all topics",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "trust_model": {
+            "enum": [
+              "default",
+              "collaborator",
+              "committer",
+              "collaboratorcommitter"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "method"
+        ],
+        "type": "object"
+      },
+      "name": "repo_write"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": true,
+        "title": "Search issues"
+      },
+      "description": "Full-text search of issues and pull requests across repositories.",
+      "inputSchema": {
+        "properties": {
+          "labels": {
+            "description": "comma-separated",
+            "type": "string"
+          },
+          "owner": {
+            "description": "filter by owner",
+            "type": "string"
+          },
+          "page": {
+            "default": 1,
+            "type": "number"
+          },
+          "per_page": {
+            "default": 30,
+            "type": "number"
+          },
+          "query": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "open",
+              "closed",
+              "all"
+            ],
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "issues",
+              "pulls"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "search_issues"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": true,
+        "title": "Search repositories"
+      },
+      "description": "Search repositories by keyword.",
+      "inputSchema": {
+        "properties": {
+          "is_archived": {
+            "type": "boolean"
+          },
+          "is_private": {
+            "type": "boolean"
+          },
+          "keyword_in_description": {
+            "type": "boolean"
+          },
+          "keyword_is_topic": {
+            "type": "boolean"
+          },
+          "order": {
+            "type": "string"
+          },
+          "owner_id": {
+            "type": "number"
+          },
+          "page": {
+            "default": 1,
+            "type": "number"
+          },
+          "per_page": {
+            "default": 30,
+            "type": "number"
+          },
+          "query": {
+            "type": "string"
+          },
+          "sort": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "search_repos"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": true,
+        "title": "Search users"
+      },
+      "description": "Search users by username or full name.",
+      "inputSchema": {
+        "properties": {
+          "page": {
+            "default": 1,
+            "type": "number"
+          },
+          "per_page": {
+            "default": 30,
+            "type": "number"
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "search_users"
+    },
+    {
+      "annotations": {
+        "idempotentHint": false,
+        "readOnlyHint": true,
+        "title": "Read wiki pages"
+      },
+      "description": "Read wiki pages and revisions.",
+      "inputSchema": {
+        "properties": {
+          "method": {
+            "enum": [
+              "list",
+              "get",
+              "get_revisions"
+            ],
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "page_name": {
+            "description": "for 'get'/'get_revisions'",
+            "type": "string"
+          },
+          "repo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "method",
+          "owner",
+          "repo"
+        ],
+        "type": "object"
+      },
+      "name": "wiki_read"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "readOnlyHint": false,
+        "title": "Create, update, or delete wiki pages"
+      },
+      "description": "Write wiki pages.",
+      "inputSchema": {
+        "properties": {
+          "content": {
+            "description": "for 'create'/'update'",
+            "type": "string"
+          },
+          "message": {
+            "description": "commit message",
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "page_name": {
+            "description": "for 'update'/'delete'",
+            "type": "string"
+          },
+          "repo": {
+            "type": "string"
+          },
+          "title": {
+            "description": "for 'create'",
+            "type": "string"
+          }
+        },
+        "required": [
+          "method",
+          "owner",
+          "repo"
+        ],
+        "type": "object"
+      },
+      "name": "wiki_write"
+    }
+  ]
+}
