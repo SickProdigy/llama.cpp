@@ -1,0 +1,11 @@
+Mellum Thinking Q6: response-shape workflow failed
+
+The exploratory native-goal episode stopped at 18.90 minutes with a native blocked verdict after one goal turn. All 29 model layers and 98,304 context were loaded on GPU. The first actual main request had all 40 tools, complete checkout facts, thinking enabled and a 16,384 output cap. Sampled GPU use peaked at 11,124 MiB; the first completed backend request took 81.21 seconds (startup excluded). These settings differ from the primary pair; this is not an unbiased model ranking.
+
+The changed provider and added test still pass only 12/36 independent behavior cases, equal to baseline. Original tests pass (83 plus 2 subtests), and the candidate suite passes 84 plus 2 subtests. That green suite is insufficient: the new test also passes unchanged baseline, patches the wrong urlopen namespace, and can accept an offline network failure as the intended response-shape error. The implementation leaves an undefined `authors` reference on usable documents, coerces invalid title/key types, and filters invalid author lists instead of skipping their documents. Documentation is unchanged.
+
+No issue, fork, remote branch/commit or upstream PR exists. Identity and correct repository discovery succeeded. Two correctly targeted issue calls omit the body and are rejected by the scope guard; a third also misspells the repository. The recorded failures do not establish the authentication problem claimed by the native blocked verdict. No direct push or PR attempt is recorded by the scoped forge proxy.
+
+All 1,925 frozen inputs, original services, independent Hermes-Codex, 23 models, staging, owner edits and storage reserves pass preservation. Exact owned cleanup passes; production was restored before CPU grading. An unfrozen operator launcher had an obsolete model-key assertion; only that dispatch check was corrected after the episode, with its original bytes and hash receipt retained. No replay, grader feedback, hidden-reasoning inspection, training-data inclusion or model promotion.
+
+[Machine-readable evidence](booksearch-shape-mellum-result.json). The prospectively registered 35B arm is separate and has now launched; no result is claimed for it yet.
