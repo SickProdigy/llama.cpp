@@ -22,7 +22,6 @@
   ],
   "actual_model_runs": 0,
   "remaining_before_exposure": [
-    "qualify actual future grader and actual native event queue integration",
     "freeze fresh controller/profile/protocol and source manifest",
     "provision fresh private forge fixtures and verified actor checkouts",
     "include actual authenticated forge identity and collect checkout facts inside each actor",
@@ -30,5 +29,31 @@
   ],
   "production_stops": 0,
   "training_started": false,
-  "private_root": "api-dispatch-expiry-20261201"
+  "private_root": "api-dispatch-expiry-20261201",
+  "actual_native_queue_qualification": true,
+  "actual_future_grader_qualified": true,
+  "actual_future_grader_native_results": {
+    "baseline": {
+      "passed": false,
+      "passed_cases": 4,
+      "total_cases": 14,
+      "native_nicotine": "3.3.11",
+      "route_thread": "main",
+      "HTTP_worker": "real thread",
+      "timing": "bounded completion wait seam; real locks; explicit pending callback seam"
+    },
+    "reference": {
+      "passed": true,
+      "passed_cases": 14,
+      "total_cases": 14,
+      "native_nicotine": "3.3.11",
+      "route_thread": "main",
+      "HTTP_worker": "real thread",
+      "timing": "bounded completion wait seam; real locks; explicit pending callback seam"
+    }
+  },
+  "training_guard_commit": "8a5fe06",
+  "training_tests": 90,
+  "grader_source_sha256": "1b015f59fc1167e9e35e493564e58ec389c9b5764fe8bbea5f2618e27c1f6033",
+  "checker_source_sha256": "bd0bcbe9c2d72e3e249c638ad85a6e3c4be0802d6553aae603dfe8282cc3e3de"
 }
