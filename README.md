@@ -950,3 +950,7 @@ the exact Gitea remote was supplied. This clean-start failure is independent of
 the older read-control cooldown coupling. Same-method cold Q4 remains pending.
 
 The [isolated matched reasoning-budget backend qualification](evaluations/2026-11-27-mimo-local-training/reasoning-common-pair-GPU-result.json) now passes with the private prefill patch: zero/32 budgets and genuine tool-result/history work at98k/all33GPU. The unpatched matched control reproduces the zero-budget defect. This is backend compatibility, not a fresh coding win; production defaults are unchanged.
+
+Actual regular CLI [blocked and turn-budget stop controls](evaluations/2026-11-27-mimo-local-training/native-goal-cli-stop-controls.md) pass with scripted endpoints: blocked pauses at1turn; continuing pauses at2/2. No model quality improvement is established.
+
+[Actual native CLI unfinished-session resume](evaluations/2026-11-27-mimo-local-training/native-goal-cli-resume-control.md) passes with prior history retained and a stable saved provider endpoint. Failed-turn handling and actual CLI public gates remain pending.

@@ -417,3 +417,7 @@ The [native main/compression HTTP serialization check](reasoning-budget-main-aux
 ## Reasoning-cap backend gate: failed, CPU cause reproduced
 
 The [declared backend probe](reasoning-budget-backend-result.json) shows a binding32-token cap but fails zero-budget behavior, so tool/history checks are skipped. Services/all23models/Codex/reserves are preserved and exact cleanup passes. The cause is independently reproduced in the pinned CPU sampler: a prefill newline prematurely completes the forced closing sequence. A private patched object passes the new regression and existing sampler/UTF-8 tests; no serving image/profile is changed. [Scope, evidence and next gate](reasoning-budget-follow-up.md#backend-gate-failed-sampler-prefill-defect-reproduced-on-cpu).
+
+Actual regular CLI [blocked and turn-budget stop controls](native-goal-cli-stop-controls.md) pass with scripted endpoints: blocked pauses at1turn; continuing pauses at2/2. No model quality improvement is established.
+
+[Actual native CLI unfinished-session resume](native-goal-cli-resume-control.md) passes with prior history retained and a stable saved provider endpoint. Failed-turn handling and actual CLI public gates remain pending.
