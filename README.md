@@ -4,7 +4,7 @@ The [completed4096-budget comparison](evaluations/2026-11-27-mimo-local-training
 
 The separate training repository now has a [compatible10-record seed](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/src/branch/main/reports/current-mcp-curated-components.json):9train,1development loss, actual current-MCP forge calls, both-tokenizer4096fit and90passing tests. No new training or agent-quality gain is claimed. Earlier [512-budget results](evaluations/2026-11-27-mimo-local-training/owner-default-cancel-comparison.md) remain configuration-specific historical evidence.
 
-The fresh [35B Book Search workflow](evaluations/2026-11-27-mimo-local-training/booksearch-limit-35b-live-admission.json) is now running with verified 98k context, all 41 GPU layers, 39 tools, full owner guidance and 4096 request/backend caps. The private checker and exact grader are qualified; final coding/Gitea quality remains pending.
+The fresh [35B Book Search episode](evaluations/2026-11-27-mimo-local-training/booksearch-limit-35b-interrupted.md) was interrupted by test-harness failures. Its unfinished draft passes 21/22 native checks but has failing authored tests and no publication; this cannot rank the model. Services and full preservation are verified. A durable supervisor must pass CPU-only lifecycle checks before another GPU trial.
 
 ## Matched 4B export runtime checks — November 30
 

@@ -4,11 +4,11 @@ The [completed4096-budget comparison](api-pagination-comparison.md) has no full-
 
 The separate training repository now has a [compatible10-record seed](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/src/branch/main/reports/current-mcp-curated-components.json):9train,1development loss, actual current-MCP forge calls, both-tokenizer4096fit and90passing tests. No new training or agent-quality gain is claimed. Earlier [512-budget results](owner-default-cancel-comparison.md) remain configuration-specific historical evidence.
 
-## Fresh retained 35B workflow — November 30
+## Retained 35B episode interrupted — December 1
 
-The [registered current-owner-guided Book Search test](booksearch-limit-35b-prospective-v3.json) has admitted the real retained 35B IQ3 actor at 98k context with declared nonthinking sampling and explicit 4096 request/backend caps. It uses the complete 40-file project, normal 39 tools, both guidance headers and the generic contribution guide. The independent real-Nicotine checker qualifies baseline 6/22, reference 22/22 and detects six broken variants; original 83 tests plus two subtests and the documented native helper pass. The full-pytest immutable grader is qualified separately. The family and descendants are excluded from SFT/loss before exposure.
+[The actual Book Search episode](booksearch-limit-35b-interrupted.md) is terminal and externally interrupted. Its partial draft passes21/22native checks, retains all83original tests plus2subtests, but has6failing authored/project tests and no publication. The host supervisor disappeared; the attempted same-exec recovery failed on an operator namespace collision and cleaned up the actor. No task was resent. This is not a fair full-workflow model verdict. [Full interruption and preservation receipt](booksearch-limit-35b-interrupted.json).
 
-Two operator admission defects were caught before any coding query: an original-owner/candidate alias mix-up and a candidate gate incorrectly waiting for the stopped owner's Docker health. Original attempts remain preserved; the second restores and passes full preservation. The corrected candidate/restoration predicates pass direct positive/negative tests. [Actual first-wire/GPU admission passes](booksearch-limit-35b-live-admission.json). No model-quality verdict is available yet, and this fresh selection case is not an untouched final benchmark.
+The registered39-tool/4096-cap/98k/all41GPU admission and pre-exposure checker controls remain valid. Two earlier unexposed admission defects and all original raw evidence remain preserved. Original services are restored; a fresh check through the original Docker client verifies full configuration, Codex,23models, credentials/templates, staged volume and pending owner work. Qualify a durable detached supervisor before another GPU test; do not replay this exposed case.
 
 ## Matched 4B export runtime checks — November 30
 
