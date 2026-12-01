@@ -6,4 +6,4 @@ Automatic facts are confirmed in the actual first request: selected root, saniti
 
 All1925frozen inputs remain unchanged. Independent postflight passes full owner/model/profile/stage/Codex preservation; production is restored before CPU grading. Exact owned resources and workers are removed. No hidden reasoning or private grader feedback enters the actor. The family is excluded from SFT and loss. See the [machine receipt](api-dispatch-expiry-mimo-result.json).
 
-Vibe is still live on its separate prospective fixture. This MiMo result shows that factual context alone is insufficient in this episode; the fresh task differs from prior comparisons, so no causal improvement estimate or overall reliability rate follows. No model is promoted and no default changes.
+Vibe also completes with unchanged baseline4/14 and no tests/publication; see the [paired result](api-dispatch-expiry-comparison.md). This MiMo result shows that factual context alone is insufficient in this episode; the fresh task differs from prior comparisons, so no causal improvement estimate or overall reliability rate follows. No model is promoted and no default changes.

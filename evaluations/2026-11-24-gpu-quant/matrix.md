@@ -1,8 +1,8 @@
 # GPU-resident quantization comparison
 
-[MiMo with automatic checkout facts still fails the fresh API workflow](../2026-11-27-mimo-local-training/api-dispatch-expiry-mimo-result.md): unchanged baseline4/14, no code/tests/publication,5.42minutes. Actual first-wire facts/39tools/4096cap and98k/all33GPU pass; preservation/restoration/cleanup pass. Vibe is live on its separate fixture; no paired conclusion yet.
+[The automatic-checkout-context pair is complete: neither passes](../2026-11-27-mimo-local-training/api-dispatch-expiry-comparison.md). MiMoQ6/VibeQ4 leave baseline4/14unchanged, with no code/tests or publication, in5.42/3.79minutes. Actual facts/forge identity/full39tools/4096cap/98kallGPU and full restoration/preservation pass. No live study jobs or model promotion; next is a separately registered exploratory retained-model extension.
 
-[The actual LocalAI lifecycle pair is complete: neither passes](../2026-11-27-mimo-local-training/localai-generation-comparison.md). MiMoQ6/VibeQ4 leave baseline11/33unchanged, with no code/tests or issue/fork/PR, in5.32/3.25minutes. Correct workspace/guide/GPU98k/39tools/4096gates and full restoration/preservation pass. Next check automatic factual project context before more model trials.
+[The actual LocalAI lifecycle pair is complete: neither passes](../2026-11-27-mimo-local-training/localai-generation-comparison.md). MiMoQ6/VibeQ4 leave baseline11/33unchanged, with no code/tests or issue/fork/PR, in5.32/3.25minutes. Correct workspace/guide/GPU98k/39tools/4096gates and full restoration/preservation pass. Automatic checkout facts are now qualified; see the fresh completed API comparison above.
 
 [Actual actor workspace admission now passes](../2026-11-27-mimo-local-training/actor-workspace-qualification.md): eight unit tests, missing/empty/unadmitted Docker negatives, and an actual native request with the full mounted guide,39tools and4096cap. Production is untouched. No new model result; use this gate for a fresh independent task.
 
