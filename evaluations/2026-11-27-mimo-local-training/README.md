@@ -1,6 +1,8 @@
 # MiMo 9B and local-workflow training — November 27
 
-[The automatic-checkout-context pair is complete: neither passes](api-dispatch-expiry-comparison.md). MiMoQ6/VibeQ4 leave baseline4/14unchanged, with no code/tests or publication, in5.42/3.79minutes. Actual facts/forge identity/full39tools/4096cap/98kallGPU and full restoration/preservation pass. No live study jobs or model promotion; next is a separately registered exploratory retained-model extension.
+[Mellum Thinking edits the API but the operation still runs after cancellation](api-dispatch-exploratory-mellum-result.md):10.09minutes,1/14strict checks,83original+2subtests pass, no new regression/docs/publication. The actual native queue disproves the final retirement claim. Full preservation/restoration and exact cleanup pass for this arm.35B is live; no replacement qualifies yet.
+
+[The automatic-checkout-context pair is complete: neither passes](api-dispatch-expiry-comparison.md). MiMoQ6/VibeQ4 leave baseline4/14unchanged, with no code/tests or publication, in5.42/3.79minutes. Actual facts/forge identity/full39tools/4096cap/98kallGPU and full restoration/preservation pass. No promotion follows; the separately registered exploratory extension is described above.
 
 [The actual LocalAI lifecycle pair is complete: neither passes](localai-generation-comparison.md). MiMoQ6/VibeQ4 leave baseline11/33unchanged, with no code/tests or issue/fork/PR, in5.32/3.25minutes. Correct workspace/guide/GPU98k/39tools/4096gates and full restoration/preservation pass. Automatic checkout facts are now qualified; see the fresh completed API comparison above.
 
