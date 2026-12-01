@@ -1,0 +1,15 @@
+# Actual actor workspace qualification — December 1
+
+The [strict actor supervisor and workspace verifier](probes/actor_workspace.py) pass eight unit tests, five read-only Docker/native controls and six writable-mode controls. [Receipts and source hashes](actor-workspace-qualification.json). This fixes experiment wiring; no improved model is established.
+
+`StrictEpisode.create` rejects legacy `Binds`, relative paths and explicit bind-source creation. Use Docker `Mounts` objects built by `bind`: the engine rejects missing sources rather than creating empty directories. The actual Docker negative proves a missing path is not manufactured. An existing empty source is separately refused by the in-actor checker.
+
+Before `run_actor`, `verify_workspace` inspects the exact actor/image and actual mount source, refuses Docker-socket/GPU access, then checks cwd, pinned HEAD/tree, all40original source file hashes, the project-guide hash, credential-free origin and initial clean Git status **inside that actor**. Successful admission records the actor identity and source. `StrictEpisode.run_actor` requires that admission and rechecks identity/mount metadata, so a caller cannot accidentally omit it or reuse another actor's receipt. An actual unadmitted container is refused before any native query.
+
+The admitted CPU actor then runs the actual Hermes CLI through durable stdin/output with a scripted loopback API. Its one request includes the complete mounted project guide, both guidance headers,39tools/25raw MCP schemas and a4096cap. CLI exit is0. No feature task or private feature oracle/reference is sent. A second actor uses a writable mount: it creates, reads and deletes a temporary file, then passes the same actual native ACK request. All40original files remain byte-identical and Git status remains clean. Both workspace modes are qualified; coding actors use the writable mode.
+
+The first component run passes before the mandatory launch gate is added. Final-source requalification passes all five read-only controls; the writable follow-up passes those controls plus actual write/read/delete. Its initial copied fixture-path error fails before creating any actor; the failed source/logs remain intact and the corrected control is separately hashed. All qualified source/workspace bytes remain unchanged. Existing retired-case1,890frozen inputs are also unchanged.
+
+Production containers (including exact start/network/runtime records), profiles/credentials, all23models, templates, named stage volume and pending owner source match the saved baseline. No production stop, GPU inference, real forge call, download, training, build or prune occurs. Exact stopped helpers and all owned actors are removed. Storage remains above100GiB on both filesystems.
+
+Next is a fresh independent coding/Gitea comparison built with this strict supervisor. The censored LocalAI redirect episode stays retired, Vibe's old arm is not launched, and all nine reserved families remain outside SFT and loss data. Do not rerun these controls without a relevant source change or new failure.

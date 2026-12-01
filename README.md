@@ -1,5 +1,7 @@
 # Llama.cpp and Hermes-Agent Model Notes
 
+[Actual actor workspace admission now passes](evaluations/2026-11-27-mimo-local-training/actor-workspace-qualification.md): eight unit tests, missing/empty/unadmitted Docker negatives, and an actual native request with the full mounted guide,39tools and4096cap. Production is untouched. No new model result; use this gate for a fresh independent task.
+
 [The fresh LocalAI MiMo episode is censored](evaluations/2026-11-27-mimo-local-training/localai-redirect-mimo-censored.md): a controller variable shadow mounts an empty directory, so the first-wire guide guard stops it before a completed response. Production/full preservation pass; no model verdict. Vibe is unexposed and the protocol is retired. Verify the actual actor mount before another fresh task.
 
 [Integrated detached episode supervision now passes](evaluations/2026-11-27-mimo-local-training/supervised-episode-qualification.md): five CPU failure/normal controls and a real 98k/all-41-GPU Vibe load/restore lifecycle preserve production and all23models. The native actor uses scripted replies; no new model-quality result. Next is a fresh independent coding/Gitea comparison using this lifecycle.
