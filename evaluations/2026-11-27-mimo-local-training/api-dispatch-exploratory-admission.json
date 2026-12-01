@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-01",
+  "classification": "Prospective exploratory extension after failed primary pair",
+  "not_original_predeclared_arms": true,
+  "task_family": "nicotine-api-dispatch-queued-expiry-v1",
+  "models_unexposed_to_task": true,
+  "arms_in_order": [
+    "mellum-thinking-q6",
+    "moe35b-iq3"
+  ],
+  "resources": {
+    "mellum-thinking-q6": {
+      "repo": "JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF",
+      "revision": "42f68c5f53975b7b88bd6dca61161ae88dc3c149",
+      "file": "Mellum2.1-12B-A2.5B-Thinking-Q6_K.gguf",
+      "expected_bytes": 10879834400,
+      "sha256": "12aec619f6a2c82b1ea8998f03665b3b5fc5bb758af97efdf4b1ec7a822b8668",
+      "expected_gpu_layers": 29,
+      "sampler": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0
+      },
+      "main_output_cap": 16384,
+      "auxiliary_output_cap": 8192,
+      "thinking": true
+    },
+    "moe35b-iq3": {
+      "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+      "revision": "a483e9e6cbd595906af30beda3187c2663a1118c",
+      "file": "Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+      "expected_bytes": 13676723168,
+      "sha256": "66a3ca888ce13482b40c333db2432c0ebde3a7b13754fc29f0c6f5e89703ec66",
+      "expected_gpu_layers": 41,
+      "layers_basis": "40blocks plus output; actual loader must confirm",
+      "layouts": [
+        {
+          "context": 98304,
+          "gpu_layers": 99,
+          "ubatch": 64,
+          "template": "retained_GGUF_builtin",
+          "template_file": false,
+          "synthetic_targets": []
+        }
+      ],
+      "sampler": {
+        "temperature": 0.8,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "sampler_basis": "Fixed prospective nonthinking compatibility sampler; not coding quality selection",
+      "probe_output_cap": 256,
+      "main_output_cap": 4096,
+      "auxiliary_output_cap": 8192,
+      "thinking": false
+    }
+  },
+  "context": 98304,
+  "full_coding_testing_upstream_issue_personal_fork_feature_commit_unmerged_PR_required": true,
+  "actual_native_wire_controls": 2,
+  "native_tools": 39,
+  "both_actual_actor_Git_40files_RW_guide_checkout_facts_authenticated_identity_admissions_pass": true,
+  "both_CPU_full_production_preservation_pass": true,
+  "private_fixture_ids": [
+    34416,
+    34417
+  ],
+  "baseline_feature_cases": [
+    4,
+    14
+  ],
+  "reference_feature_cases": [
+    14,
+    14
+  ],
+  "negative_controls_detected": 4,
+  "actual_future_grader_qualified": true,
+  "original_tests": "83passed2subtests each",
+  "reserved_training_families": 11,
+  "training_guard_commit": "8a5fe06",
+  "training_tests": 90,
+  "protocol_sha256": "0609c4e031a73dfb201bc5db75dd8cb8b48de22d2066685db0b648f7a02556a4",
+  "frozen_inputs": 1924,
+  "original_pair_all1925inputs_unchanged": true,
+  "first_scripted_wire_stdin_failure_preserved_then_corrected": true,
+  "actual_model_runs": 0,
+  "GPU_loader_gate": "Require model checksum, current-backend readiness and all GPU layers at98k before actual task. Mellum prior short compatibility is on older backend; current backend is not yet claimed qualified.35B has current-backend allGPU98k compatibility from prior uncompleted episode.",
+  "scope": "Per-model thinking/output/sampler differ; no weights-only, causal context effect or reliability-rate claim. No model promotion, download or training.",
+  "preserve": "All23mainGGUFs, extra35B, stage, adapters/exports, owner work, profiles/credentials and full independent Codex;100GiB reserves,8GiB aggregate study/noSwap,host available4GiB.",
+  "private_root": "api-dispatch-expiry-exploratory-20261201"
+}
