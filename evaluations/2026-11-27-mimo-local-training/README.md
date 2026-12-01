@@ -1,5 +1,7 @@
 # MiMo 9B and local-workflow training — November 27
 
+[A fresh LocalAI lifecycle comparison is qualified](localai-generation-prospective.md): baseline11/33, reference33/33, six negatives detected and83original tests/2subtests preserved. Both actual writable actor CPU preflights pass before any production pause. MiMoQ6 thenVibeQ4 are prospective; no model result yet.
+
 [Actual actor workspace admission now passes](actor-workspace-qualification.md): eight unit tests, missing/empty/unadmitted Docker negatives, and an actual native request with the full mounted guide,39tools and4096cap. Production is untouched. No new model result; use this gate for a fresh independent task.
 
 [The fresh LocalAI MiMo episode is censored](localai-redirect-mimo-censored.md): a controller variable shadow mounts an empty directory, so the first-wire guide guard stops it before a completed response. Production/full preservation pass; no model verdict. Vibe is unexposed and the protocol is retired. Verify the actual actor mount before another fresh task.
