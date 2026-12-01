@@ -1,5 +1,7 @@
 # MiMo 9B and local-workflow training — November 27
 
+[Durable CPU/native-Hermes lifecycle controls now pass](durable-exec-qualification.md): observer loss reconnects to the same exec without replay, and detached-supervisor SIGTERM cleans up and restores a stand-in service. Production was never stopped. Full GPU-controller integration/qualification remains next; no new model-quality result.
+
 The [completed4096-budget comparison](api-pagination-comparison.md) has no full-workflow winner. VibeQ4 andMiMo9BQ6 each pass4/28native pagination checks, leave broken search reads, and add no regression tests or issue/fork/PR. MiMo preserves more existing behavior (81project tests pass versus64), but neither qualifies as a replacement. Actual times are19.53/16.85minutes. Both use verified4096 request/backend caps,39normal tools, full owner guidance,98kcontext and all GPU layers; no response ends for length. Original services are restored and all preservation/cleanup gates pass. Production defaults remain unchanged.
 
 The separate training repository now has a [compatible10-record seed](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/src/branch/main/reports/current-mcp-curated-components.json):9train,1development loss, actual current-MCP forge calls, both-tokenizer4096fit and90passing tests. No new training or agent-quality gain is claimed. Earlier [512-budget results](owner-default-cancel-comparison.md) remain configuration-specific historical evidence.
