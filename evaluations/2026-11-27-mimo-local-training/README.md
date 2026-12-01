@@ -1,6 +1,6 @@
 # MiMo 9B and local-workflow training — November 27
 
-[Mellum Thinking edits the API but the operation still runs after cancellation](api-dispatch-exploratory-mellum-result.md):10.09minutes,1/14strict checks,83original+2subtests pass, no new regression/docs/publication. The actual native queue disproves the final retirement claim. Full preservation/restoration and exact cleanup pass for this arm.35B is live; no replacement qualifies yet.
+[The retained-model extension is complete: neither passes](api-dispatch-exploratory-comparison.md). MellumThinking/35BIQ3 make incorrect patches in10.09/23.69minutes and publish nothing.35Badds4tests but1fails; original83tests+2subtests pass for both. Actual native event controls distinguish queued-only progress from unsafe already-running outcomes. Production/full preservation and exact cleanup pass; no study jobs remain. Next is offline qualification of the installed native goal-worker path and appropriate iteration budgets on a fresh task.
 
 [The automatic-checkout-context pair is complete: neither passes](api-dispatch-expiry-comparison.md). MiMoQ6/VibeQ4 leave baseline4/14unchanged, with no code/tests or publication, in5.42/3.79minutes. Actual facts/forge identity/full39tools/4096cap/98kallGPU and full restoration/preservation pass. No promotion follows; the separately registered exploratory extension is described above.
 

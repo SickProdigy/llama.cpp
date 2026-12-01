@@ -1,0 +1,9 @@
+# Native goal-mode source audit
+
+The installed evaluation image has a distinct native goal-worker continuation path. The existing benchmark command uses one-shot query mode with30inner rounds and does not enable that path. In `hermes_cli.cli_single_query`, quiet continuation requires the native Kanban goal-mode environment, an authorized task/run identity and a successful initial turn. A failed/unfinished initial turn does not enter the loop. Merely having `goals.max_turns` in configuration is not enough.
+
+This is a read-only audit of the actual pinned installed source, copied while the actor was running without changing any actor input. [Source hashes and requirements](native-goal-mode-source-audit.json). It is not a model-quality result, an offline runtime qualification, or evidence that persistence fixes incorrect code.
+
+Upstream describes [persistent goals and public quality gates](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals); the installed CLI still needs an actual scripted-endpoint qualification of invocation, canonical claim lifecycle, judge routing, same-session continuation, completion/blocked/budget stop and cleanup. The [mini-SWE-agent reference](https://mini-swe-agent.com/latest/reference/agents/default/) also treats step, cost and wall-time budgets as separate settings;30is not a universal coding-evaluation standard.
+
+Use a new independent coding/Gitea task and prospectively declared budgets/configuration arms. Keep full tool availability and the entire workflow. Use only project-public commands as runtime goal gates; never give private oracle/reference tests, their failures or review conclusions to the actor. Check correctness and actual remote publication independently after restoring production. Judge done is not proof of a successful repair. No production config, model, driver, framework or training changes occur in this audit.
