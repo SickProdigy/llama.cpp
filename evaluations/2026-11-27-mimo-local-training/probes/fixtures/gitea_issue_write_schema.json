@@ -1,0 +1,110 @@
+{
+  "source": "Actual native issue_write schema captured for the December1 39-tool profile; description annotations removed only",
+  "original_schema_sha256": "d046118e5a6535fe119373f96927c1543d5399be27babf12480917df5ecd5e4d",
+  "schema": {
+    "properties": {
+      "assignees": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "attachment_id": {
+        "type": "number"
+      },
+      "body": {
+        "type": "string"
+      },
+      "comment_id": {
+        "type": "number"
+      },
+      "content": {
+        "type": "string"
+      },
+      "deadline": {
+        "type": "string"
+      },
+      "dependency_type": {
+        "enum": [
+          "blocked_by",
+          "blocking"
+        ],
+        "type": "string"
+      },
+      "issue_number": {
+        "type": "number"
+      },
+      "label_id": {
+        "type": "string"
+      },
+      "labels": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "method": {
+        "enum": [
+          "create",
+          "update",
+          "add_comment",
+          "update_comment",
+          "delete_comment",
+          "add_labels",
+          "remove_label",
+          "replace_labels",
+          "clear_labels",
+          "add_dependency",
+          "remove_dependency",
+          "add_attachment",
+          "delete_attachment"
+        ],
+        "type": "string"
+      },
+      "milestone": {
+        "type": "number"
+      },
+      "name": {
+        "type": "string"
+      },
+      "owner": {
+        "type": "string"
+      },
+      "ref": {
+        "type": "string"
+      },
+      "related_issue_number": {
+        "type": "number"
+      },
+      "related_owner": {
+        "type": "string"
+      },
+      "related_repo": {
+        "type": "string"
+      },
+      "remove_deadline": {
+        "type": "boolean"
+      },
+      "repo": {
+        "type": "string"
+      },
+      "state": {
+        "enum": [
+          "open",
+          "closed",
+          "all"
+        ],
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "method",
+      "owner",
+      "repo"
+    ],
+    "type": "object"
+  }
+}

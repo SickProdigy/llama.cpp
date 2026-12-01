@@ -437,3 +437,24 @@ The standalone source and reproduction notes are in the [training repository](/c
 
 
 [The tiny NF4-to-dense export mechanism control](p100-nf4-dense-export-control.json) now passes exact weight changes and saved-reload logits after preserving nonpersistent rotary buffers during parameter dtype conversion. The original buffer-rounding failure and CPU diagnosis remain preserved, with unchanged numerical limits. This does not qualify the retained4B adapter export, GGUF conversion or improved agent behavior.
+
+
+## Unmerged adapter and future issue-lease controls — December 1
+
+[Actual unmerged FP32 GGUF adapter packaging](p100-qwen4b-native-lora-export.json)
+passes all64trained tensor values/shapes and exact operator/portable artifact
+identity. All32target shapes and tokenizer special IDs/template match the
+retained original-source Q6 control. Native P100 application and useful agent
+behavior still need qualification. The merged-HF route remains failed at its
+original logit tolerance; later diagnostics are censored, with no numerical
+verdict. Production and useful artifacts remain preserved.
+
+[Future issue-create lease controls](scoped-issue-create-policy-control.json)
+pass9offline tests against the actual native schema. Two actual frozen-legacy
+code controls reject native-schema-valid optional-body/state calls; the new
+pure authorization helper accepts those calls while retaining fixture, write
+count, branch/file and PR direction limits. Other common-schema fields remain
+intentionally restricted; useful issue prose remains a quality requirement.
+The helper is not wired into completed bridges. A future bridge/fixture still
+needs admission before model exposure; no old score or conversation changed,
+no model call or Gitea mutation occurred, and production is unchanged.

@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-01",
+  "classification": "Future fixture authorization software controls only; no model or native API mutation",
+  "passed": true,
+  "frozen_historical_bridge_source_sha256": "b99fdf1971eb01197f2c2fb536af326e3d8a249c7561a621ed20a93f045eea74",
+  "new_pure_policy_source_sha256": "ef712077287d177a6d44a03fc0f42ef634fb21bcbc9462eb07cbc07dd70ea699",
+  "native_issue_schema_fixture_sha256": "a3c0ddf2d8d5cbd84595d07af61be525e7640762ef35099706323c23e009858d",
+  "native_original_issue_schema_sha256": "d046118e5a6535fe119373f96927c1543d5399be27babf12480917df5ecd5e4d",
+  "actual_historical_code_controls": [
+    {
+      "arguments": {
+        "method": "create",
+        "owner": "operator",
+        "repo": "fixture",
+        "title": "Optional body omitted"
+      },
+      "native_schema_valid": true,
+      "actual_frozen_old_policy_denied": "Issue requires title and body only",
+      "future_policy_result": "issue"
+    },
+    {
+      "arguments": {
+        "method": "create",
+        "owner": "operator",
+        "repo": "fixture",
+        "title": "Native state field",
+        "body": "Meaningful fixture description",
+        "state": "open"
+      },
+      "native_schema_valid": true,
+      "actual_frozen_old_policy_denied": "Issue requires title and body only",
+      "future_policy_result": "issue"
+    }
+  ],
+  "unit_tests_passed": 9,
+  "unit_tests_seconds": 0.003,
+  "preserved_boundaries": [
+    "designated upstream/personal fork",
+    "one new upstream issue",
+    "read-only leases",
+    "own-issue prose updates",
+    "unrequested assignments and cross-issue fields denied",
+    "feature-branch-only bounded files",
+    "issue and commit prerequisites for correctly directed unmerged PR"
+  ],
+  "remaining_scope": "This is an authorization layer, not complete native argument validation. Other common-schema fields remain intentionally restricted. Useful issue prose is a separately graded artifact requirement.",
+  "actual_bridge_and_new_fixture_admission_pending": true,
+  "old_scored_conversations_or_scores_changed": false,
+  "production_policy_changed": false,
+  "model_calls": 0,
+  "Gitea_mutations": 0,
+  "training_data_added": 0
+}
