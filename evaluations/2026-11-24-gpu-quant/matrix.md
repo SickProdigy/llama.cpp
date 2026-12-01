@@ -1,6 +1,6 @@
 # GPU-resident quantization comparison
 
-[A fresh LocalAI redirect-refusal comparison is qualified](../2026-11-27-mimo-local-training/localai-redirect-prospective.md): baseline5/27, reference27/27, five negative controls detected, immutable83tests/2subtests preserved. MiMoQ6 thenVibeQ4 are prospective; no model result yet.
+[The fresh LocalAI MiMo episode is censored](../2026-11-27-mimo-local-training/localai-redirect-mimo-censored.md): a controller variable shadow mounts an empty directory, so the first-wire guide guard stops it before a completed response. Production/full preservation pass; no model verdict. Vibe is unexposed and the protocol is retired. Verify the actual actor mount before another fresh task.
 
 [Integrated detached episode supervision now passes](../2026-11-27-mimo-local-training/supervised-episode-qualification.md): five CPU failure/normal controls and a real 98k/all-41-GPU Vibe load/restore lifecycle preserve production and all23models. The native actor uses scripted replies; no new model-quality result. Next is a fresh independent coding/Gitea comparison using this lifecycle.
 
