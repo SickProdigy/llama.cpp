@@ -421,3 +421,5 @@ The [declared backend probe](reasoning-budget-backend-result.json) shows a bindi
 Actual regular CLI [blocked and turn-budget stop controls](native-goal-cli-stop-controls.md) pass with scripted endpoints: blocked pauses at1turn; continuing pauses at2/2. No model quality improvement is established.
 
 [Actual native CLI unfinished-session resume](native-goal-cli-resume-control.md) passes with prior history retained and a stable saved provider endpoint. Failed-turn handling and actual CLI public gates remain pending.
+
+[Actual CLI public-gate and failed-turn observer controls](native-goal-cli-final-runtime-controls.md) pass on scripted CPU endpoints. The native goal stays active after provider failure; a metadata-only observer detects it. Integration into the supervised real-model driver is next; no model gain is proven.

@@ -954,3 +954,5 @@ The [isolated matched reasoning-budget backend qualification](evaluations/2026-1
 Actual regular CLI [blocked and turn-budget stop controls](evaluations/2026-11-27-mimo-local-training/native-goal-cli-stop-controls.md) pass with scripted endpoints: blocked pauses at1turn; continuing pauses at2/2. No model quality improvement is established.
 
 [Actual native CLI unfinished-session resume](evaluations/2026-11-27-mimo-local-training/native-goal-cli-resume-control.md) passes with prior history retained and a stable saved provider endpoint. Failed-turn handling and actual CLI public gates remain pending.
+
+[Actual CLI public-gate and failed-turn observer controls](evaluations/2026-11-27-mimo-local-training/native-goal-cli-final-runtime-controls.md) pass on scripted CPU endpoints. The native goal stays active after provider failure; a metadata-only observer detects it. Integration into the supervised real-model driver is next; no model gain is proven.
