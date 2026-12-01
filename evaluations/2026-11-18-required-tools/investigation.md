@@ -121,20 +121,20 @@ because the explicit contribution scripts succeed.
 
 On the same Qwen Q5 model and existing verified committed branch, the native
 interface made seven calls in 81.9 seconds without creating a PR. With the same
-prompt the focused interface opened and read back [PR #11](https://gitea.rcs1.top/sickprodigy/nicotineplus-plugins/pulls/11)
+prompt the focused interface opened and read back PR #11 (private Gitea test artifact)
 in two model calls / 45.0 seconds. This is evidence of interface usability on
 that task, not a throughput benchmark or a full-workflow pass. Cache state and
 internal read calls differ.
 
-The preview model later created [PR #20](https://gitea.rcs1.top/sickprodigy/nicotineplus-plugins/pulls/20)
+The preview model later created PR #20 (private Gitea test artifact)
 when its diagnostic prompt requested only `Refs #15`. Its earlier strict-body
 failure therefore does not mean it is incapable of making a PR.
 
 ## Fresh fork and useful-context diagnostics
 
 VibeForged created the previously absent personal fork `hermes-agent/SonicRatings`
-from `sickprodigy/SonicRatings`, then created [issue #24](https://gitea.rcs1.top/sickprodigy/SonicRatings/issues/24),
-a feature branch and an exact README edit, and opened [upstream PR #25](https://gitea.rcs1.top/sickprodigy/SonicRatings/pulls/25).
+from `sickprodigy/SonicRatings`, then created issue #24 (private Gitea test artifact),
+a feature branch and an exact README edit, and opened upstream PR #25 (private Gitea test artifact).
 Independent checks confirmed the parent, one-file diff, correct head/base and
 body, all three read-backs and requested URLs. It took 59.6 seconds / 12 model
 calls / 19 internal native calls, with no argument rejection. This is separate

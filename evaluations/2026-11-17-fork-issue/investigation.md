@@ -78,7 +78,7 @@ personal account. It did not use an operator's broader credentials to create
 resources and must not be counted as a model success.
 
 - **Fork created and verified:**
-  [hermes-agent/hermes-mcp-test-20261117-vf-144838](https://gitea.rcs1.top/hermes-agent/hermes-mcp-test-20261117-vf-144838).
+  hermes-agent/hermes-mcp-test-20261117-vf-144838 (private Gitea test artifact).
   Public repository metadata confirms its parent is
   `sickprodigy/nicotineplus-plugins`; an authenticated MCP tree read confirms
   the expected source tree SHA.
@@ -108,7 +108,7 @@ The owner enabled Issues on the test fork. A fresh independent repository/API
 check confirms `has_issues: true`, one open issue and HTTP 200 for issue #1.
 A direct call through the live Hermes MCP connection reverified the principal
 as `hermes-agent`; `issue_read(method: get)` returned the existing issue's exact
-title, body, number and open state. [Issue #1](https://gitea.rcs1.top/hermes-agent/hermes-mcp-test-20261117-vf-144838/issues/1)
+title, body, number and open state. Issue #1 (private Gitea test artifact)
 is now accessible.
 
 The [recheck record](readback-recheck-2026-11-18.json) is separate from the original

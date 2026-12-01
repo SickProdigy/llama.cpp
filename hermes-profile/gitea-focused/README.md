@@ -46,7 +46,7 @@ plugins:
       settings:
         allowed_upstream_repositories:
           - sickprodigy/nicotineplus-plugins
-        public_url: https://gitea.rcs1.top
+        public_url: https://gitea.example.com
 ```
 
 Add the `gitea-focused` toolset to the platform's saved list and suppress the

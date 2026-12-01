@@ -40,8 +40,8 @@ signs, NaN, None, invalid strings, numeric strings, in-range values, lower/upper
 clamping and float truncation. The baseline fails the two infinity cases.
 These isolated helper tests do not establish live Nicotine+ config/GUI behavior.
 
-It created [issue #78](https://gitea.rcs1.top/sickprodigy/nicotineplus-plugins/issues/78)
-and [upstream PR #79](https://gitea.rcs1.top/sickprodigy/nicotineplus-plugins/pulls/79).
+It created issue #78 (private Gitea test artifact)
+and upstream PR #79 (private Gitea test artifact).
 The issue is now closed; the PR is unchanged. Fork parent, PR head/base,
 single-file diff, issue reference, correct read-backs and final URLs were
 independently checked. Upstream main did not change.

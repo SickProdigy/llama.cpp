@@ -13,7 +13,7 @@ plugins:
     workspace-roles:
       settings:
         workspace_root: /workspace
-        public_url: https://gitea.rcs1.top
+        public_url: https://gitea.example.com
 ```
 
 Merge the configuration into the intended isolated Hermes profile. Native MCP

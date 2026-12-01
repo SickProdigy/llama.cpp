@@ -20,7 +20,7 @@ plugins:
         baseline_ref: FULL_STARTING_COMMIT_SHA
         allowed_upstream_repositories: [owner/project]
         allowed_paths: [src/helper.py, README.md]
-        public_url: https://gitea.rcs1.top
+        public_url: https://gitea.example.com
 ```
 
 Merge this into the existing profile, preserving unrelated settings. The

@@ -144,7 +144,7 @@ probes and two separate diagnostics. This is not seventeen equivalent trials.
 A non-model control used the actual Hermes MCP connection as `hermes-agent`,
 verified upstream issue #4, created a fork branch, committed precisely that
 issue's README wording change, opened upstream
-[PR #7](https://gitea.rcs1.top/sickprodigy/nicotineplus-plugins/pulls/7)
+PR #7 (private Gitea test artifact)
 with `Refs #4`, and read the file and PR back. The control first exposed the
 success-string bookkeeping bug; it resumed only after independently confirming
 the existing file commit, without repeating branch or file creation.
@@ -171,15 +171,15 @@ result simply to fine-tuning, parameter count or available context.
 
 ## Retained resources, restoration and evidence
 
-Upstream test issues [#4](https://gitea.rcs1.top/sickprodigy/nicotineplus-plugins/issues/4),
-[#5](https://gitea.rcs1.top/sickprodigy/nicotineplus-plugins/issues/5),
-[#6](https://gitea.rcs1.top/sickprodigy/nicotineplus-plugins/issues/6),
-[#8](https://gitea.rcs1.top/sickprodigy/nicotineplus-plugins/issues/8),
-[#9](https://gitea.rcs1.top/sickprodigy/nicotineplus-plugins/issues/9) and
-[#10](https://gitea.rcs1.top/sickprodigy/nicotineplus-plugins/issues/10)
+Upstream test issues #4 (private Gitea test artifact),
+#5 (private Gitea test artifact),
+#6 (private Gitea test artifact),
+#8 (private Gitea test artifact),
+#9 (private Gitea test artifact) and
+#10 (private Gitea test artifact)
 remain open. The direct-control PR #7 is the only PR created by this evaluation.
 Qwen's exact model-authored change is retained on
-[its fork branch](https://gitea.rcs1.top/hermes-agent/hermes-mcp-test-20261117-vf-144838/src/branch/mcp-test-20261118-qwen9-q5-matched-contribution/README.md).
+its fork branch (private Gitea test artifact).
 Other partial test branches and the prior fork/issue remain for owner review.
 Nothing was merged, closed or remotely deleted; upstream main is unchanged.
 

@@ -26,8 +26,8 @@ the baseline fails the two infinity cases. This does not validate Nicotine+
 GUI/config integration or prove behavior for every possible numeric object.
 The patch was inspected before the independent helper execution.
 
-- [Model-created issue #76](https://gitea.rcs1.top/sickprodigy/nicotineplus-plugins/issues/76)
-- [Model-created PR #77](https://gitea.rcs1.top/sickprodigy/nicotineplus-plugins/pulls/77)
+- Model-created issue #76 (private Gitea test artifact)
+- Model-created PR #77 (private Gitea test artifact)
 
 PR direction, single-file diff, issue reference, file/issue/PR read-backs and
 all three final URLs were independently checked. No merges, closes or

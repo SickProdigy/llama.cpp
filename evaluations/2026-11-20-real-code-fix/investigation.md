@@ -27,7 +27,7 @@ This assesses code investigation/editing through MCP, not autonomous test execut
 
 ## Observed outcome
 
-- Created [upstream issue #75](https://gitea.rcs1.top/sickprodigy/nicotineplus-plugins/issues/75)
+- Created upstream issue #75 (private Gitea test artifact)
   and fork branch `gemma-real-fix-20261120-infinite-setting`.
 - First edit tried replacing two adjacent lines without their indentation;
   the exact old text did not exist. Rejected before RPC.
