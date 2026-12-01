@@ -425,3 +425,12 @@ The [declared backend probe](reasoning-budget-backend-result.json) shows a bindi
 [Retained MellumThinking/35BIQ3 exploratory native-goal arms](booksearch-shape-exploratory-registration.json) are prospectively registered with separate verified sources and both CPU actor admissions passing. Each model is unexposed to this task family; selection follows the primary failure/censor and uses the corrected driver, so no unbiased ranking is claimed. No GPU result yet.
 
 December1: [35B response-shape partial repair](booksearch-shape-35b-result.md) reaches30/36 with five genuine baseline-failing new regressions, but no documentation, remote commit, issue or PR. Two automatic compression handoffs complete without the old driver ambiguity. No full workflow replacement. [Tiny physical NF4 checkpoint/resume](p100-nf4-checkpoint-qualification.json) now passes three-process exact state comparison and independent CPU artifact hashes; full HF quantized-model training fit remains next. All completed helpers are removed and original services restored.
+
+
+## Bounded full4B NF4 training qualification — December 1
+
+[The actual two-update qualification](p100-qwen4b-nf4-training-qualification.json) passes full4096-token finite backward and separate-process checkpoint1-to-2 resume. All64FP32adapter tensors change; resumed/uninterrupted adapters, full optimizer and scaler match exactly. Frozen base/quantization-state hashes and source-mask/collation checks pass. An independent CPU weights-only artifact audit confirms the checkpoint comparisons.
+
+The first run stopped before optimization when a guard caught installed TRL1.19casting NF4 adapters to BF16. Its source and failure are preserved. A CPU-validated correction restores original FP32 adapter bytes before optimizer creation; the fresh GPU run passes. Peak allocated/reserved memory is11.12/15.25GiB, so no larger context/model or long-run headroom is established. All23models, owner changes, staged volume and independent Codex pass full restoration/preservation. The byte-verified faster runtime cache is separate from model storage and leaves the original environment intact.
+
+The standalone source and reproduction notes are in the [training repository](/chatgpt-codex/hermes-tool-training), `scripts/qualify_qwen4b_nf4_training.py` and `experiments/p100-cu126/README.md`. Main training still rejects QLoRA. A portable recipe, its NF4 merge/GGUF lineage, broader complete demonstrations and fresh base-versus-adapter agent evaluation remain pending; no useful agent gain is claimed.
