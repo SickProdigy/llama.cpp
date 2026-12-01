@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "scope": "Offline native request integration only; not model quality",
+  "unit_tests": 2,
+  "actual_native_requests": 1,
+  "native_tools": 39,
+  "raw_mcp_tools": 25,
+  "complete_guide_preserved": true,
+  "guidance_headers_preserved": true,
+  "output_cap": 4096,
+  "actual_checkout_facts_present": true,
+  "actual_tracked_files": 40,
+  "forge_identity_injected": false,
+  "real_model_calls": 0,
+  "real_forge_calls": 0,
+  "production_stops": 0,
+  "production_config_changes": 0,
+  "owned_containers_removed": [
+    "961fccba5fb100673453482c5e376337d3c1802705cf1a613a19d86cc6878589",
+    "7a8602e2bd0e3e67e99abd3808be1d3eff75a46f0f7a3b87640dcee8c9376601"
+  ],
+  "initial_unexposed_failure": "Container stdin not open; query empty, no request; retained separately",
+  "source_sha256": "3e2f981d666cc8a64e0ad1041c0a5ec5ea6d20a34c0455f51fa33d8d84309841",
+  "private_evidence": "checkout-context-qualification-20261201",
+  "next": "Obtain actual configured forge identity for each new fixture; prospectively freeze a new independent full coding workflow comparison. No completed-case replay."
+}
