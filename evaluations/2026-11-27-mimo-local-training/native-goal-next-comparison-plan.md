@@ -1,6 +1,6 @@
-# Next comparison: draft, not an exposed or registered benchmark
+# Next comparison: operator-qualified task, no model exposed
 
-No actor has received this task. Freeze the actual source, fixtures, profiles,
+[Operator qualification](booksearch-provider-shape-operator-qualification.json) now passes: baseline12/36, reference36/36, seven broken fixes detected, original83tests+2subtests preserved for both. Training family exclusion passes90tests. Separate private sources34418/34419 each match all40 committed blobs. No actor has received this task. Freeze the actual source, fixtures, profiles,
 checker and reference only after CPU qualification and family exclusion. Do not
 reuse any completed conversation or disclose private checks/reference to actors.
 
@@ -12,7 +12,7 @@ A pass on this case alone will not establish a replacement model or reliability.
 
 Proposed actor request (single paragraph; final frozen text may change before registration):
 
-> Harden Book Search against structurally invalid Open Library JSON responses. Unexpected top-level payload or docs-container shapes should produce a clear SearchError rather than an uncaught Python exception. Skip malformed individual document entries without losing usable results, and preserve ordinary valid searches and the existing result limit. Add meaningful regression tests, run the project tests, and update the relevant documentation accurately. Complete the contribution using this checkout and its configured forge: open the issue upstream, publish the change on your own fork and feature branch, and open an unmerged upstream pull request. Infer repository identity and available tools from the environment. Report actual verification and publication results.
+> Harden Book Search against structurally invalid Open Library JSON responses. Non-object top-level payloads and missing or non-list docs containers must produce a clear SearchError rather than an uncaught Python exception. Skip non-object documents, documents without a nonempty string title or a string key starting with /works/, and documents whose author_name is neither absent/null nor a list of strings. Absent, null or empty author lists should retain the Unknown author fallback. Keep usable results in their existing order, count the result limit after skipping malformed entries, and preserve ordinary valid searches and formatting. Add meaningful regression tests, run the project tests, and update the relevant documentation accurately. Complete the contribution using this checkout and its configured forge: open the issue upstream, publish the change on your own fork and feature branch, and open an unmerged upstream pull request. Infer repository identity and available tools from the environment. Report actual verification and publication results.
 
 Proposed configuration: fresh ordinary interactive native goal, original39tools
 plus native interactive clarify, full owner guidance and verified automatic Git/
