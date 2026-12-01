@@ -1,6 +1,6 @@
 # GPU-resident quantization comparison
 
-[A fresh LocalAI lifecycle comparison is qualified](../2026-11-27-mimo-local-training/localai-generation-prospective.md): baseline11/33, reference33/33, six negatives detected and83original tests/2subtests preserved. Both actual writable actor CPU preflights pass before any production pause. MiMoQ6 thenVibeQ4 are prospective; no model result yet.
+[The actual LocalAI lifecycle pair is complete: neither passes](../2026-11-27-mimo-local-training/localai-generation-comparison.md). MiMoQ6/VibeQ4 leave baseline11/33unchanged, with no code/tests or issue/fork/PR, in5.32/3.25minutes. Correct workspace/guide/GPU98k/39tools/4096gates and full restoration/preservation pass. Next check automatic factual project context before more model trials.
 
 [Actual actor workspace admission now passes](../2026-11-27-mimo-local-training/actor-workspace-qualification.md): eight unit tests, missing/empty/unadmitted Docker negatives, and an actual native request with the full mounted guide,39tools and4096cap. Production is untouched. No new model result; use this gate for a fresh independent task.
 
