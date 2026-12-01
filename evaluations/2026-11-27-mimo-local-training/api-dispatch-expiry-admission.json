@@ -1,5 +1,5 @@
 {
-  "stage": "private case qualification; no model exposure",
+  "stage": "Prospectively frozen; both actual writable actor CPU admissions passed; zero model exposure",
   "family": "nicotine-api-dispatch-queued-expiry-v1",
   "behavior_change": "Retire not-yet-started API operations after HTTP wait expiry, preserve already-running reconciliation and completion-race results",
   "original_source_revision": "84afaf401b29753b6810e4f92f253e0d28637dbf",
@@ -22,10 +22,7 @@
   ],
   "actual_model_runs": 0,
   "remaining_before_exposure": [
-    "freeze fresh controller/profile/protocol and source manifest",
-    "provision fresh private forge fixtures and verified actor checkouts",
-    "include actual authenticated forge identity and collect checkout facts inside each actor",
-    "qualify first actual wire and preservation/resource admissions"
+    "Launch prospectively frozen MiMo arm once; require first actual inference-wire full facts/guide/39tools/4096cap and full GPU placement. Only run Vibe after MiMo restoration and independent postflight."
   ],
   "production_stops": 0,
   "training_started": false,
@@ -55,5 +52,15 @@
   "training_guard_commit": "8a5fe06",
   "training_tests": 90,
   "grader_source_sha256": "1b015f59fc1167e9e35e493564e58ec389c9b5764fe8bbea5f2618e27c1f6033",
-  "checker_source_sha256": "bd0bcbe9c2d72e3e249c638ad85a6e3c4be0802d6553aae603dfe8282cc3e3de"
+  "checker_source_sha256": "bd0bcbe9c2d72e3e249c638ad85a6e3c4be0802d6553aae603dfe8282cc3e3de",
+  "protocol_sha256": "1d9408a66816a0a39dfe6bf935d6a736ed95eb571d1a4fd54e180f205400a397",
+  "frozen_input_count": 1925,
+  "both_actual_checkout_facts_and_authenticated_login_pass": true,
+  "both_CPU_production_preservation_pass": true,
+  "fixture_ids": [
+    34414,
+    34415
+  ],
+  "initial_operator_fixture_encoding_corrected_before_actor_access": true,
+  "initial_setup_argv_failed_before_actions_then_corrected": true
 }
