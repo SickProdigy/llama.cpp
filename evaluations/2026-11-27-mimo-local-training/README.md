@@ -421,3 +421,5 @@ The [declared backend probe](reasoning-budget-backend-result.json) shows a bindi
 [Compression-lineage driver correction](native-goal-lineage-software-correction.json) passes8unit controls and resolves the actual saved metadata read-only. Native CLI/durable compression integration remains pending before any fresh model test; no replay of the censored Vibe case.
 
 [Native migrated-goal/CLI resume and durable integration](native-goal-migration-resume-integration.json) now pass, including stale-pause acknowledgement. Automatic mid-turn compression triggering remains unreplicated; no model replay or new quality claim.
+
+[Retained MellumThinking/35BIQ3 exploratory native-goal arms](booksearch-shape-exploratory-registration.json) are prospectively registered with separate verified sources and both CPU actor admissions passing. Each model is unexposed to this task family; selection follows the primary failure/censor and uses the corrected driver, so no unbiased ranking is claimed. No GPU result yet.
