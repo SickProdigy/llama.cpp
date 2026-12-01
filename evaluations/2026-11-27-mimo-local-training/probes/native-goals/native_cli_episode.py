@@ -157,6 +157,8 @@ def run_episode(*, profile, workspace, output, observer, goal=None, resume=None,
     startup = bytearray()
     sent = []
     submitted = False
+    resume_pending = bool(resume)
+    resume_before = existing[0]['state'] if resume else None
     last_input = 0
     pending_gate = None
     next_gate = 0
@@ -229,7 +231,9 @@ def run_episode(*, profile, workspace, output, observer, goal=None, resume=None,
                 else:
                     if len(rows) > 1:
                         raise ValueError('Ambiguous goal state')
-                    if rows and rows[0]['state']['status'] in {'done', 'paused', 'cleared'}:
+                    if resume_pending and rows and rows[0]['state'] != resume_before:
+                        resume_pending = False
+                    if not resume_pending and rows and rows[0]['state']['status'] in {'done', 'paused', 'cleared'}:
                         status = 'native_goal_' + rows[0]['state']['status']
                         break
                 if process.poll() is not None:
@@ -255,6 +259,7 @@ def run_episode(*, profile, workspace, output, observer, goal=None, resume=None,
             signal.signal(signum, handler)
     result = {'status': status, 'error': error, 'goal_submitted': submitted, 'sent': sent,
               'goal_rows': rows, 'turn_metadata': metadata,
+              'resume_acknowledged': bool(resume) and not resume_pending,
               'elapsed_seconds': time.monotonic() - started,
               'CLI_exit': None if process is None else process.returncode,
               'operator_stopped_idle_UI': submitted and status.startswith('native_goal_')}

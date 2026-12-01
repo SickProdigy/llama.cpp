@@ -952,3 +952,5 @@ the older read-control cooldown coupling. Same-method cold Q4 remains pending.
 The [isolated matched reasoning-budget backend qualification](evaluations/2026-11-27-mimo-local-training/reasoning-common-pair-GPU-result.json) now passes with the private prefill patch: zero/32 budgets and genuine tool-result/history work at98k/all33GPU. The unpatched matched control reproduces the zero-budget defect. This is backend compatibility, not a fresh coding win; production defaults are unchanged.
 
 [Compression-lineage driver correction](evaluations/2026-11-27-mimo-local-training/native-goal-lineage-software-correction.json) passes8unit controls and resolves the actual saved metadata read-only. Native CLI/durable compression integration remains pending before any fresh model test; no replay of the censored Vibe case.
+
+[Native migrated-goal/CLI resume and durable integration](evaluations/2026-11-27-mimo-local-training/native-goal-migration-resume-integration.json) now pass, including stale-pause acknowledgement. Automatic mid-turn compression triggering remains unreplicated; no model replay or new quality claim.
