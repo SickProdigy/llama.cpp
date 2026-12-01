@@ -458,3 +458,5 @@ intentionally restricted; useful issue prose remains a quality requirement.
 The helper is not wired into completed bridges. A future bridge/fixture still
 needs admission before model exposure; no old score or conversation changed,
 no model call or Gitea mutation occurred, and production is unchanged.
+
+[Native unmerged Qwen4B LoRA control](p100-qwen4b-native-lora-runtime.json) passes33/33P100 layers at98k/f16KV, deterministic off/on/off numerical effect and3/3short synthetic tool/history checks. The original-source Q6 differs from the effective NF4 training base. This does not establish coding quality. The initial hash-only supervisor OOM preceded any service pause or request; corrected streaming-hash v2 passes and restores/preserves all services/models.
