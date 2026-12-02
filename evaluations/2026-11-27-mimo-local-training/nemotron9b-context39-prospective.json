@@ -1,0 +1,35 @@
+{
+  "classification": "prospective-synthetic-capacity-not-coding-quality",
+  "model": "Nemotron Nano9B v2 Q5_K_M",
+  "model_sha256": "09dae3403033e80a411f1f9b03c55712f9ea0c4a4302537027d293f3d9718b3d",
+  "native_schema_count": 39,
+  "schema_sha256": "dcd62dba20d70a17a27d4db14162c6025e70e623db877ac1730e663126eac271",
+  "thinking": "native /no_think",
+  "loaded_context": 98304,
+  "target_total_rendered_tokens": 80000,
+  "tolerance_tokens": 128,
+  "sampler": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "seed": 3407,
+    "max_output": 4096
+  },
+  "checks": [
+    "structured empty-argument native-named get_me call among39schemas",
+    "synthetic probe_code completion",
+    "dependent tool history",
+    "early/middle/late marker JSON from80k rendered prompt"
+  ],
+  "no_real_MCP_executions": true,
+  "no_coding_or_forge_writes": true,
+  "deadline_seconds": 1500,
+  "long_request_timeout_seconds": 1200,
+  "study_RAM_ceiling_GiB": 8,
+  "backend_memory_MiB": 6656,
+  "supervisor_memory_MiB": 512,
+  "swap": 0,
+  "minimum_free_storage_GiB": 100,
+  "production_restore_required": true,
+  "preserve_all24_models": true,
+  "do_not_replay_completed_scored_workflows": true
+}
