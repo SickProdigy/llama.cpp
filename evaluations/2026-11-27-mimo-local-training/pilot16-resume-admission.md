@@ -16,3 +16,11 @@ The current Docker engine uses a different bind-path prefix from historical laun
 A CPU-control retry corrected output ownership. A separate host virtual-address-space limit prevented the Docker CLI's Go runtime from starting, before suite execution; the corrected check uses the existing memory-limited test containers. The first integrated control stopped on a fixture-library mount mismatch before calls; the corrected isolated control passes. These are operator setup failures, not model failures.
 
 Private launch records, exact source copies, signed execution receipts and original failed-control evidence remain outside tracked files. Original production services and useful models remain in place; the model filesystem remains above the owner's100GiB reserve. The training workspace is now `llm-training`; its legacy relative symlink preserves existing qualified environments and artifact references.
+
+## Native Hermes environment admission
+
+Both independent echo workspaces now pass CPU-only native admission. Each has the exact original40files, expected Git commit/tree, credential-free upstream origin and local project guide. Actual terminal execution, scratch writes, authenticated MCP identity, current fixture reads and read-only mutation denial pass. Both profiles expose39identical native tool schemas. The native provider serializer produces the same alias,98kcontext,4096output cap,temperature0,seed3407and disabled thinking; compression is also capped at4096with thinking disabled. HTTP mock transport captured serialization without model inference.
+
+The initial direct `AIAgent` setup omitted MCP toolset expansion and stopped before any model request. The corrected preflight uses Hermes's native platform toolset resolver rather than manually appending MCP tools. Both admission actors, scoped proxies and the private network were removed. The renamed training repository's adapter bind was independently read and its12,588,256bytes/SHA256 matched the fixed step16export.
+
+The matched coding controller, its preservation/resource guards and first-request admission still need to be frozen before the two fresh conversations. No trained-versus-base behavior conclusion is available yet.
