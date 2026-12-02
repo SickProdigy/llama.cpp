@@ -54,3 +54,11 @@ The remaining independent defects are the case-fold expansion case and both long
 The final report incorrectly says the longer-word prefix rejection works and calls the core implementation complete. Actual behavior and the actor's own failing prefix test contradict those claims. Only public assistant content and tool outputs were reviewed; reasoning fields were not selected. Correct intermediate work therefore does not qualify the final report or publication workflow.
 
 Restoration and independent full preservation pass. The coordinator removed the exact deterministic supervisor and started the publisher-settings Qwen arm. Its first real request passes all before-forward sampler, schema and guide checks. MiMo remains queued; no sampler winner is established.
+
+## Publisher non-thinking Qwen completed; MiMo active
+
+The publisher non-thinking general preset leaves the source and tests unchanged: original19/29behavior, no forge contribution,129.89seconds and11recorded requests. Both project and immutable-original suites pass because nothing changed. The native guard stops repeated identical `execute_code` calls; its final visible message accurately reports no progress. There is no completed workflow or authored red/green regression.
+
+This preset did not improve this one registered Qwen task. The deterministic arm's26/29partial repair and the publisher arm's19/29unchanged baseline do not establish reliability rates or a universal sampler ranking. Qwen's separate thinking-coding preset is not tested by these two arms.
+
+Full restoration/preservation pass and the publisher supervisor is removed. The coordinator starts the retained MiMo9B practical control. It loads all33GPU layers at98304context/q4_0KV and passes before-forward admission for the same39tools, guide and its declared thinking-enabled publisher sampler/16384output. MiMo grading is pending; its different weights, reasoning, template and budget remain explicit comparison limitations.
