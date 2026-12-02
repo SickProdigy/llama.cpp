@@ -1,0 +1,33 @@
+{
+  "classification": "Prospective reasoning-on structured compatibility; no coding/forge score or hidden-text review",
+  "max_output_tokens": 16384,
+  "deadline_seconds": 1800,
+  "native_thinking_mode": "main keyword true; auxiliary false prefix control only",
+  "reasoning_format": "deepseek",
+  "reasoning_budget": -1,
+  "raw_model_responses_persisted": false,
+  "prior_auxiliary_exact_summary_failure_unchanged": true,
+  "prospective_checks": [
+    "6native mode/render controls",
+    "39-schema structured synthetic get_me call",
+    "exact synthetic tool-result code",
+    "dependent exact-code history"
+  ],
+  "sampler": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "presence_penalty": 0,
+    "repeat_penalty": 1,
+    "seed": 3407
+  },
+  "model": "Nemotron Nano9B v2 Q5_K_M",
+  "context": 98304,
+  "no_real_MCP_calls": true,
+  "no_hidden_reasoning_inspected": true,
+  "no_coding_quality_claim": true,
+  "preserve_models": 24,
+  "storage_floor_GiB": 100,
+  "production_restore_required": true
+}
