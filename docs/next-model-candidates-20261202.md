@@ -27,6 +27,14 @@ The fast model filesystem has only approximately1GiB above the100GiB reserve, so
 
 The retained b12723 backend binary contains the `nemotron_h` architecture identifier. This is only preliminary support evidence: model load, CUDA kernels on Pascal, actual cache/state memory at98k, structured tool/result/history and native Hermes behavior remain unqualified. No new GPU trial or production switch has started.
 
+### Pre-load checks completed
+
+Reading only the downloaded GGUF metadata identifies `nemotron_h`,56blocks and the embedded model-specific chat template. Six Python Jinja checks pass: default thinking, the Qwen flag having no effect, `/no_think` closing the thinking prefix, tool definitions, assistant tool-call serialization and tool-result history. These are offline rendering checks, not native llama.cpp parsing or model outcomes. The backend common library contains the `<TOOLCALL>` delimiters; successful native parsing still needs measurement.
+
+The file advertises1,048,576context in metadata while NVIDIA documents128K. This discrepancy does not authorize a larger-context claim or trial; retain the owner's measured98,304target until actual qualification.
+
+To recover fast-disk space, a separate bounded archive job is copying the original-source Qwen4B full-precision conversion intermediate to ignored HDD artifacts. It must compare source and destination hashes before removing only that intermediate's fast-disk copy. Keep a relocation receipt at the old path. The runtime Q6, adapter, source checkpoint and all23main serving GGUFs remain retained. This archive is not a new quantization or a change to any scored trial.
+
 ## Deprioritize30B for the current GPU-first target
 
 The [quantizer's files](https://huggingface.co/bartowski/nvidia_Nemotron-3-Nano-30B-A3B-GGUF/tree/1fc64d5b160654ec892df2708aa893b0e96e6491) are not the12–14GB one might guess from a30B/Q3label. At revision `1fc64d5b160654ec892df2708aa893b0e96e6491`, Q3_K_M is18,987,122,912bytes and even IQ2_XXS is18,010,755,296bytes. [Metadata](https://huggingface.co/api/models/bartowski/nvidia_Nemotron-3-Nano-30B-A3B-GGUF?blobs=true) therefore rules out treating those files as fully GPU-resident on a16GiB P100 before cache/compute overhead. A partly offloaded run could be a separate slow configuration, but it is not the next GPU-first download. This is a size-based selection decision, not a measured quality failure.
