@@ -28,11 +28,14 @@ The tests require Jinja2. Six checks using the actual pinned template pass:
 unchanged default, unchanged true mode, false mode matching native no-thinking
 rendering, explicit directive priority, unchanged tool/result history, and
 rejection of a changed source. These are Python rendering checks only. The
-generated candidate has **not yet passed native llama.cpp rendering or model
-inference**. It is not installed in production or used in the ongoing capacity
-trial, which keeps the original embedded template unchanged.
+generated candidate now passes [six native rendering controls and three short
+tool/history inference checks](../evaluations/2026-11-27-mimo-local-training/nemotron-thinking-native-result.json)
+at98k/all57GPU. The separate no-tools exact-code summary test fails because the
+model capitalizes the code and adds punctuation. The whole registered stage
+therefore remains failed; this is a model output-fidelity limitation, not a failure
+of the keyword-to-prefix control. No actual Hermes compression or coding/forge
+workflow has been qualified, and the candidate is not installed in production.
 
-Before a Hermes trial, qualify native rendering for main and compression
-requests and repeat the short structured tool/history compatibility check with
-the generated candidate. Inspect actual rendered prefixes; a configuration flag
+Before a Hermes trial, qualify actual native client main/compression requests
+and account for the failed exact-summary check. Inspect actual rendered prefixes; a configuration flag
 alone is insufficient. Preserve earlier results under the original template.
