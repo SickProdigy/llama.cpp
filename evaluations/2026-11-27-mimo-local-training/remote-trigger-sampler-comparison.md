@@ -38,3 +38,9 @@ All three actual CPU-only Hermes profiles pass source/Git/guide admission, termi
 The frozen runner binds2866source/admission artifacts. Positive first-wire software controls pass for all three profiles;12wrong-request controls are rejected. Runtime container limits sum to7936MiB, including the supervisor and one serial test executor; individual limits and monitoring enforce no swap,8GiBaggregate studyRAM,4GiBhost available and100GiBstorage floors. Every arm requires full restoration/preservation and independent postflight before the next arm may start. Deadline is1800seconds per fresh task.
 
 The deterministic Qwen arm has launched. No model score or sampling improvement is established at this checkpoint.
+
+## Durable serial coordination
+
+A separate trusted256MiB coordinator now observes the exact already-running deterministic supervisor, performs independent postflight after its terminal/restoration checks, removes that exact exited supervisor and launches each subsequent registered arm once. It stops the queue on setup/restoration/postflight failure and refuses existing next-arm attempts. Its state and launch records are outside actor mounts. It does not edit frozen actor inputs or replay a conversation.
+
+The original7936MiB sum plus this coordinator is8192MiB, preserving the declared8GiB aggregate maximum. Individual child limits, no-swap settings and the parent resource guards remain unchanged. Final visible report review remains an independent step after the mechanical postflight; the coordinator makes no automatic model-promotion decision.
