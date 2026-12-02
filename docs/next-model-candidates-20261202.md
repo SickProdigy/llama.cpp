@@ -1,6 +1,6 @@
 # Candidate follow-up — December2
 
-The registered remote-trigger cohort is complete without a full workflow pass. Candidate research is separate from those frozen results. A pinned 9B Q5 candidate has completed download to ignored HDD staging; no serving model or production setting has changed. Existing model inventory/results were searched first; GLM-4.7-Flash and Devstral already have recorded failures and are not new candidates.
+The registered remote-trigger cohort is complete without a full workflow pass. Candidate research is separate from those frozen results. The pinned 9B Q5 candidate is now verified in the fast `models/` directory and has passed a short native runtime check. The active production model and settings are restored unchanged. Existing model inventory/results were searched first; GLM-4.7-Flash and Devstral already have recorded failures and are not new candidates.
 
 ## Untested Nemotron4B lead
 
@@ -17,31 +17,31 @@ Both file sizes fit the owner's original roughly8GB-file target. Large-context V
 
 [NVIDIA's raw metadata](https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF?blobs=true) and [maintainer metadata](https://huggingface.co/api/models/ggml-org/Nemotron-3-Nano-4B-GGUF?blobs=true) provide the file sizes. The model card's BF16format is not an instruction to run BF16compute on Pascal; serving candidates here would use the GGUF route after actual runtime qualification.
 
-## Selected next qualification: Nemotron Nano9B v2 Q5
+## Nemotron Nano9B v2 Q5: short runtime passes
 
 [NVIDIA's model card](https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2) describes a Mamba2/Transformer hybrid intended for reasoning, coding and agents, with advertised128K context. This is a different family to the retained Qwen candidates, not a measured improvement here. Its model-specific thinking/template/tool serialization must be qualified rather than assuming Qwen request flags work.
 
 Pinned public quantizer artifact: [bartowski revision](https://huggingface.co/bartowski/nvidia_NVIDIA-Nemotron-Nano-9B-v2-GGUF/tree/b2daccafb3d123ea94653720a0db1f5db9c698ff), file `nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M.gguf`, **7,069,805,920 bytes**, SHA256 `09dae3403033e80a411f1f9b03c55712f9ea0c4a4302537027d293f3d9718b3d`. Revision/file/LFS digest were rechecked through the publisher API before download.
 
-The fast model filesystem has only approximately1GiB above the100GiB reserve, so this download goes to ignored `llm-training/artifacts/candidate-staging/` on the spacious HDD. The download completed in666.3seconds with exact published size and SHA256 verified, leaving814,806,564,864bytes free on that HDD. This is temporary staging, not a relocation of serving weights. The downloader checks the reserve continuously and verifies exact size and digest. No useful retained GGUFs are removed. Serving-path placement needs a separate storage plan before runtime qualification.
+The download completed in666.3seconds with exact published size and SHA256 verified. A full-precision conversion intermediate was then [archived with three matching hash passes](https://github.com/SickProdigy/llm-training/blob/main/reports/fullprecision-intermediate-archive.json), retaining the runtime Q6 and all23existing serving models. The candidate was copied from HDD staging into `models/`, independently hash-verified, and added as file24. The fast disk retained102.23GiB free; Docker/config retained106.23GiB.
 
-The retained b12723 backend binary contains the `nemotron_h` architecture identifier. This is only preliminary support evidence: model load, CUDA kernels on Pascal, actual cache/state memory at98k, structured tool/result/history and native Hermes behavior remain unqualified. No new GPU trial or production switch has started.
+The [native runtime receipt](../evaluations/2026-11-27-mimo-local-training/nemotron9b-q5-short-runtime.json) passes all57/57GPU layers at98,304loaded context, requestedq4KV and three short structured tool-call/result/history checks using the embedded template with native `/no_think`. Sampled peak GPU is7,790MiB, study RAM1,484,050,432bytes and swap0. All24models, owner files, profiles, staging and independent Hermes-Codex are preserved; production is restored and owned helpers removed. An initial copied snapshot-key error stopped before any service pause or model query; its evidence remains separate.
+
+This qualifies short native compatibility only. The prompts were261–356tokens: long-prompt accuracy/speed, reasoning-on behavior, the actual39-tool Hermes interface and issue/fork/commit/PR coding correctness remain untested. First-call wall time was not separately recorded. No production promotion or new training-base choice follows.
 
 ### Pre-load checks completed
 
-Reading only the downloaded GGUF metadata identifies `nemotron_h`,56blocks and the embedded model-specific chat template. Six Python Jinja checks pass: default thinking, the Qwen flag having no effect, `/no_think` closing the thinking prefix, tool definitions, assistant tool-call serialization and tool-result history. These are offline rendering checks, not native llama.cpp parsing or model outcomes. The backend common library contains the `<TOOLCALL>` delimiters; successful native parsing still needs measurement.
+Reading only the downloaded GGUF metadata identifies `nemotron_h`,56blocks and the embedded model-specific chat template. Six Python Jinja checks pass: default thinking, the Qwen flag having no effect, `/no_think` closing the thinking prefix, tool definitions, assistant tool-call serialization and tool-result history. These are offline rendering checks, not native llama.cpp parsing or model outcomes. The backend common library contains the `<TOOLCALL>` delimiters; The subsequent short native check above confirms this tool format parses on the retained backend.
 
 The file advertises1,048,576context in metadata while NVIDIA documents128K. This discrepancy does not authorize a larger-context claim or trial; retain the owner's measured98,304target until actual qualification.
-
-To recover fast-disk space, a separate bounded archive job is copying the original-source Qwen4B full-precision conversion intermediate to ignored HDD artifacts. It must compare source and destination hashes before removing only that intermediate's fast-disk copy. Keep a relocation receipt at the old path. The runtime Q6, adapter, source checkpoint and all23main serving GGUFs remain retained. This archive is not a new quantization or a change to any scored trial.
 
 ## Deprioritize30B for the current GPU-first target
 
 The [quantizer's files](https://huggingface.co/bartowski/nvidia_Nemotron-3-Nano-30B-A3B-GGUF/tree/1fc64d5b160654ec892df2708aa893b0e96e6491) are not the12–14GB one might guess from a30B/Q3label. At revision `1fc64d5b160654ec892df2708aa893b0e96e6491`, Q3_K_M is18,987,122,912bytes and even IQ2_XXS is18,010,755,296bytes. [Metadata](https://huggingface.co/api/models/bartowski/nvidia_Nemotron-3-Nano-30B-A3B-GGUF?blobs=true) therefore rules out treating those files as fully GPU-resident on a16GiB P100 before cache/compute overhead. A partly offloaded run could be a separate slow configuration, but it is not the next GPU-first download. This is a size-based selection decision, not a measured quality failure.
 
-## Next decisions after the active cohort
+## Next decisions
 
 1. All three frozen arms, independent grading, report review and restoration are complete. Preserve original results and use the separately qualified scoped MCP v2 bridge for future fixtures; two valid global issue searches were denied by the old fixture.
 2. Qwen4B's publisher non-thinking general preset failed the registered task; its separate thinking-coding preset remains untested. Do not infer that all publisher settings or all Qwen configurations have been rejected.
-3. If more candidates are still needed, inventory the available backend's Nemotron hybrid/template support, arrange storage while retaining the100GiB floors and useful models, then qualify the selected public9BQ5GGUF with short tool/result/history checks and measured large context before a fresh full workflow. No custom quantization or new training is needed for that first assessment.
+3. Short Nemotron compatibility now passes. Next qualify a genuinely long prompt and the actual native Hermes tool surface, then run a prospectively registered fresh coding/forge task using scoped MCP v2. Record practical timings, meaningful regressions, exact published bytes and truthful completion; do not promote from the synthetic result alone.
 4. Do not pick a new training base from model-card claims. Require independent agent evidence before spending more training effort; keep all14reserved benchmark families excluded.
