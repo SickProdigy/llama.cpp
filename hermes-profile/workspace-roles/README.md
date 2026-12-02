@@ -29,7 +29,22 @@ by another account remains an upstream/ancestry source, never the working
 account. A conflicting `upstream` remote, other forge host, malformed metadata,
 missing dependency or transport failure produces only an unavailable notice.
 Raw transport errors, credentials, user profile fields and repository prose are
-never injected. Existing mutation checks and allowlists remain authoritative.
+never injected.
+
+On the tested MCP server, `GITEA_TOOLS=list_my_repos,...` exposes `repo_read`
+with only the `list_my_repos` method. It does **not** enable `repo_read(method: get)`.
+Include the modern read-only `repo_read` tool in the allowlist when using this
+hook. In the isolated December2 check, replacing that legacy alias expands only
+that tool's read-method enum; the native tool count stays39 and no write method
+is added. The production allowlist remains unchanged. See the
+[server tool definitions](https://pkg.go.dev/gitea.com/gitea/gitea-mcp/operation/repo)
+and [native admission receipt](../../evaluations/2026-11-27-mimo-local-training/selected-context39-admission.json).
+
+The current registered native hook-collection check verifies actual Git and scoped
+MCP facts in both profiles, with zero model requests. It does not by itself
+qualify full CLI wire injection or model effectiveness; verify the exact initial
+request before any future scored run.
+ Existing mutation checks and allowlists remain authoritative.
 
 This is an optional experimental interface change. Unit checks and actual native
 transport/context admission are prerequisites; only fresh model trials can show
