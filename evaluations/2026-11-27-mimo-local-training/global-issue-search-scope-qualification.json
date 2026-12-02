@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-02",
+  "classification": "Future-only global issue-search scope correction; no retrospective model-score change",
+  "observed_historical_problem": "Advertised native search_issues requires query and offers optional owner; it has no repo argument. Frozen repository gate denied two native-valid MiMo searches.",
+  "old_live_or_historical_source_modified": false,
+  "unit_controls": {
+    "passed": true,
+    "count": 21,
+    "original_policy_regressions": 9,
+    "new_visibility_and_native_schema_controls": 12,
+    "command": "PYTHONDONTWRITEBYTECODE=1 /media/prodigy/Coding-Programming/Repos/llm-training/.venv/bin/python -m unittest discover -s evaluations/2026-11-27-mimo-local-training/probes -p test_scoped_native_mcp_policy*.py -v",
+    "initial_host_observation": "Host Python lacked jsonschema; all controls pass in existing qualified virtual environment without dependency changes"
+  },
+  "actual_native_read_transport": {
+    "passed": true,
+    "actual_Hermes_MCP_identity": "hermes-agent",
+    "actual_native_global_search_schema_has_no_repo_argument": true,
+    "query_only_search_forwarded_without_rewriting": true,
+    "no_owned_resource_search_prose_hidden": true,
+    "actual_owned_control_issue_identified_by_repository_and_number": true,
+    "other_owner_denied_before_forwarding": true,
+    "source_issue_was_preexisting_closed_operator_control": true,
+    "forge_mutations": 0,
+    "model_calls": 0,
+    "historical_or_live_bridge_changed": false
+  },
+  "future_source_sha256": {
+    "scoped_native_mcp_policy_v2.py": "cbe8566ffcd1c7b685a1bfe3ee2ea76dd422ddbbf9192c6986cc7660e23f2419",
+    "scoped_native_mcp_bridge_v2.py": "5d1e73ae73594f2d06861095b68e4fb3078f9fd44e189a2ac40796301cc2e96a",
+    "test_scoped_native_mcp_policy_v2.py": "a96196e09611ee0d14abb85a22c2eed49008113a7ec48e2e801fe950f4bf82b8",
+    "fixtures/gitea_search_issues_schema.json": "7b91e6d01ea9cb7b5515b39b2c7537035ff847ae461acbb3918856b441d4cc3e"
+  },
+  "model_calls": 0,
+  "forge_mutations": 0,
+  "quality_improvement_established": false,
+  "future_trial_still_requires_its_own_fixture_and_actor_admission": true
+}

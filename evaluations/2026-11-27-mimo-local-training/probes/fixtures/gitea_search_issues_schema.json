@@ -1,0 +1,45 @@
+{
+  "source": "Actual configured native Hermes MCP tools/list, December2; read-only control, no credentials or resource prose",
+  "schema": {
+    "properties": {
+      "labels": {
+        "description": "comma-separated",
+        "type": "string"
+      },
+      "owner": {
+        "description": "filter by owner",
+        "type": "string"
+      },
+      "page": {
+        "default": 1,
+        "type": "number"
+      },
+      "per_page": {
+        "default": 30,
+        "type": "number"
+      },
+      "query": {
+        "type": "string"
+      },
+      "state": {
+        "enum": [
+          "open",
+          "closed",
+          "all"
+        ],
+        "type": "string"
+      },
+      "type": {
+        "enum": [
+          "issues",
+          "pulls"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "type": "object"
+  }
+}

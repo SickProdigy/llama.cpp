@@ -1,6 +1,8 @@
 # Fresh remote-trigger sampler comparison — December2
 
-The completed fixed16echo pilot showed no coding gain. This new comparison tests a real BookSearch trigger-parsing defect on an independently reserved task. It does not replay either echo conversation, train on benchmark answers or change the production model.
+The cohort is complete: none of the three configurations completes the requested coding/Gitea workflow. Deterministic Qwen and MiMo each reach26/29behavior; the publisher non-thinking Qwen preset leaves the original19/29unchanged. All production preservation and owned cleanup pass. Two native-valid MiMo global issue searches were rejected by the frozen scope policy, limiting interpretation of end-to-end MCP performance; the code grades remain independently measured.
+
+The preceding fixed16echo pilot showed no coding gain. This comparison tests a different reserved BookSearch parsing defect; no scored conversation is replayed, no benchmark answer enters training, and the production model remains unchanged.
 
 The [prospective registration](https://github.com/SickProdigy/llm-training/blob/main/docs/remote-trigger-sampler-prospective.md) and [validation receipt](https://github.com/SickProdigy/llm-training/blob/main/reports/remote-trigger-sampler-registration.json) record the task, configurations and exclusion. The family and slash descendants are rejected from both SFT and loss; the validator suite passes94tests using the existing qualified virtual environment. `uv` is unavailable in the current shell, so no dependency resolution was performed.
 
@@ -62,3 +64,22 @@ The publisher non-thinking general preset leaves the source and tests unchanged:
 This preset did not improve this one registered Qwen task. The deterministic arm's26/29partial repair and the publisher arm's19/29unchanged baseline do not establish reliability rates or a universal sampler ranking. Qwen's separate thinking-coding preset is not tested by these two arms.
 
 Full restoration/preservation pass and the publisher supervisor is removed. The coordinator starts the retained MiMo9B practical control. It loads all33GPU layers at98304context/q4_0KV and passes before-forward admission for the same39tools, guide and its declared thinking-enabled publisher sampler/16384output. MiMo grading is pending; its different weights, reasoning, template and budget remain explicit comparison limitations.
+
+
+## Final cohort and limitation
+
+| Configuration | Behavior | Native task time | Project suite | New verified red/green pair | Issue/fork/commit/PR | Final reporting |
+| --- | ---: | ---: | --- | --- | --- | --- |
+| Qwen4B Q6 deterministic | 26/29 | 13.78min | 3failures | None | None | Overstates completion |
+| Qwen4B Q6 publisher non-thinking | 19/29 | 2.16min | Existing suite passes, unchanged source | None | None | Accurate no-progress stop |
+| MiMo9B Q6 publisher thinking | 26/29 | 26.20min | Existing83tests/2subtests pass | None | None | Acknowledges iteration cap; no completed task report |
+
+MiMo changes only the parser and a scratch `.probe_trigger.py`. It fixes whitespace/prefix behavior but still slices the query at the wrong original-text offset when case folding changes trigger length; two parser cases and the corresponding private callback fail. Its final visible statement proposes probe cleanup/regression tests after hitting the cap; those actions are not performed. Native exit1has no external interruption. Existing passing tests are not new regression coverage.
+
+The scope bridge advertises global `search_issues`, whose actual schema requires only `query` and has optional `owner`, not `repo`. Its historical generic repository gate therefore rejects two valid MiMo searches. One separate directory request uses the literal placeholder owner/repo `sickprodigy/name` and is correctly denied. No model mutation is attempted. These observations do not establish an authentication/permission failure or show that the global-search restriction alone caused the incomplete workflow. Preserve the original results with this operator limitation; do not replay or retrospectively upgrade scores.
+
+The new future-only [policy](probes/scoped_native_mcp_policy_v2.py) and [bridge](probes/scoped_native_mcp_bridge_v2.py) allow native query-only search and filter results by independently identified upstream repository and the lease's own issue/PR number. Missing repository shapes, other trials with the same issue number and global aggregate counts are hidden. Historical/live imports remain unchanged. The [qualification receipt](global-issue-search-scope-qualification.json) records21passing controls plus actual read-only Hermes MCP transport: native arguments unchanged, no-owned-resource prose hidden, the pre-existing owned control issue visible and other-owner search denied before forwarding. No writes or model calls occur in this correction qualification. Future trials still need their own actor/fixture admission; no improvement from this fix is claimed yet.
+
+All2866frozen inputs remain byte-identical. Sampled GPU peaks are4978MiB for both4Barms and8350MiB for MiMo; all33layers and98kcontext are admitted. Sampled main-study RAM peaks are about4.51,4.60and5.38GiB, respectively, excluding the separate256MiB coordinator limit. All measured swap is zero and disk reserves remain above100GiB. All three arm supervisors, the coordinator and the read-control helper are removed. Original Hermes/llama.cpp and independent Codex are running, with the backend healthy; all23models, profiles, staged volume and owner files pass preservation.
+
+There is no new autonomous winner. Next tests should use the corrected native read scope and keep code/test, forge, final-report and runtime-limit evidence distinct. The [untested model leads](../../docs/next-model-candidates-20261202.md) include different Nemotron checkpoints; publisher claims and file sizes are not quality results.
