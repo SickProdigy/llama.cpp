@@ -51,3 +51,5 @@ transport/context admission are prerequisites; only fresh model trials can show
 whether it improves completion. It is not deployed to the owner default.
 
 Run `PYTHONDONTWRITEBYTECODE=1 python3 hermes-profile/test_workspace_roles.py`.
+
+The separate [full native CLI wire check](../../evaluations/2026-11-27-mimo-local-training/selected-context39-cli-wire.json) now passes both configured profiles: one actual CLI request each, streamed static mock responses, exact typed task, verified Git/forge facts,39schemas and declared sampler/caps. No model inference or forge mutation occurs. This closes serialization/injection compatibility only; it does not establish useful model choices or code correctness.
