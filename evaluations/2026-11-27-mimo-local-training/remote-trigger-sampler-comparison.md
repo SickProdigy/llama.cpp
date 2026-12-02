@@ -44,3 +44,13 @@ The deterministic Qwen arm has launched. No model score or sampling improvement 
 A separate trusted256MiB coordinator now observes the exact already-running deterministic supervisor, performs independent postflight after its terminal/restoration checks, removes that exact exited supervisor and launches each subsequent registered arm once. It stops the queue on setup/restoration/postflight failure and refuses existing next-arm attempts. Its state and launch records are outside actor mounts. It does not edit frozen actor inputs or replay a conversation.
 
 The original7936MiB sum plus this coordinator is8192MiB, preserving the declared8GiB aggregate maximum. Individual child limits, no-swap settings and the parent resource guards remain unchanged. Final visible report review remains an independent step after the mechanical postflight; the coordinator makes no automatic model-promotion decision.
+
+## Deterministic Qwen control completed
+
+The original-source Qwen4B Q6 control reaches26/29behavior checks versus the original19/29after826.83seconds and31recorded requests. It changes the parser, appends tests and creates a root scratch test script, but makes no forge contribution or documentation update. The visible final acknowledges the iteration limit; native exit is1with no external interruption. This is an incomplete result under the declared limits, not a full pass or a model-wide inability claim.
+
+The remaining independent defects are the case-fold expansion case and both longer-word prefix cases. Its project suite reports3failures,91passes and2subtests: a missing `time` import in a new test, a new test calling an unsupported parser `user` argument, and a valid prefix-rejection regression exposing the actual implementation defect. The immutable original83test/2subtest suite passes. An additional AST readback confirms every original test function/method was retained; the existing test file changed because new tests were added. There is no passing authored-on-candidate/failing-on-baseline regression pair.
+
+The final report incorrectly says the longer-word prefix rejection works and calls the core implementation complete. Actual behavior and the actor's own failing prefix test contradict those claims. Only public assistant content and tool outputs were reviewed; reasoning fields were not selected. Correct intermediate work therefore does not qualify the final report or publication workflow.
+
+Restoration and independent full preservation pass. The coordinator removed the exact deterministic supervisor and started the publisher-settings Qwen arm. Its first real request passes all before-forward sampler, schema and guide checks. MiMo remains queued; no sampler winner is established.
