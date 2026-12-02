@@ -1,6 +1,6 @@
 # Candidate follow-up — December2
 
-The registered remote-trigger cohort is complete without a full workflow pass. Candidate research is separate from those frozen results. A pinned 9B Q5 candidate is now downloading to ignored HDD staging; no serving model or production setting has changed. Existing model inventory/results were searched first; GLM-4.7-Flash and Devstral already have recorded failures and are not new candidates.
+The registered remote-trigger cohort is complete without a full workflow pass. Candidate research is separate from those frozen results. A pinned 9B Q5 candidate has completed download to ignored HDD staging; no serving model or production setting has changed. Existing model inventory/results were searched first; GLM-4.7-Flash and Devstral already have recorded failures and are not new candidates.
 
 ## Untested Nemotron4B lead
 
@@ -23,7 +23,7 @@ Both file sizes fit the owner's original roughly8GB-file target. Large-context V
 
 Pinned public quantizer artifact: [bartowski revision](https://huggingface.co/bartowski/nvidia_NVIDIA-Nemotron-Nano-9B-v2-GGUF/tree/b2daccafb3d123ea94653720a0db1f5db9c698ff), file `nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M.gguf`, **7,069,805,920 bytes**, SHA256 `09dae3403033e80a411f1f9b03c55712f9ea0c4a4302537027d293f3d9718b3d`. Revision/file/LFS digest were rechecked through the publisher API before download.
 
-The fast model filesystem has only approximately1GiB above the100GiB reserve, so this download goes to ignored `llm-training/artifacts/candidate-staging/` on the spacious HDD. This is temporary staging, not a relocation of serving weights. The downloader checks the reserve continuously and verifies exact size and digest. No useful retained GGUFs are removed. Serving-path placement needs a separate storage plan before runtime qualification.
+The fast model filesystem has only approximately1GiB above the100GiB reserve, so this download goes to ignored `llm-training/artifacts/candidate-staging/` on the spacious HDD. The download completed in666.3seconds with exact published size and SHA256 verified, leaving814,806,564,864bytes free on that HDD. This is temporary staging, not a relocation of serving weights. The downloader checks the reserve continuously and verifies exact size and digest. No useful retained GGUFs are removed. Serving-path placement needs a separate storage plan before runtime qualification.
 
 The retained b12723 backend binary contains the `nemotron_h` architecture identifier. This is only preliminary support evidence: model load, CUDA kernels on Pascal, actual cache/state memory at98k, structured tool/result/history and native Hermes behavior remain unqualified. No new GPU trial or production switch has started.
 
