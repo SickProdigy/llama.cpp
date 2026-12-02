@@ -1,0 +1,22 @@
+{
+  "classification": "Prospective native main/aux thinking keyword adapter qualification; no real Hermes/MCP workflow",
+  "candidate_sha256": "3c2e87cd1287c2aadf21cdf1e2045866d11f782e5431359c86183250dd6dbde5",
+  "deadline_seconds": 1200,
+  "prospective_checks": [
+    "default/true native rendering unchanged",
+    "false native rendering closes thinking",
+    "false matches native no_think rendering",
+    "explicit think directive retains priority",
+    "auxiliary no-tools false prefix",
+    "3short structured tool/history model calls using keyword only",
+    "one no-tools summary code generation"
+  ],
+  "native_thinking_mode": "client keyword false; no prompt directive for inference",
+  "source_template_sha256": "b7a3a520a4bc1beae6a25d615f9215580df8eea926f488256c2bef74039433c0",
+  "context": 98304,
+  "preserve_models": 24,
+  "minimum_storage_reserve_GiB": 100,
+  "no_real_MCP_executions": true,
+  "no_coding_quality_claim": true,
+  "production_restoration_required": true
+}
