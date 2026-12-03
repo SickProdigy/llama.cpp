@@ -134,3 +134,23 @@ independent repeat contract still failed, and no regression was added.
 Bridge state recorded no issue, published branch, commit or PR. Operator
 readback found no issue or PR. An earlier interrupted launch ended before
 actor execution, and its owned containers were removed before this trial.
+
+## gpt-oss 20B MXFP4
+
+gpt-oss took 196 seconds with 30 tool calls and CLI exit 1. At 98,304
+context it used 12,220 MiB GPU at readiness and 12,260 MiB at exit.
+It opened upstream issue #1 through Gitea MCP, applied a local fix, ran
+two passing candidate tests, and committed locally. It replaced the
+original distinct-destinations test with its new repeat test. Independent
+runs of the unmodified original suite and repeat contract passed against
+the fix. The new test failed against the original implementation.
+
+The model tried to push directly to upstream and then attempted a PR
+without creating or publishing a fork branch. The bridge denied the PR
+and operator readback found none. The fixture issue was closed.
+
+The backend logged two unparsed Harmony tool outputs during the longer
+trial, naming `functions.read_file` and `functions.terminal` as channels.
+Subsequent calls still executed, including the local commit. The earlier
+basic tool/history pass remains valid, and these logs show malformed
+outputs can still occur during a longer Hermes workflow.
