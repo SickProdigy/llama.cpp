@@ -21,7 +21,7 @@ The [workspace-publisher report](../evaluations/2026-12-03-hermes-models/workspa
 
 OpenHands LM7B remains a lower-priority research comparison, not a newly queued download. DeepSeek remains of interest, but an exact supported checkpoint and fit plan must be identified before opening a model-testing issue. The old unsupported-architecture file is not evidence against every DeepSeek model. Other families can enter when new evidence justifies a specific test.
 
-The [matched coding trials](../evaluations/2026-12-03-hermes-models/matched-coding.md) produced zero qualifying PRs in five sessions. Keep VibeForged as the local Book Search control. Before admitting newer candidates to the same full workflow, address the empty-PR case in configured Gitea issue #10.
+The [matched coding trials](../evaluations/2026-12-03-hermes-models/matched-coding.md) produced zero qualifying PRs in five sessions. Keep VibeForged as the local Book Search control. Configured Gitea issue #10 is closed. With the [verified handoff](../evaluations/2026-12-03-hermes-models/verified-pr-handoff.md), Qwen passed the room-settings workflow and VibeForged published a real fix with an unrelated catalog regression. The [64K trial](../evaluations/2026-12-03-hermes-models/repeatability-64k.md) measures repeatability.
 
 ## Newer checkpoints for long-context use
 

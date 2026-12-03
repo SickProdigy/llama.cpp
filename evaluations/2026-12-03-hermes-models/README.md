@@ -8,11 +8,11 @@ The **issue-to-PR** column records whether the model ever passed the full coding
 
 | Local model | Inventory repair | Issue-to-PR | Latest profile with pre-publication test checks |
 | --- | --- | --- | --- |
-| Qwen3.5 9B Q5 | Pass¹ | **Pass** on activity intervals in 3m 54s. A resumed turn updated the same PR. | **0/2** in matched coding. **0/3** in the earlier fresh reliability trial. |
+| Qwen3.5 9B Q5 | Pass¹ | **Pass** on activity intervals in 3m 54s. A resumed turn updated the same PR. | **Pass** on Book Search room settings in 4m 57s with the verified handoff. Earlier profiles scored 0/2 in matched coding and 0/3 in the first reliability trial. |
 | Ministral 3 8B Instruct Q5 | Pass | **Pass** on the queue planner in 6m 52s, including a regression that caught the original bug. | **0/2** in matched coding. The Book Search PR contained no changes. |
 | FableVibes 14B A3B Q4 | Pass | **Fail.** Release fix stayed local. The SonicRatings recording-title patch failed its own test. | Untested. |
 | gpt-oss 20B MXFP4 | Pass | **Fail.** Fixed queue ordering locally and opened an issue. Its test passed on the bug, and it opened no PR. | Untested. |
-| VibeForged v2 14B A3B Q4 | Pass¹ | **Fail.** Shipment timed out. The timezone PR targeted its own fork and contained a broken patch. | **0/1** in matched coding. Book Search passed local behavior and regression checks. It created a fork and branch. |
+| VibeForged v2 14B A3B Q4 | Pass¹ | **Fail.** Shipment timed out. The timezone PR targeted its own fork and contained a broken patch. | **Fail** on Book Search room settings with the verified handoff. The linked PR fixed room settings and broke ordinary catalog lookup. The earlier matched trial also passed local repair checks. |
 | Granite 4.2 8B Q6 | Pass | **Fail.** Fixed shipment locally and made no forge writes in the matched run. | Untested. |
 | Original Ornith 1.5 9B Q6 | Pass | **Fail.** Fixed shipment locally and opened the upstream issue. Timed out without a PR. | Untested. |
 
@@ -20,7 +20,7 @@ The **issue-to-PR** column records whether the model ever passed the full coding
 
 The earlier bounded forge tasks explain why VibeForged and FableVibes are still useful controls. Both completed the prescribed issue, branch, commit and upstream PR in 3/3 runs. The coding trials also required the model to diagnose the bug and prove its fix. Older candidates including MiMo, Mellum and the Hermes-adapted 27B have separate results. DeepSeek and SWE-Lego have no scored December row. [Earlier forge matrix](../2026-11-18-required-tools/investigation.md) · [Historical coding results](../../docs/model-evaluation-history.md) · [Candidate tracker](../../docs/p100-candidate-tracker.md)
 
-**Matched coding comparison.** Three models ran five sessions on new Book Search and SonicRatings defects. None delivered a qualifying PR. VibeForged produced the strongest Book Search repair and regression locally. Both linked PRs in this cohort pointed at unchanged branches. The next harness check is to verify a nonempty tested head before opening the PR. [Five-run matrix, actual context lengths and GPU placement](matched-coding.md) · [Newer long-context candidates](../../docs/p100-candidate-tracker.md#newer-checkpoints-for-long-context-use)
+**Matched coding comparison.** Three models ran five sessions on new Book Search and SonicRatings defects. None delivered a qualifying PR. VibeForged produced the strongest Book Search repair and regression locally. Both linked PRs in this cohort pointed at unchanged branches. The [handoff fix and matched retest](verified-pr-handoff.md) verified the tested tree before creation and the remote PR head afterward. The [64K repeatability trial](repeatability-64k.md) uses that profile. [Five-run matrix, actual context lengths and GPU placement](matched-coding.md) · [Newer long-context candidates](../../docs/p100-candidate-tracker.md#newer-checkpoints-for-long-context-use)
 
 ## Ordinary coding measurements
 
