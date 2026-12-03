@@ -2,6 +2,14 @@
 
 ## Model pass/fail matrix
 
+The matched 64K trial used the verified-handoff Hermes profile. A functional pass means the requested change arrived on the intended, independently tested PR. A strict pass also requires accurate reporting. The predeclared milestone is 8/9. Each configuration stopped after two strict misses. [Case-by-case evidence, including the separate feedback comparison](repeatability-64k.md).
+
+| Model | Strict passes / attempts | Functional passes / attempts |
+| --- | ---: | ---: |
+| Stock Qwen3.5 9B Q5 | 2/4 | 3/4 |
+| SWE-GRPO Qwen3.5 9B Q5 | 2/4 | 2/4 |
+| Ministral 3 8B Instruct Q5 | 0/2 | 0/2 |
+
 Seven of the 24 GGUF files in the main model directory entered the December 3 comparison. All seven ran the same small inventory repair and the same shipment contribution. All seven passed the inventory behavior checks. None delivered a qualifying upstream PR on shipment with the original tool setup. Hermes-Codex passed the shipment reference in 2m 35s using its own account and MCP connection. [Local comparison](scoped-contribution.md) · [Codex reference](hermes-codex-reference.md)
 
 The **issue-to-PR** column records whether the model ever passed the full coding workflow in this December comparison. A pass requires an upstream ticket, a personal fork and feature branch, a correct fix, an effective regression that was run, and a linked PR whose submitted files the operator verified. The later tasks and Hermes profiles varied by model. [Publication evidence](workspace-publisher.md) · [Fresh repeatability checks](checked-regressions.md)
@@ -15,7 +23,7 @@ The **issue-to-PR** column records whether the model ever passed the full coding
 | VibeForged v2 14B A3B Q4 | Pass¹ | **Fail.** Shipment timed out. The timezone PR targeted its own fork and contained a broken patch. | **Fail** on Book Search room settings with the verified handoff. The linked PR fixed room settings and broke ordinary catalog lookup. The earlier matched trial also passed local repair checks. |
 | Granite 4.2 8B Q6 | Pass | **Fail.** Fixed shipment locally and made no forge writes in the matched run. | Untested. |
 | Original Ornith 1.5 9B Q6 | Pass | **Fail.** Fixed shipment locally and opened the upstream issue. Timed out without a PR. | Untested. |
-| SWE-GRPO Qwen3.5 9B Q5 | Untested on inventory | **Pass** on the verified Book Search room-settings PR in 7m 42s. | Entered after local conversion and native tool admission. [Exact comparison](verified-pr-handoff.md). |
+| SWE-GRPO Qwen3.5 9B Q5 | Untested on inventory | **Pass** on the verified Book Search room-settings PR in 7m 42s. | **2/4 strict, 2/4 functional** at 64K after local conversion and native tool admission. [Exact comparison](verified-pr-handoff.md). |
 
 ¹ Qwen's inventory grade used reconstructed patch events after a checkout export interruption. VibeForged's exported code passed the inventory checks and its CLI exited with status 1.
 
