@@ -25,7 +25,7 @@ OpenHands LM7B remains a lower-priority research comparison, not a newly queued 
 - **Local counterevidence:** our [November19 investigation](../evaluations/2026-11-19-public-models/investigation.md) measured retained uncensored Ornith Q5, Ministral8B and GPT-OSS under focused tools. Successful small forge operations coexisted with grounding failures or native-tool failures. These results outrank generic recommendations for those exact configurations, but do not evaluate original Ornith Q6 or an alternate client.
 - **Specialist training evidence:** [SWE-Lego](https://github.com/LegoX/SWE-Lego) supplies a coding-agent SFT/evaluation recipe and reported 8B results. This is a reproducibility lead, not independent P100 verification. Its project/environment and quantization differences remain admission work.
 
-No source checked demonstrates our full editor/Gitea workflow on the same P100 with the same context and artifact. Popularity, parameter count, synthetic tool syntax and one successful demo cannot settle the choice.
+No source checked demonstrates our full agent-harness/Gitea workflow on the same P100 with the same context and artifact. Popularity, parameter count, synthetic tool syntax and one successful demo cannot settle the choice.
 
 ## Hardware interpretation
 
