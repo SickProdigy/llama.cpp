@@ -19,3 +19,12 @@ The shipment baseline tree is `8f5d8aea5f0965c68497efe326092ad586ec120d`. Its tw
 The first disposable upstream is private Gitea repository ID 34438. Its seeded main commit is `99e20b3d8837181917752c00e0ecf3dba8f3ddd4`. Both tracked source blobs matched the local fixture. Gitea returned empty issue and pull request lists and a fork count of zero. The actor identity has read access and lacks upstream push and administration permissions. The separate live write control and the Hermes tool route remain to be exercised.
 
 The separate private Gitea write control used upstream ID 34439 and personal fork ID 34440. The Hermes test identity opened issue #1, created the fork and a feature branch, published a harmless text commit, and opened upstream PR #2. Operator readback verified that the unmerged PR targeted main and pointed to the exact feature commit. The control issue and PR were closed after verification. This was a direct Gitea permission check. The scoped Hermes MCP transport still needs a live check.
+
+The scoped MCP bridge accepted a live issue, feature branch, file commit and
+upstream PR on the existing disposable control fork. The operator read back
+control PR #5 as unmerged, with base `main`, head
+`shipment-bridge-1796299114`, and commit
+`e83afd2d090f49e95c3d63106f53aebbfdced101`. Control issue #4 and PR #5 were
+closed after readback. Fork creation was exercised in the preceding direct
+permission control. The model-scored upstream remained untouched by these
+controls.
