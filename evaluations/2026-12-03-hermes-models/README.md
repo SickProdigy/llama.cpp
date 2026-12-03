@@ -1,6 +1,6 @@
 # P100 Hermes comparison
 
-For coding through Gitea, start with the [Qwen and Ministral PR results](workspace-publisher.md#issue-linked-focused-tools) and the [working Qwen configuration](../../hermes-profile/issue-contributions.md). Both models delivered a tested fix from a personal fork. Qwen also updated the same PR from a resumed session. Larger projects exposed missed tests and incorrect behavior. The tables below retain the earlier configurations for comparison.
+For coding through Gitea, start with the [Qwen and Ministral PR results](workspace-publisher.md#issue-linked-focused-tools) and the [working Qwen configuration](../../hermes-profile/issue-contributions.md). Both models delivered a tested fix from a personal fork. Qwen also updated the same PR from a resumed session. The [three fresh checked-profile trials](checked-regressions.md) produced two linked PRs and no strict complete pass. The tables below retain the earlier configurations for comparison.
 
 The ordinary inventory task uses a fresh identical baseline for each model. GPU figures are readiness samples at a 98,304-token slot. Elapsed times are measured around the CLI except where noted.
 
