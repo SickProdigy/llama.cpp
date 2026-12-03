@@ -38,4 +38,6 @@ Choose a useful, sufficiently documented starting checkpoint from measured offic
 
 ## Granite SSD smoke test
 
-The pinned b12723 test backend loaded the verified SSD artifact with CPU-only inference, a requested 2,048-token context, Jinja and thinking disabled for the request. Its first synthetic response returned a structured `read_fixture` call with arguments `{"name":"alpha"}` and finish reason `tool_calls`. The request used 279 prompt tokens and 30 completion tokens. This checks the initial parser path. Tool-result history, P100 fit and the Hermes coding workflow remain pending.
+The pinned b12723 test backend loaded the verified SSD artifact with CPU-only inference, a requested 2,048-token context, Jinja and thinking disabled for the request. Its first synthetic response returned a structured `read_fixture` call with arguments `{"name":"alpha"}` and finish reason `tool_calls`. The request used 279 prompt tokens and 30 completion tokens. This checks the initial parser path. P100 fit and the Hermes coding workflow remain pending.
+
+A separate CPU run sent the structured call back in assistant history with a synthetic tool result. Granite returned the exact result code `TULIP-7948` and emitted no repeat call. Both requests used a 2,048-token context, Jinja, temperature zero, thinking disabled and a 128-token output cap. The isolated test container exited after the checks.
