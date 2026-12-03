@@ -14,6 +14,30 @@ class Focused(unittest.TestCase):
  def call(self,op,**args):return self.b.invoke(op,args)
  def pr(self,**override):
   args={'upstream_owner':'sickprodigy','upstream_repo':'nicotineplus-plugins','fork_owner':'hermes-agent','fork_repo':FORK,'head_branch':'feature','base_branch':'main','title':'Fix docs','body':'Refs #10'};args.update(override);return self.call('create_pull_request',**args)
+ def test_linked_pr_checks_existing_issue_and_preserves_body(self):
+  def transport(name, args):
+   if name.endswith('issue_read'):
+    self.assertEqual(args, {'method':'get','owner':'sickprodigy','repo':'nicotineplus-plugins','issue_number':10})
+    return {'number':10, 'pull_request':None}
+   return self.native(name, args)
+  self.b=m.Bridge(transport,[UP],require_linked_issue=True)
+  self.assertIn('issue_number',m.schemas(True)['gitea_create_pull_request']['parameters']['required'])
+  self.assertIn('error',self.pr())
+  self.assertEqual(self.pr(issue_number=10)['number'],11)
+  body=self.native.calls[-1][1]['body']
+  self.assertTrue(body.startswith('Refs #10\n\n'))
+  self.assertIn('https://gitea.rcs1.top/'+UP+'/issues/10',body)
+  self.pr(issue_number=10,body=body)
+  self.assertEqual(self.native.calls[-1][1]['body'],body)
+
+ def test_linked_pr_rejects_invalid_issue_before_writing(self):
+  for row in [{'number':11}, {'number':10,'pull_request':{}}, {'number':10,'is_pull':True}, {'error':'Not found'}]:
+   with self.subTest(row=row):
+    def transport(name,args):
+     return row if name.endswith('issue_read') else self.native(name,args)
+    self.b=m.Bridge(transport,[UP],require_linked_issue=True)
+    self.assertIn('error',self.pr(issue_number=10))
+    self.assertFalse(any(n=='pull_request_write' for n,a in self.native.calls))
  def test_create_fields_are_required(self):
   s=m.schemas()
   for op in ['create_issue','fork_repository','create_branch','edit_file','create_pull_request']:

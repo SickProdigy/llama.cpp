@@ -119,3 +119,10 @@ local edits/tests plus `gitea_commit_workspace`. This reproduces the evaluated
 workspace-only surface without a private source patch. The default remains
 false for profiles that use remote file edits. Remaining schemas and policies
 are unchanged; qualify the actual registered tool surface after configuration.
+
+For a selected project where contributions must link a tracked issue, set
+`require_linked_issue: true` in this plugin's settings (v0.1.9). The PR
+creation tool then requires the upstream issue number, reads that issue
+through the configured MCP account, and adds its public link to the PR body.
+An existing closing instruction in the supplied description is preserved.
+Set `public_url` to the owner-facing forge origin.

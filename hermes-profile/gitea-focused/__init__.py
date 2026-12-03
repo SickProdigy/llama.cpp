@@ -29,9 +29,17 @@ SPECS = {
  'create_pull_request': ('Open a PR in UPSTREAM from an existing branch in the authenticated account\'s verified fork. Pass owner/repo/branch separately; the MCP head reference is constructed for you. Leave the PR open.', {'upstream_owner':'string','upstream_repo':'string','fork_owner':'string','fork_repo':'string','head_branch':'string','base_branch':'string','title':'string','body':'string'}, {}),
 }
 
-def schemas():
+def operation_spec(operation, require_linked_issue):
+ description, required, optional = SPECS[operation]
+ if operation == 'create_pull_request' and require_linked_issue:
+  description += ' Supply the existing upstream issue number. Its verified link is included in the PR body.'
+  required = {**required, 'issue_number': 'integer'}
+ return description, required, optional
+
+def schemas(require_linked_issue=False):
  result={}
- for operation,(description,required,optional) in SPECS.items():
+ for operation in SPECS:
+  description,required,optional=operation_spec(operation,require_linked_issue)
   props={}
   for key,typ in {**required,**optional}.items():
    props[key]={'type':typ}
@@ -56,13 +64,26 @@ def decode(value):
  raise MCPFailure('Unexpected nested MCP response')
 
 class Bridge:
- def __init__(self,transport,allowed_upstream_repositories,public_url='https://gitea.rcs1.top',explicit_reference_numbers=False):
+ def __init__(self,transport,allowed_upstream_repositories,public_url='https://gitea.rcs1.top',explicit_reference_numbers=False, require_linked_issue=False):
   self.transport=transport
   self.allowed=frozenset(allowed_upstream_repositories)
   self.public_url=public_url.rstrip('/')
   if not self.public_url.startswith(('https://','http://')):raise ValueError('public_url must be an HTTP(S) origin')
   if type(explicit_reference_numbers) is not bool:raise ValueError('explicit_reference_numbers must be a boolean')
   self.explicit_reference_numbers=explicit_reference_numbers
+  if type(require_linked_issue) is not bool:
+   raise ValueError('require_linked_issue must be a boolean')
+  self.require_linked_issue = require_linked_issue
+ def linked_pr_body(self, args):
+  body = args['body']
+  if not self.require_linked_issue:
+   return body
+  owner, repo, number = args['upstream_owner'], args['upstream_repo'], args['issue_number']
+  issue = self.native('issue_read', {'method':'get', 'owner':owner, 'repo':repo, 'issue_number':number})
+  if not isinstance(issue, dict) or type(issue.get('number')) is not int or issue['number'] != number or issue.get('is_pull') or issue.get('pull_request') is not None:
+   raise ValueError('Expected an issue in the selected upstream repository')
+  footer = f'Related issue [{owner}/{repo}#{number}]({self.public_url}/{owner}/{repo}/issues/{number})'
+  return body if body.rstrip().endswith(footer) else body.rstrip() + '\n\n' + footer
  def handle(self,operation,args):
   # Hermes tool handlers require a serialized result, not a bare dict.
   return json.dumps(self.invoke(operation,args),ensure_ascii=False)
@@ -118,7 +139,7 @@ class Bridge:
   return row(value)
  def invoke(self,operation,args):
   try:
-   required=SPECS[operation][1];optional=SPECS[operation][2]
+   _,required,optional=operation_spec(operation,self.require_linked_issue)
    missing=[k for k in required if k not in args]
    if missing:raise ValueError('Required arguments missing: '+', '.join(missing))
    extra=set(args)-set(required)-set(optional)
@@ -181,7 +202,7 @@ class Bridge:
     self.upstream(a['upstream_owner'],a['upstream_repo']);_,parent=self.fork(a['fork_owner'],a['fork_repo'],a['head_branch'])
     if parent!=a['upstream_owner']+'/'+a['upstream_repo']:raise ValueError('PR upstream does not match this fork\'s parent')
     self.native('get_repository_tree',{'owner':a['fork_owner'],'repo':a['fork_repo'],'tree_sha':self.tree_ref(a['fork_owner'],a['fork_repo'],a['head_branch'],True),'recursive':False,'per_page':1})
-    value=self.native('pull_request_write',{'method':'create','owner':a['upstream_owner'],'repo':a['upstream_repo'],'head':a['fork_owner']+':'+a['head_branch'],'base':a['base_branch'],'title':a['title'],'body':a['body']})
+    value=self.native('pull_request_write',{'method':'create','owner':a['upstream_owner'],'repo':a['upstream_repo'],'head':a['fork_owner']+':'+a['head_branch'],'base':a['base_branch'],'title':a['title'],'body':self.linked_pr_body(a)})
    else:raise ValueError('Unknown operation')
    return self.urls(self.reference_numbers(operation,value))
   except (ValueError,MCPFailure) as e:return {'error':str(e)}
@@ -198,7 +219,7 @@ def register(ctx):
  workspace_only=ctx.get_config('workspace_publication_only',False)
  if type(workspace_only) is not bool:raise ValueError('workspace_publication_only must be a boolean')
  ctx.register_hook('pre_tool_call',block_direct_native)
- bridge=Bridge(registry.dispatch,ctx.get_config('allowed_upstream_repositories',[]),ctx.get_config('public_url','https://gitea.rcs1.top'),explicit_reference_numbers=ctx.get_config('explicit_reference_numbers',False))
- for name,schema in schemas().items():
+ bridge=Bridge(registry.dispatch,ctx.get_config('allowed_upstream_repositories',[]),ctx.get_config('public_url','https://gitea.rcs1.top'),explicit_reference_numbers=ctx.get_config('explicit_reference_numbers',False),require_linked_issue=ctx.get_config('require_linked_issue',False))
+ for name,schema in schemas(bridge.require_linked_issue).items():
   if workspace_only and name=='gitea_edit_file':continue
   ctx.register_tool(name=name,toolset=TOOLSET,schema=schema,handler=partial(bridge.handle,name[len('gitea_'):]))
