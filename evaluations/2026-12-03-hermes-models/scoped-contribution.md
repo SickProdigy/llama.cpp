@@ -154,3 +154,16 @@ trial, naming `functions.read_file` and `functions.terminal` as channels.
 Subsequent calls still executed, including the local commit. The earlier
 basic tool/history pass remains valid, and these logs show malformed
 outputs can still occur during a longer Hermes workflow.
+
+## Original Ornith 1.5 9B Q6
+
+Ornith reached the 720-second limit after 28 tool calls. At 98,304 context
+the backend used 7,966 MiB at readiness and 8,090 MiB at exit. Ornith
+opened upstream issue #1, repaired both files and ran the suite. The
+exported patch passed all candidate tests, the independent contract and
+both originals. The duplicate test failed against the original report.
+
+Ornith attempted feature branch and file writes through MCP, targeting
+the upstream owner instead of its personal fork. The bridge denied the
+requests and recorded no published branch or commit. Operator readback
+found no PR. The fixture issue was closed after verification.
