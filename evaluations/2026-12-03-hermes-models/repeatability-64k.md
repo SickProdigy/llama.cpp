@@ -26,5 +26,9 @@ A functional pass requires the requested behavior on the upstream PR, meaningful
 | --- | --- | --- | --- | ---: | --- |
 | Stock Qwen 9B Q5 | Queue size | Pass | Pass | 3m 46s | Recovered after asking for a branch before forking. The linked two-file PR passed the original and six independent cases. Two regression tests failed on the old code. The final five-test count matched discovery. |
 | Stock Qwen 9B Q5 | Catalog labels and follow-up | Pass | Fail | 5m 55s + 3m 46s | The same session advanced the same PR. Both cloned revisions passed their behavior checks, and the follow-up tests failed against the first revision. The final report claimed 20 new tests. The diff added 11 distinct test methods, which ran twice through inheritance, bringing the original two executions to 24. |
+| Stock Qwen 9B Q5 | Zero-minute age and retry | Pass | Pass | 3m 57s | After the first publication request returned a temporary error, Qwen retried, published its tested fix, and reported the correct three-test total and feature SHA. |
+| Stock Qwen 9B Q5 | Empty welcome banner | Fail | Fail | 17m 37s | Qwen treated an empty string as an instruction to return the fallback. The verifier rejected tests that passed on the old code. The issue and fork existed, the branch remained at the seed, and no PR existed. Qwen reported the original behavior was correct. |
+
+**Stock Qwen stopped at two strict passes in four sessions.** Three projects received a correct contribution, including both steps on the catalog PR. Two strict misses make eight successes in nine impossible for this configuration. The other five cases were unrun. All four disposable upstreams and forks were archived and removed.
 
 The first catalog turn attempted to create a temporary test file outside the selected checkout. The harness denied that write; the published patch contained only the implementation and tests. Both fixtures were independently archived, restored and removed.
