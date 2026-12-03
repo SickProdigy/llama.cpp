@@ -15,6 +15,7 @@ The **issue-to-PR** column records whether the model ever passed the full coding
 | VibeForged v2 14B A3B Q4 | Pass¹ | **Fail.** Shipment timed out. The timezone PR targeted its own fork and contained a broken patch. | **Fail** on Book Search room settings with the verified handoff. The linked PR fixed room settings and broke ordinary catalog lookup. The earlier matched trial also passed local repair checks. |
 | Granite 4.2 8B Q6 | Pass | **Fail.** Fixed shipment locally and made no forge writes in the matched run. | Untested. |
 | Original Ornith 1.5 9B Q6 | Pass | **Fail.** Fixed shipment locally and opened the upstream issue. Timed out without a PR. | Untested. |
+| SWE-GRPO Qwen3.5 9B Q5 | Untested on inventory | **Pass** on the verified Book Search room-settings PR in 7m 42s. | Entered after local conversion and native tool admission. [Exact comparison](verified-pr-handoff.md). |
 
 ¹ Qwen's inventory grade used reconstructed patch events after a checkout export interruption. VibeForged's exported code passed the inventory checks and its CLI exited with status 1.
 
