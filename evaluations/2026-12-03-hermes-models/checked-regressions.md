@@ -27,3 +27,9 @@ On a third fresh task, Qwen fixed the `has_more` boundary locally and opened the
 After grading the task turn, the operator requested a read-only explanation and used the native gateway interrupt on that session. The running generation settled, and another turn resumed the same session and correctly named `page()`, its file and the erroneous `has_more` behavior without a tool call. This demonstrates stop-and-resume continuity separately from the missed coding workflow.
 
 Across these three fresh Qwen tasks, readback found **three upstream issues, two linked PRs and zero strict complete passes**. One PR implemented the full requested year behavior, one implemented mixed-artist matching with three scope regressions, and one local repair was never submitted. The earlier verified interval task and its dependent follow-up retain their scores.
+
+## Pause point
+
+The owner paused testing during a fresh Ministral 3 8B Instruct Q5 Book Search session. The native gateway interrupted it after 99 seconds. It had made no upstream issue, fork or PR. This is an interrupted observation with no model-quality score. The operator archived the fixture and verified its removal. The second Ministral case, the FableVibes CLI comparison and the two native-only controls did not start. The parked queue creates no new repositories.
+
+The final inventory matched the same six retained repository IDs across both automation accounts. The everyday llama.cpp server was healthy at its original 9,082 MiB GPU reading. The [successful interval and queue repairs](workspace-publisher.md#issue-linked-focused-tools) remain the reference cases for supervised use.
