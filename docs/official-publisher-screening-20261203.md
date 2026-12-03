@@ -18,7 +18,7 @@ Use developer checkpoints as references and consider documented community fine-t
 | Qwen 3.5 official 4B/9B | Compare the original publisher model rather than an extra community fine-tune | [Qwen 4B](https://huggingface.co/Qwen/Qwen3.5-4B) and [Qwen 9B](https://huggingface.co/Qwen/Qwen3.5-9B); verify the existing conversion lineage before use |
 | Nemotron 3 Nano 4B | Smaller alternative for usability and later training-fit investigation | [NVIDIA checkpoint](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16) and [NVIDIA GGUF](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF) |
 
-Granite's pinned Q6 artifact is `granite-4.2-8b-Q6_K.gguf`, revision `40810e10af3567962da08f06a982d795f4238bd5`, 7,216,480,384 bytes, SHA256 `5ad3d67f6fe09a448031029bead7f6a088697ca2787c0c5640bf964c59df1a21`. Its download completed with size and SHA256 verified in ignored HDD artifacts under `llm-training/artifacts/candidate-staging/granite42-official-q6-20261203/`. No copy to the nearly full fast model disk.
+Granite's pinned Q6 artifact is `granite-4.2-8b-Q6_K.gguf`, revision `40810e10af3567962da08f06a982d795f4238bd5`, 7,216,480,384 bytes, SHA256 `5ad3d67f6fe09a448031029bead7f6a088697ca2787c0c5640bf964c59df1a21`. Its download completed with size and SHA256 verified in ignored HDD artifacts under `llm-training/artifacts/candidate-staging/granite42-official-q6-20261203/`. After the authorized SSD retirements, the copy in `models/granite-4.2-8b-Q6_K.gguf` passed the same SHA-256 check.
 
 ## Short screening before coding trials
 
@@ -35,3 +35,7 @@ Use these records to distinguish model limitations from serving, prompt, context
 ## Owner-specific adaptation
 
 Choose a useful, sufficiently documented starting checkpoint from measured official/community comparisons before a larger training effort. Train on independently verified tool workflows, recovery, preferences and accurate completion reports. Retrieve changing repository facts and bot-command documentation from current sources. Qualify the chosen model and actual training hardware separately; inference fit is not training fit. Keep all prior held-out families excluded and never use hidden reasoning or failed outcomes as positive targets.
+
+## Granite SSD smoke test
+
+The pinned b12723 test backend loaded the verified SSD artifact with CPU-only inference, a requested 2,048-token context, Jinja and thinking disabled for the request. Its first synthetic response returned a structured `read_fixture` call with arguments `{"name":"alpha"}` and finish reason `tool_calls`. The request used 279 prompt tokens and 30 completion tokens. This checks the initial parser path. Tool-result history, P100 fit and the Hermes coding workflow remain pending.
