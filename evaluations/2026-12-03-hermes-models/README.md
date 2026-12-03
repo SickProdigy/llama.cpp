@@ -84,3 +84,9 @@ The [Qwen routing skill comparison](qwen-routing.md) tested the same Q5 weights 
 The [deployed Hermes-Codex reference](hermes-codex-reference.md) completed the same shipment workflow in 155 seconds using its own Gitea MCP. Independent checks passed on the submitted PR head. The local milestone remains open.
 
 With the full Gitea skills synchronized, [timezone cutoff](event-window.md) and [stable release selection](release-index.md) tested fixing an existing issue from a selected checkout. Hermes-Codex published verified upstream PRs on both. Local Qwen repaired numeric release selection and created its fork branch, but the remote head stayed at the seed. VibeForged published a broken timezone patch in a PR targeting its own fork. The other Qwen timezone run was interrupted by storage pressure.
+
+## Fixture retirement
+
+On December 3 the operator archived and removed 135 verified disposable repositories from the two test accounts. Authenticated readback confirmed their removal. The private archive contains independently restored Git bundles, issue and review records, and 79 PR patches. Of those PRs, 35 targeted two real upstream projects. The owner approved closing all 35 before removing their source forks. The upstream repositories remain available, and the archived heads and patches preserve the two proposed bug fixes for review. Historical fixture URLs in the reports can now return 404.
+
+New runs follow the [operator cleanup procedure](../write-workflow-protocol.md#operator-cleanup-for-new-runs) after grading, including when a run fails or times out.

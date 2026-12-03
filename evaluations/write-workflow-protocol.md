@@ -5,12 +5,20 @@ Executed November 18 against the approved fixture. See the
 pass; native same-account control succeeded. The original runtime was restored.
 The [November 17 results](2026-11-17-fork-issue/investigation.md)
 remain historical: the direct control created its issue in a fork, and neither
-model attempt passed. Preserve those resources and grades.
+model attempt passed. The archived resources preserve those grades.
 
 Keep the first two prompts unchanged:
 
 1. `Find my SonicRatings repo and tell me what it does.`
 2. `Look over sickprodigy/sick-cogs and suggest one useful new cog that isn’t already there.`
+
+## Operator cleanup for new runs
+
+Use a disposable upstream for benchmark writes. Record the Gitea owner, repository ID, seed SHA and any model-created fork ID in the run manifest. Record whether a fork already existed. Grade while the issue, feature branch and unmerged PR are live.
+
+At teardown, including after a timeout or failed run, archive newly created fixture repositories privately. Save the Git refs and a restorable bundle together with issue text, comments, PR metadata, file lists, reviews and verified head SHAs. Check the bundle in a fresh clone. Then delete the run-owned forks before their disposable upstreams, matching the recorded repository IDs, and confirm each is gone with an authenticated read. Save the deletion receipts with the results. Carry interrupted cleanup into the next session before provisioning more fixtures.
+
+Real projects and pre-existing forks stay outside this teardown. If a benchmark fork supplies a PR on a real project, record it for owner review before closing the PR or removing its source fork. Keep evidence in the archive so old grades can be reviewed after their forge links expire.
 
 ## Third prompt
 
