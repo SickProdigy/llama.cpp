@@ -74,3 +74,19 @@ recorded above as an earlier run.
 | Ministral | 34447 |
 | gpt-oss | 34442 |
 | Ornith | 34441 |
+
+## FableVibes Q4
+
+Fable completed the matched run in 196 seconds with 35 tool calls and
+CLI exit 1. The 98,304-context backend used 9,028 MiB at readiness
+and 9,082 MiB at exit. Fable opened upstream issue #1 through Gitea
+MCP, wrote the repair and regression, ran the suite, and committed locally.
+The independent contract and original tests passed. Its duplicate test
+failed on the baseline and passed on the fix.
+
+The model assumed it had a fork, tried malformed clone URLs, and tried to
+push the local feature branch to upstream. It issued PR calls before a
+scoped commit. The bridge recorded no feature branch, published commit,
+or PR, and operator readback confirmed no PR. Issue #1 was closed.
+The matched checkout had the correct upstream commit and default branch,
+so the earlier local branch mismatch does not explain this result.
