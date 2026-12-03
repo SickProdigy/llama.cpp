@@ -1,0 +1,44 @@
+{
+  "updated": "2026-12-03",
+  "forge": "configured-gitea",
+  "owner": "sickprodigy",
+  "repo": "llama.cpp",
+  "issue_numbers_are_not_github_mirror_numbers": true,
+  "inference_runs_started_this_update": false,
+  "entries": [
+    {
+      "issue": 1,
+      "candidate": "Original Ornith 1.5 9B Q6",
+      "status": "research-only; metadata pinned"
+    },
+    {
+      "issue": 2,
+      "candidate": "SWE-Lego Qwen3 8B",
+      "status": "research-only; GGUF route unverified"
+    },
+    {
+      "issue": 3,
+      "candidate": "Granite 4.2 8B Q6",
+      "status": "download verified; runtime pending"
+    },
+    {
+      "issue": 4,
+      "candidate": "gpt-oss 20B MXFP4",
+      "status": "retained; parser requalification pending"
+    },
+    {
+      "issue": 5,
+      "candidate": "Qwen9B and Vibe/Fable controls",
+      "status": "retained; alternate-client comparison pending"
+    },
+    {
+      "issue": 6,
+      "candidate": "Ministral3 8B Instruct Q5",
+      "status": "retained; fresh coding evaluation pending"
+    }
+  ],
+  "coordination": {
+    "repo": "llm-training",
+    "issue": 1
+  }
+}

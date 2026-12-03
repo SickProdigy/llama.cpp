@@ -2,6 +2,8 @@
 
 Research checked December 3, 2026. Main target and pass gates: [coding-agent milestones](https://github.com/SickProdigy/llm-training/blob/main/docs/coding-agent-milestones.md). Preferred families do not restrict candidate selection. This is source-based research, not a new local benchmark result or an assertion of Codex-level quality.
 
+Latest [P100 synthesis and issue tracker](p100-candidate-tracker.md) adds original Ornith, retained Ministral and hardware-specific/community counterevidence. It supersedes the ordering below; preserve these source notes as research.
+
 ## What the evidence supports
 
 A Gitea-specific fine-tune is not established by the sources checked. The stronger lead is a software-engineering model paired with a compatible agent client, local development tools and Gitea MCP. Our previous actual issue/fork/PR actions show that integration is possible, while independent correctness failures show why publication alone cannot select the model. No source below establishes this complete workflow on our P100, quantization and code-server setup.

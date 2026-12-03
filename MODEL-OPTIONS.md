@@ -1,5 +1,7 @@
 # Model follow-up options
 
+Current candidate stages and actual Gitea issue IDs: [P100 tracker](docs/p100-candidate-tracker.md).
+
 Active plan: [coding-agent milestones](https://github.com/SickProdigy/llm-training/blob/main/docs/coding-agent-milestones.md). New research: [community checkpoints and clients](docs/coding-agent-research-20261203.md). The dated entries below are historical observations; they do not define an active queue or current inventory.
 
 [MiMo 9B Q6 capacity and training project](evaluations/2026-11-27-mimo-local-training/README.md):98k/33 of33GPU/8,350MiB peak; genuine short tool history and reference-template16k/60k/80k markers pass. Strict owner/Codex restoration and exact cleanup pass. Subsequent coding/Gitea comparisons are recorded in the linked report and found no reliable replacement; production Vibe stays unchanged.

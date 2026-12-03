@@ -6,6 +6,8 @@ Model training and customization live in [sickprodigy/llm-training](https://gith
 
 **Main target:** a local coding agent usable from VS Code/code-server that edits, tests and completes configured Gitea contributions. Use the [milestone board](https://github.com/SickProdigy/llm-training/blob/main/docs/coding-agent-milestones.md) and [community-model/client research](docs/coding-agent-research-20261203.md). Any model family or client can qualify; Qwen, DeepSeek and gpt-oss are preferences, not limits.
 
+Candidate status and actual Gitea issue numbers: [P100 tracker](docs/p100-candidate-tracker.md).
+
 ## Repository layout
 
 | Path | Purpose |
