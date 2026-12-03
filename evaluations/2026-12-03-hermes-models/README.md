@@ -18,7 +18,7 @@ Ministral has the shortest elapsed time among completed runs with exported check
 
 A Hugging Face model API check found the [original Lego-X checkpoint](https://huggingface.co/Lego-X/SWE-Lego-Qwen3-8B/tree/00f37992485b78e9579a2674161d512781aee21e)
 at revision `00f37992485b78e9579a2674161d512781aee21e`. Its four
-Safetensors shards total 16,401,516,824 bytes. The exact-name model search
+Safetensors shards total 16,381,516,824 bytes. The exact-name model search
 returned the source and derivative checkpoints, with no verifiable GGUF for
 that revision. The [quantization request](https://huggingface.co/mradermacher/model_requests/discussions/1699)
 lists the model as queued. The fast model filesystem had approximately
