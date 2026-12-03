@@ -47,6 +47,21 @@ class Focused(unittest.TestCase):
     self.b=m.Bridge(transport,[UP],require_linked_issue=True)
     self.assertIn('error',self.pr(issue_number=10))
     self.assertFalse(any(n=='pull_request_write' for n,a in self.native.calls))
+ def test_missing_issue_guides_lookup_before_retry_without_creating_a_ticket(self):
+  for native_error, expect_hint in [('get issue err: request failed with status 404',True),
+                                    ('permission denied (403)',False),('service timed out',False)]:
+   with self.subTest(native_error=native_error):
+    def transport(name,args):
+     return {'error':native_error} if name.endswith('issue_read') else self.native(name,args)
+    self.b=m.Bridge(transport,[UP],require_linked_issue=True)
+    message=self.pr(issue_number=10)['error']
+    self.assertIn(native_error,message)
+    self.assertEqual('gitea_list_issues' in message,expect_hint)
+    if expect_hint:
+     self.assertIn(UP+'#10',message)
+     self.assertIn('gitea_create_issue',message)
+    self.assertFalse(any(n in ('issue_write','pull_request_write') for n,a in self.native.calls))
+
  def test_create_fields_are_required(self):
   s=m.schemas()
   for op in ['create_issue','fork_repository','create_branch','edit_file','create_pull_request']:

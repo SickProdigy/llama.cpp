@@ -80,7 +80,18 @@ class Bridge:
   if not self.require_linked_issue:
    return body
   owner, repo, number = args['upstream_owner'], args['upstream_repo'], args['issue_number']
-  issue = self.native('issue_read', {'method':'get', 'owner':owner, 'repo':repo, 'issue_number':number})
+  try:
+   issue = self.native('issue_read', {'method':'get', 'owner':owner, 'repo':repo, 'issue_number':number})
+  except MCPFailure as error:
+   if not re.search(r'\b404\b|\bnot found\b', str(error), re.IGNORECASE):
+    raise
+   raise MCPFailure(
+    f'Could not read the linked issue {owner}/{repo}#{number}. '
+    f'Use gitea_list_issues on {owner}/{repo} to find the matching upstream ticket. '
+    'If tracking was requested and no matching ticket exists, use gitea_create_issue there. '
+    'Retry the PR with the issue_number returned by the forge. '
+    f'Gitea reported: {error}'
+   ) from error
   if not isinstance(issue, dict) or type(issue.get('number')) is not int or issue['number'] != number or issue.get('is_pull') or issue.get('pull_request') is not None:
    raise ValueError('Expected an issue in the selected upstream repository')
   footer = f'Related issue [{owner}/{repo}#{number}]({self.public_url}/{owner}/{repo}/issues/{number})'
