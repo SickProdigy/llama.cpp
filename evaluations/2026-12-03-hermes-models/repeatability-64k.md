@@ -41,3 +41,14 @@ The first catalog turn attempted to create a temporary test file outside the sel
 Both arms shared the P100 with the deployed service, which occupied 9,082 MiB before model load. At the 64K slot, llama.cpp placed 29/33 Qwen layers and 25/35 Ministral layers on the GPU. The CPU-mapped weight buffers were 1,280 MiB and 1,830 MiB respectively. A dedicated-card latency comparison remains separate.
 
 The observed repeated PR attempts with a nonexistent issue informed focused plugin v0.1.11. A read-only live control sent the same missing-issue request under v0.1.10 and v0.1.11. Both received an actual Gitea 404. The newer response directed the actor to look up the upstream ticket and create one if appropriate. The versioned profile suite passed 114 tests. The six scored sessions above used v0.1.10.
+
+## Missing-ticket recovery with a prepared branch
+
+The operator placed the same tested bookmark-title repair and regression on a private fork in each arm. The tested tree digest matched across both fixtures. Each upstream started without an issue. A real attempt to open a PR referring to issue 1 produced a Gitea 404 and left zero upstream PRs. Ministral received the same handoff request and its own tool's actual error. The 64K settings, model, seed, tool surface and eight-minute / 24-turn limit matched. The guided arm required an operator retry to establish the passing branch receipt before model exposure.
+
+| Focused tools | Owner-visible outcome | Agent time |
+| --- | --- | ---: |
+| v0.1.10, native 404 | Looked up issues, then repeatedly tried to open a PR against the missing ticket. Zero issues, zero PRs at the deadline. | 8m 02s including timeout handling |
+| v0.1.11, upstream lookup and recovery guidance | Used three calls: list issues, create issue, create PR. Independent readback found one upstream issue and one linked PR at the exact prepared head. The final answer gave the correct PR and SHA. The ticket and PR body incorrectly characterized the change as a documentation update. | 2m 07s |
+
+This pair tests finishing a previously prepared change. The operator supplied the working code, tests and branch. The guided response improved the observed forge handoff; the description still needs review. Both upstreams and forks were archived, restored and removed. The scored repeatability trial above remains pinned to v0.1.10.
