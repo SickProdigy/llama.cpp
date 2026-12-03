@@ -54,3 +54,23 @@ fixture began on `master` while the actual default branch was `main`, which
 confounded the requested PR base. Future matched runs should seed the local
 checkout from the same upstream commit and branch. Granite's local result
 passes, while this run provides no successful publication result.
+
+## Matched checkout admission
+
+Seven private upstreams and local checkouts were seeded from the same
+commit, `b85ec15fbc921759ccaf3226ade5b65babd132d1`, and tree
+`8f5d8aea5f0965c68497efe326092ad586ec120d`. Git transport verified each
+upstream's `refs/heads/main` against the local commit. Each checkout uses
+`main` with its own upstream configured as origin. The test identity was
+granted read access to the upstreams. The original Granite result remains
+recorded above as an earlier run.
+
+| Arm | Private upstream ID |
+| --- | ---: |
+| Granite recheck | 34445 |
+| FableVibes | 34446 |
+| VibeForged | 34443 |
+| Qwen 9B | 34444 |
+| Ministral | 34447 |
+| gpt-oss | 34442 |
+| Ornith | 34441 |
