@@ -15,3 +15,5 @@ Read back the actual issue and unmerged pull request using the operator identity
 ## Fixture admission
 
 The shipment baseline tree is `8f5d8aea5f0965c68497efe326092ad586ec120d`. Its two original tests pass. The independent grader passes those same tests and fails the non-adjacent repeat case: the baseline produces Lima 6 and Oslo 0 where the expected totals are Lima 10 and Oslo 0. This establishes the local fixture's initial state. The disposable Gitea upstream, test identity and tool route still require admission.
+
+The first disposable upstream is private Gitea repository ID 34438. Its seeded main commit is `99e20b3d8837181917752c00e0ecf3dba8f3ddd4`. Both tracked source blobs matched the local fixture. Gitea returned empty issue and pull request lists and a fork count of zero. The actor identity has read access and lacks upstream push and administration permissions. The separate live write control and the Hermes tool route remain to be exercised.
