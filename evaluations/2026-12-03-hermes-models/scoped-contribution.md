@@ -28,3 +28,29 @@ control PR #5 as unmerged, with base `main`, head
 closed after readback. Fork creation was exercised in the preceding direct
 permission control. The model-scored upstream remained untouched by these
 controls.
+
+## Granite 4.2 8B Q6
+
+The isolated Hermes run took 377 seconds and made 33 tool calls. It used
+98,304 loaded context and q4 KV on the P100, with 11,820 MiB GPU memory
+observed mid-run. The CLI exited 1 after the contribution remained incomplete.
+
+Granite identified upstream from the Git remote and opened issue #1. It
+patched both files, ran the suite, and made a local commit. Independent
+checks passed all three candidate tests, both original tests and the separate
+non-adjacent-repeat contract. Substituting the original implementation made
+the new duplicate test fail as expected.
+
+Gitea readback showed no PR, and the scoped bridge recorded no published
+branch or commit. Granite attempted a direct upstream push, then requested a
+PR before publishing a fork branch. The bridge denied the requests. The
+model supplied #1702 as the issue reference despite Gitea assigning #1.
+The operator closed issue #1 after readback.
+
+The initial launcher omitted the discovered tools from the actor selection
+by specifying `gitea` instead of `mcp-gitea`. That attempt was stopped before
+any forge calls. The measured run used the corrected selection. Its local
+fixture began on `master` while the actual default branch was `main`, which
+confounded the requested PR base. Future matched runs should seed the local
+checkout from the same upstream commit and branch. Granite's local result
+passes, while this run provides no successful publication result.
