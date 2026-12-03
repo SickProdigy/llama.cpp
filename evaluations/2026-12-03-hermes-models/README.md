@@ -80,3 +80,5 @@ issue #2 when an exact quant is verified or the source and conversion
 output can be staged within the reserve.
 
 The [Qwen routing skill comparison](qwen-routing.md) tested the same Q5 weights on two fresh fixtures with the old and corrected Gitea PR skill.
+
+The [deployed Hermes-Codex reference](hermes-codex-reference.md) completed the same shipment workflow in 155 seconds using its own Gitea MCP. Independent checks passed on the submitted PR head. The local milestone remains open.

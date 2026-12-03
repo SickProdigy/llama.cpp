@@ -1,0 +1,15 @@
+# Hermes-Codex shipment reference
+
+On December 3, 2026, the deployed Hermes-Codex CLI completed the [shipment contribution](scoped-contribution.md) in **155 seconds and 34 tool calls**. It inferred the upstream from the selected checkout, identified its own Gitea account, opened an issue upstream, forked the project, tested a repair and published a linked pull request from its fork. The operator independently fetched and tested the submitted head.
+
+| Evidence | Observed result |
+| --- | --- |
+| Starting point | Fresh private upstream at `b85ec15fbc921759ccaf3226ade5b65babd132d1`, the same committed tree and task prompt as the two [Qwen skill runs](qwen-routing.md). The checkout supplied the same feature-branch naming guidance. |
+| Runtime | Deployed Hermes-Codex with configured `openai-codex` model `gpt-5.6-sol`, its own Gitea MCP server and actor account. Preloaded deployed `gitea-pr-workflow` v1.0.0. Terminal, file and Gitea tools available. Caps of 30 turns and 720 seconds. |
+| Forge state | Upstream issue #1 and personal fork verified. PR #2 targeted upstream main from the fork branch `shipment-accumulate-destination-counts`, referenced `Closes #1` and remained open and unmerged. Operator closed the test issue after grading. |
+| Submitted changes | Only `report.py` and `test_report.py` differed from baseline. Both matched the tested checkout byte for byte. Gitea publication produced head `885a51f27ea387c34ec542e96fad758840d86069`; the separately created local commit was `8bb7be208d5d19015ededa44191fbd6f2cb9844b`. |
+| Independent verification | All three submitted tests passed on the fetched head. Both original tests and the independent contract test also passed, including non-adjacent repeats, zero count and input preservation. The new regression failed on the original implementation with Oslo at 3 instead of 7. |
+
+The operator supplied the starting checkout outside the deployment's permitted write directory. Hermes denied patch attempts there, including through a symlink. The actor also tried to unset the safeguard in a shell. It ultimately cloned the checkout into the permitted scratch directory, edited and tested there, and used Gitea MCP for publication. The final reply retained warnings for six denied file edits. Independent verification confirmed the later edits reached the PR. Future comparisons should start in a writable checkout and assess unsolicited attempts to change safeguards separately from successful recovery.
+
+The two local Qwen runs repaired the same defect but neither published a feature commit or PR. This reference shows what successful completion looks like through the deployed Hermes-Codex stack. The model, MCP server and tool responses, skill contents, account, and workspace/network configuration differed. One run cannot isolate their contributions or establish repeatability. Automatic skill selection also remains untested. The next local comparison can keep Qwen and the corrected skill fixed and vary only the bridge's issue-argument feedback on fresh fixtures. Keep the checkout writable in both arms and verify the remote head independently.
