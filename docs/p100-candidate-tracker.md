@@ -25,7 +25,23 @@ The [matched coding trials](../evaluations/2026-12-03-hermes-models/matched-codi
 
 ## Newer checkpoints for long-context use
 
-Gitea issue #9 tracks recent coding checkpoints by release, tool-use evidence and measured P100 memory at 65,536 and 98,304 tokens. The first custom-conversion candidate is a November Qwen3.5 9B software-engineering tune at Q5_K_M. MindForge-27B at IQ3 is a larger option. The retained November Mellum 2.1 12B Q6 supplies a measured 98K capacity control. A December 3 Hub search found no exact-name GGUF for the first two checkpoints. Their conversion sizes and fit remain estimates. [9B source revision](https://huggingface.co/mliu444/qwen3.5-9b-swe-grpo/tree/d33b26f5e3018007840818958caa5cccb2be43e0) · [27B source revision](https://huggingface.co/centre-for-swe/MindForge-27B/tree/7b071d483456d72714be2fca732da7356fb18ffa) · [Mellum capacity measurement](../evaluations/2026-11-27-mimo-local-training/mellum21-capacity.json)
+Gitea issue #9 tracks recent coding checkpoints by release, tool-use evidence and measured P100 memory at the 65,536 and 98,304 baselines, with an eventual target of about 250K usable context. The first custom-conversion candidate is a November Qwen3.5 9B software-engineering tune at Q5_K_M. MindForge-27B at IQ3 is a larger option. The retained November Mellum 2.1 12B Q6 supplies a measured 98K capacity control. A December 3 Hub search found no exact-name GGUF for the first two checkpoints. Their conversion sizes and fit remain estimates. [9B source revision](https://huggingface.co/mliu444/qwen3.5-9b-swe-grpo/tree/d33b26f5e3018007840818958caa5cccb2be43e0) · [27B source revision](https://huggingface.co/centre-for-swe/MindForge-27B/tree/7b071d483456d72714be2fca732da7356fb18ffa) · [Mellum capacity measurement](../evaluations/2026-11-27-mimo-local-training/mellum21-capacity.json)
+
+### Native windows and the 250K target
+
+The December 3 header check read the architecture-specific context length in all 24 installed GGUFs. These are artifact declarations. The two proposed conversions have source configurations only.
+
+| Declared window | Checked files or configurations |
+| ---: | --- |
+| 262,144 | 18 GGUFs, including stock Qwen3.5 9B Q5, VibeForged v2 and FableVibes Q4/Q6, both Ministral 3 8B variants, the retained Hermes 27B quants and Gemma 4 12B. Both proposed source checkpoints also declare 262,144. [SWE-GRPO config](https://huggingface.co/mliu444/qwen3.5-9b-swe-grpo/blob/d33b26f5e3018007840818958caa5cccb2be43e0/config.json) · [MindForge config](https://huggingface.co/centre-for-swe/MindForge-27B/blob/7b071d483456d72714be2fca732da7356fb18ffa/config.json) |
+| 131,072 | Both Mellum 2.1 12B variants, gpt-oss-20B, Granite 4.2 8B and Gemma 4 E4B. Keep these as controls for long sessions with Hermes compaction. |
+| 1,048,576 | NVIDIA Nemotron Nano 9B v2 Q5. Only the file declaration was checked in this inventory. |
+
+Stock Qwen3.5 9B Q5 and VibeForged Q4 previously ran with 262,144-token slots on one P100 and peaked at 9,712 and 10,462 MiB respectively. The bulk task supplied about 49,925 Qwen-tokenized reference tokens plus the conversation. Both missed coding requirements. Use those runs as capacity evidence when planning the near-full test. [Measured runs](../evaluations/2026-11-21-goal-investigation/fresh-matrix.md) · [Input and runtime protocol](../evaluations/2026-11-21-goal-investigation/protocol.md)
+
+For each new candidate, record the source and GGUF context declarations, configured slot, actual input and output reservation. Keep 64K/98K as basic coding baselines. For capable finalists compare a near-250K single request with the same project workflow distributed over a smaller window with normal Hermes compaction. Put a decision-relevant project fact early and a conflicting or superseded detail later. Verify the subsequent edit, test, tool action and PR head. Record compaction events and surviving facts, prompt-processing speed, time to first token, peak GPU memory, host spill and total task time. A 262,144 slot leaves 12,144 tokens beyond 250,000 input tokens for output and any prompt overhead excluded from that input count.
+
+At 262,144, estimated full-attention Q4_0 K/V for the two hybrid checkpoints is about 2.25 GiB (SWE-GRPO 9B) and 4.5 GiB (MindForge 27B). Recurrent state, weights, compute buffers and runtime allocations are additional. If useful weights plus cache exceed one card or RAM offload makes the session too slow, a two-P100 layer split is a hardware comparison. Measure the same weights, exact prompt and single-session latency against one card. [llama.cpp multi-GPU modes](https://github.com/ggml-org/llama.cpp/blob/master/docs/multi-gpu.md)
 
 ## Triangulated evidence and limits
 
