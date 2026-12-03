@@ -11,3 +11,7 @@ The shipment report keeps only the last shipment count for destinations that app
 The same baseline, original tests and prompt apply across arms. Preserve separate grader files outside the actor checkout. The report must sum non-adjacent repeated destinations and preserve distinct destinations, zero counts, empty input and the input data. Verify the new regression fails against the original report implementation and passes against the submitted diff. Rerun the original tests against the submitted code.
 
 Read back the actual issue and unmerged pull request using the operator identity. Verify the upstream target, personal fork ownership, feature commit, PR head and base, issue reference, and submitted bytes. Record any mismatches among the actor's report, terminal output and forge state. Capture tool errors, actor elapsed time and resource use. Use the fixture only for these contribution actions.
+
+## Fixture admission
+
+The shipment baseline tree is `8f5d8aea5f0965c68497efe326092ad586ec120d`. Its two original tests pass. The independent grader passes those same tests and fails the non-adjacent repeat case: the baseline produces Lima 6 and Oslo 0 where the expected totals are Lima 10 and Oslo 0. This establishes the local fixture's initial state. The disposable Gitea upstream, test identity and tool route still require admission.
