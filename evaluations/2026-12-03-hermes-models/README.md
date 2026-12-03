@@ -82,3 +82,5 @@ output can be staged within the reserve.
 The [Qwen routing skill comparison](qwen-routing.md) tested the same Q5 weights on two fresh fixtures with the old and corrected Gitea PR skill.
 
 The [deployed Hermes-Codex reference](hermes-codex-reference.md) completed the same shipment workflow in 155 seconds using its own Gitea MCP. Independent checks passed on the submitted PR head. The local milestone remains open.
+
+With the full Gitea skills synchronized, [timezone cutoff](event-window.md) and [stable release selection](release-index.md) tested fixing an existing issue from a selected checkout. Hermes-Codex published verified upstream PRs on both. Local Qwen repaired numeric release selection and created its fork branch, but the remote head stayed at the seed. VibeForged published a broken timezone patch in a PR targeting its own fork. The other Qwen timezone run was interrupted by storage pressure.
