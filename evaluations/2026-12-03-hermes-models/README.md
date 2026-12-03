@@ -9,7 +9,7 @@ The **issue-to-PR** column records whether the model ever passed the full coding
 | Local model | Inventory repair | Issue-to-PR | Latest profile with pre-publication test checks |
 | --- | --- | --- | --- |
 | Qwen3.5 9B Q5 | Pass¹ | **Pass** on activity intervals in 3m 54s. A resumed turn updated the same PR. | **Pass** on Book Search room settings in 4m 57s with the verified handoff. **2/4 strict, 3/4 functional** in the [64K repeatability trial](repeatability-64k.md). Earlier profiles scored 0/2 in matched coding and 0/3 in the first reliability trial. |
-| Ministral 3 8B Instruct Q5 | Pass | **Pass** on the queue planner in 6m 52s, including a regression that caught the original bug. | **0/2** in matched coding. The Book Search PR contained no changes. |
+| Ministral 3 8B Instruct Q5 | Pass | **Pass** on the queue planner in 6m 52s, including a regression that caught the original bug. | **0/2** in the [64K repeatability trial](repeatability-64k.md). One functional catalog fix stayed on its fork. Also 0/2 in earlier matched coding. |
 | FableVibes 14B A3B Q4 | Pass | **Fail.** Release fix stayed local. The SonicRatings recording-title patch failed its own test. | Untested. |
 | gpt-oss 20B MXFP4 | Pass | **Fail.** Fixed queue ordering locally and opened an issue. Its test passed on the bug, and it opened no PR. | Untested. |
 | VibeForged v2 14B A3B Q4 | Pass¹ | **Fail.** Shipment timed out. The timezone PR targeted its own fork and contained a broken patch. | **Fail** on Book Search room settings with the verified handoff. The linked PR fixed room settings and broke ordinary catalog lookup. The earlier matched trial also passed local repair checks. |
