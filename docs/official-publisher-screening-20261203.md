@@ -1,6 +1,6 @@
-# Official-publisher model comparison
+# Model provenance and staged coding evaluation
 
-The owner requested this direction on December 3: compare official starting checkpoints for useful Gitea coding behavior, then consider training on reviewed owner-workflow data. The owner clarified that long-running coding evaluations are welcome when they produce useful results and reusable evidence; elapsed time alone is not a reason to reject a model. No new training or production switch is authorized by a passing compatibility probe.
+Current owner preferences and the still-undecided next goal are recorded in [model direction](https://github.com/SickProdigy/llm-training/blob/main/docs/model-direction.md). Qwen, DeepSeek and gpt-oss are preferred families. Compare official instruction checkpoints and documented community adaptations; official-only selection and Granite-first priority are no longer the proposed direction. Longer coding runs are welcome when they produce useful results and reusable evidence. A passing compatibility probe does not choose a training base or production replacement.
 
 ## What “base” means here
 
@@ -8,13 +8,13 @@ A raw pretrained base model has not received the instruction/tool training expec
 
 ## Source policy
 
-Prefer model-developer checkpoints and developer-published GGUFs. Pin repository revision, file size and SHA256. A community quantization of unchanged publisher weights is different from an additional community fine-tune, but still adds an artifact supplier to verify. We have not audited VibeForged's training provenance and have no evidence establishing malicious behavior. Reputation, official publication and matching hashes do not prove the absence of learned undesirable behavior; our own fine-tuning does not erase that uncertainty.
+Use developer checkpoints as references and consider documented community fine-tunes. Prefer developer-published GGUFs when available for an official reference. Pin repository revision, file size and SHA256. A community quantization of unchanged publisher weights is different from an additional community fine-tune, but still adds an artifact supplier to verify. We have not audited VibeForged's training provenance and have no evidence establishing malicious behavior. Reputation, official publication and matching hashes do not prove the absence of learned undesirable behavior; our own fine-tuning does not erase that uncertainty.
 
-## Initial shortlist
+## Previously researched additional candidates
 
 | Candidate | Role | Source |
 | --- | --- | --- |
-| Granite 4.2 8B Q6 | First official candidate to screen | [IBM checkpoint](https://huggingface.co/ibm-granite/granite-4.2-8b) and [IBM GGUF](https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF) |
+| Granite 4.2 8B Q6 | Downloaded official comparison; priority undecided | [IBM checkpoint](https://huggingface.co/ibm-granite/granite-4.2-8b) and [IBM GGUF](https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF) |
 | Qwen 3.5 official 4B/9B | Compare the original publisher model rather than an extra community fine-tune | [Qwen 4B](https://huggingface.co/Qwen/Qwen3.5-4B) and [Qwen 9B](https://huggingface.co/Qwen/Qwen3.5-9B); verify the existing conversion lineage before use |
 | Nemotron 3 Nano 4B | Smaller alternative for usability and later training-fit investigation | [NVIDIA checkpoint](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16) and [NVIDIA GGUF](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF) |
 
@@ -34,4 +34,4 @@ Use these records to distinguish model limitations from serving, prompt, context
 
 ## Owner-specific adaptation
 
-Choose the strongest usable official checkpoint before a larger training effort. Train on independently verified tool workflows, recovery, preferences and accurate completion reports. Retrieve changing repository facts and bot-command documentation from current sources. Qualify the chosen model and actual training hardware separately; inference fit is not training fit. Keep all prior held-out families excluded and never use hidden reasoning or failed outcomes as positive targets.
+Choose a useful, sufficiently documented starting checkpoint from measured official/community comparisons before a larger training effort. Train on independently verified tool workflows, recovery, preferences and accurate completion reports. Retrieve changing repository facts and bot-command documentation from current sources. Qualify the chosen model and actual training hardware separately; inference fit is not training fit. Keep all prior held-out families excluded and never use hidden reasoning or failed outcomes as positive targets.

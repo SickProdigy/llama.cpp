@@ -1,5 +1,7 @@
 # Candidate follow-up — December2
 
+Historical research snapshot. Current preferences and candidate priorities are in [model direction](https://github.com/SickProdigy/llm-training/blob/main/docs/model-direction.md); this document is not an active experiment queue.
+
 The registered remote-trigger cohort is complete without a full workflow pass. Candidate research is separate from those frozen results. The pinned 9B Q5 candidate is now verified in the fast `models/` directory and has passed a short native runtime check. The active production model and settings are restored unchanged. Existing model inventory/results were searched first; GLM-4.7-Flash and Devstral already have recorded failures and are not new candidates.
 
 ## Untested Nemotron4B lead
@@ -107,4 +109,4 @@ The inventory/history check confirms GPT-OSS20B MXFP4 is retained. Its older nat
 | Granite4.2-8B Q6 | `40810e10af3567962da08f06a982d795f4238bd5` | `granite-4.2-8b-Q6_K.gguf` | 7,216,480,384 | `5ad3d67f6fe09a448031029bead7f6a088697ca2787c0c5640bf964c59df1a21` |
 | Granite4.2-3B Q8 | `c40945d71cd90f249a56985e8155551a9188dc30` | `granite-4.2-3b-Q8_0.gguf` | 3,892,651,552 | `fbe986738041418e26de9e123ba740cb654931f85bf572a71bd01f9e6b85e53d` |
 
-Both fit the original8GB-file preference. The3B is a potential backup/helper candidate, not a verified2070or5080configuration. Neither is downloaded or P100/agent-qualified. Any later download must use ignored HDD candidate staging or another explicit storage plan: current fast-model free space is only about101GiB, so copying either file there would breach the100GiB floor. Preserve all24useful models; do not delete one to make room for an untested lead. Keep this research separate from the still-running MiMo/Vibe URL trial and its1965frozen inputs.
+Both fit the original8GB-file preference. The3B is a potential backup/helper candidate, not a verified2070or5080configuration. As of December 3, the 8B Q6 download is complete with size/hash verified in ignored HDD staging; the 3B remains research-only. Neither is P100/agent-qualified. Any later download must use ignored HDD candidate staging or another explicit storage plan: current fast-model free space is only about101GiB, so copying either file there would breach the100GiB floor. Preserve all24useful models; do not delete one to make room for an untested lead. The MiMo/Vibe URL trial is complete; preserve its1965frozen inputs and results.
