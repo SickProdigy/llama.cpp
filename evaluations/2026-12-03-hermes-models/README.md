@@ -1,6 +1,28 @@
 # P100 Hermes comparison
 
-For coding through Gitea, start with the [Qwen and Ministral PR results](workspace-publisher.md#issue-linked-focused-tools) and the [working Qwen configuration](../../hermes-profile/issue-contributions.md). Both models delivered a tested fix from a personal fork. Qwen also updated the same PR from a resumed session. The [three fresh checked-profile trials](checked-regressions.md) produced two linked PRs and no strict complete pass. The tables below retain the earlier configurations for comparison.
+## Model pass/fail matrix
+
+Seven of the 24 GGUF files in the main model directory entered the December 3 comparison. All seven ran the same small inventory repair and the same shipment contribution. All seven passed the inventory behavior checks. None delivered a qualifying upstream PR on shipment with the original tool setup. Hermes-Codex passed the shipment reference in 2m 35s using its own account and MCP connection. [Local comparison](scoped-contribution.md) · [Codex reference](hermes-codex-reference.md)
+
+The **issue-to-PR** column records whether the model ever passed the full coding workflow in this December comparison. A pass requires an upstream ticket, a personal fork and feature branch, a correct fix, an effective regression that was run, and a linked PR whose submitted files the operator verified. The later tasks and Hermes profiles varied by model. [Publication evidence](workspace-publisher.md) · [Fresh repeatability checks](checked-regressions.md)
+
+| Local model | Inventory repair | Issue-to-PR | Latest profile with pre-publication test checks |
+| --- | --- | --- | --- |
+| Qwen3.5 9B Q5 | Pass¹ | **Pass** on activity intervals in 3m 54s. A resumed turn updated the same PR. | **0/3 strict passes**, with three issues and two linked PRs. |
+| Ministral 3 8B Instruct Q5 | Pass | **Pass** on the queue planner in 6m 52s, including a regression that caught the original bug. | **Unscored.** Book Search was interrupted at the owner's pause. |
+| FableVibes 14B A3B Q4 | Pass | **Fail.** Release fix stayed local. The SonicRatings recording-title patch failed its own test. | Untested. |
+| gpt-oss 20B MXFP4 | Pass | **Fail.** Fixed queue ordering locally and opened an issue. Its test passed on the bug, and it opened no PR. | Untested. |
+| VibeForged v2 14B A3B Q4 | Pass¹ | **Fail.** Shipment timed out. The timezone PR targeted its own fork and contained a broken patch. | Untested. |
+| Granite 4.2 8B Q6 | Pass | **Fail.** Fixed shipment locally and made no forge writes in the matched run. | Untested. |
+| Original Ornith 1.5 9B Q6 | Pass | **Fail.** Fixed shipment locally and opened the upstream issue. Timed out without a PR. | Untested. |
+
+¹ Qwen's inventory grade used reconstructed patch events after a checkout export interruption. VibeForged's exported code passed the inventory checks and its CLI exited with status 1.
+
+The earlier bounded forge tasks explain why VibeForged and FableVibes are still useful controls. Both completed the prescribed issue, branch, commit and upstream PR in 3/3 runs. The coding trials also required the model to diagnose the bug and prove its fix. Older candidates including MiMo, Mellum and the Hermes-adapted 27B have separate results. DeepSeek and SWE-Lego have no scored December row. [Earlier forge matrix](../2026-11-18-required-tools/investigation.md) · [Historical coding results](../../docs/model-evaluation-history.md) · [Candidate tracker](../../docs/p100-candidate-tracker.md)
+
+**Next comparison when testing resumes.** Run Qwen and Ministral on identical, previously unseen bug reports in separate disposable copies of Book Search and SonicRatings. Keep the prompt, Hermes profile, tools, context and time limit fixed. Independently test the submitted PR head and the model's regression against the original bug. If a model passes both projects, advance it to the broader eight-of-nine repeatability test. The two smaller successful runs used different prompts and focused-tool versions, so their times do not rank the models head-to-head. [Working profile](../../hermes-profile/issue-contributions.md)
+
+## Ordinary coding measurements
 
 The ordinary inventory task uses a fresh identical baseline for each model. GPU figures are readiness samples at a 98,304-token slot. Elapsed times are measured around the CLI except where noted.
 
@@ -41,7 +63,7 @@ measures whether each model can discover and use the configured route
 without per-task instructions. The outcome may differ in a harness that
 also provides authenticated Git access to an approved fork.
 
-## Shortlist before retraining
+## Initial shortlist after the shipment comparison
 
 1. **Qwen3.5 9B Q5 for the next Gitea workflow test.** It had the
    lowest readiness VRAM and was the only model to create both the upstream

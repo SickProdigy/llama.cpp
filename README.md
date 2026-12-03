@@ -6,7 +6,7 @@ Model training and customization live in [sickprodigy/llm-training](https://gith
 
 **Main target:** a local coding-agent harness with a Codex-like working loop that edits, tests and completes configured Gitea contributions. Use the [milestone board](https://github.com/SickProdigy/llm-training/blob/main/docs/coding-agent-milestones.md) and [community-model/client research](docs/coding-agent-research-20261203.md). Any model family or client can qualify; Qwen, DeepSeek and gpt-oss are preferences, not limits.
 
-Qwen3.5 9B Q5 and Ministral 3 8B Instruct Q5 have completed tested Gitea issue-to-PR repairs on the P100. See the [working Hermes profile](hermes-profile/issue-contributions.md), [results and limitations](evaluations/2026-12-03-hermes-models/workspace-publisher.md) and [candidate tracker](docs/p100-candidate-tracker.md).
+Qwen3.5 9B Q5 and Ministral 3 8B Instruct Q5 have completed tested Gitea issue-to-PR repairs on the P100. See the [model pass/fail matrix](evaluations/2026-12-03-hermes-models/README.md#model-passfail-matrix), [working Hermes profile](hermes-profile/issue-contributions.md) and [candidate tracker](docs/p100-candidate-tracker.md).
 
 ## Repository layout
 
