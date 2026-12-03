@@ -104,3 +104,18 @@ MCP calls and ended by asking for confirmation and an upstream URL,
 despite the task already requesting publication and the configured remote
 being visible. Operator readback confirmed there were no issues or PRs
 on the fixture. The local repair passes and the contribution is incomplete.
+
+## Qwen3.5 9B Q5
+
+Qwen took 248 seconds and 38 tool calls, with CLI exit 1. The 98,304-context
+backend used 7,348 MiB at readiness and 7,472 MiB at exit. Qwen created
+upstream issue #1 and personal fork ID 34448 via Gitea MCP. It repaired
+and committed both files locally and ran the three candidate tests.
+Independent checks passed the original suite and repeat contract. The
+authored duplicate test failed against the baseline.
+
+After creating the fork, Qwen repeatedly tried direct clone, fetch, and
+push commands from the isolated workspace. It did not publish a branch
+through MCP. Git ref readback with the test identity found only the
+unchanged `main` in the fork. Operator readback found no upstream PR.
+The fixture issue was closed after verification.
