@@ -21,6 +21,8 @@ The [workspace-publisher report](../evaluations/2026-12-03-hermes-models/workspa
 
 OpenHands LM7B remains a lower-priority research comparison, not a newly queued download. DeepSeek remains of interest, but an exact supported checkpoint and fit plan must be identified before opening a model-testing issue. The old unsupported-architecture file is not evidence against every DeepSeek model. Other families can enter when new evidence justifies a specific test.
 
+The [matched coding trials](../evaluations/2026-12-03-hermes-models/matched-coding.md) produced zero qualifying PRs in five sessions. Keep VibeForged as the local Book Search control. Before admitting newer candidates to the same full workflow, address the empty-PR case in configured Gitea issue #10.
+
 ## Newer checkpoints for long-context use
 
 Gitea issue #9 tracks recent coding checkpoints by release, tool-use evidence and measured P100 memory at 65,536 and 98,304 tokens. The first custom-conversion candidate is a November Qwen3.5 9B software-engineering tune at Q5_K_M. MindForge-27B at IQ3 is a larger option. The retained November Mellum 2.1 12B Q6 supplies a measured 98K capacity control. A December 3 Hub search found no exact-name GGUF for the first two checkpoints. Their conversion sizes and fit remain estimates. [9B source revision](https://huggingface.co/mliu444/qwen3.5-9b-swe-grpo/tree/d33b26f5e3018007840818958caa5cccb2be43e0) · [27B source revision](https://huggingface.co/centre-for-swe/MindForge-27B/tree/7b071d483456d72714be2fca732da7356fb18ffa) · [Mellum capacity measurement](../evaluations/2026-11-27-mimo-local-training/mellum21-capacity.json)
