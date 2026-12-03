@@ -8,10 +8,10 @@ Hermes Agent is the primary harness. [Deferred alternatives](harness-alternative
 
 | Gitea issue | Candidate | Verified stage |
 | --- | --- | --- |
-| #5 | Qwen3.5 9B Q5 | Opened a shipment issue and fork. The native release-selection branch stayed at the seed. With the workspace publisher it delivered a verified settings-reader upstream PR and effective regression in 252 seconds. Its final link used the internal host. |
+| #5 | Qwen3.5 9B Q5 | Opened a shipment issue and fork. Verified linked upstream PRs on settings reading and activity intervals. The issue-linked focused interval run also filed the ticket, returned correct web URLs and updated the same PR on resume. Full-project verification has varied. |
 | #5 | FableVibes Q4 | Opened a shipment issue. On release selection it fixed ordering, added a meaningful regression and created a personal fork branch. The fix required an undeclared dependency and the branch stayed at the seed. |
 | #5 | VibeForged v2 Q4 | Passed the ordinary coding checks. Shipment trial reached 720 seconds with unchanged code and no issue or PR. |
-| #6 | Ministral 3 8B Instruct Q5 | Fastest verified inventory and shipment repairs. On release selection it called Gitea but repeatedly supplied its personal account as an organization. The local fix required an undeclared dependency and its regression passed on the buggy seed. |
+| #6 | Ministral 3 8B Instruct Q5 | Completed the focused queue-planner issue, regression, fork and linked upstream PR in 412 seconds. On the earlier native release task its fork calls failed, it imported an undeclared dependency and its regression passed on the seed. |
 | #3 | Granite 4.2 8B Q6 | Passed both local tasks. Opened an issue on the initial run. The matched recheck finished the local repair without using Gitea MCP. |
 | #1 | Original Ornith 1.5 9B Q6 | Passed both local tasks and opened an upstream issue. Shipment trial reached 720 seconds after requesting branch and file writes against upstream. |
 | #4 | gpt-oss 20B MXFP4 | Passed the parser probe and both local tasks, with historical Harmony parsing errors. On release selection it made a dependency-free fix and a personal fork branch, then timed out without a regression or published changes. |
