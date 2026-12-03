@@ -4,7 +4,7 @@ This repository tracks the local configuration, chat templates and client-integr
 
 Model training and customization live in [sickprodigy/llm-training](https://github.com/SickProdigy/llm-training). That project retains the history from `hermes-tool-training` and covers reusable training/evaluation tools, owner workflow preferences and the proposed SickGaming assistant.
 
-Current research preferences are **Qwen, DeepSeek and gpt-oss**, including official instruction models and documented community adaptations. The next experiment goal is still being decided; see [model direction](https://github.com/SickProdigy/llm-training/blob/main/docs/model-direction.md).
+**Main target:** a local coding agent usable from VS Code/code-server that edits, tests and completes configured Gitea contributions. Use the [milestone board](https://github.com/SickProdigy/llm-training/blob/main/docs/coding-agent-milestones.md) and [community-model/client research](docs/coding-agent-research-20261203.md). Any model family or client can qualify; Qwen, DeepSeek and gpt-oss are preferences, not limits.
 
 ## Repository layout
 

@@ -1,6 +1,6 @@
 # Model provenance and staged coding evaluation
 
-Current owner preferences and the still-undecided next goal are recorded in [model direction](https://github.com/SickProdigy/llm-training/blob/main/docs/model-direction.md). Qwen, DeepSeek and gpt-oss are preferred families. Compare official instruction checkpoints and documented community adaptations; official-only selection and Granite-first priority are no longer the proposed direction. Longer coding runs are welcome when they produce useful results and reusable evidence. A passing compatibility probe does not choose a training base or production replacement.
+Current owner preferences are recorded in [model direction](https://github.com/SickProdigy/llm-training/blob/main/docs/model-direction.md). The [milestone board](https://github.com/SickProdigy/llm-training/blob/main/docs/coding-agent-milestones.md) now defines the main target: an editor-based local coding agent with Gitea. Qwen, DeepSeek and gpt-oss are preferred families, not restrictions; [research](coding-agent-research-20261203.md) includes alternate clients and specialist fine-tunes. Compare official instruction checkpoints and documented community adaptations; official-only selection and Granite-first priority are no longer the proposed direction. Longer coding runs are welcome when they produce useful results and reusable evidence. A passing compatibility probe does not choose a training base or production replacement.
 
 ## What “base” means here
 

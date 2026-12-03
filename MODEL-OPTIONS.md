@@ -1,8 +1,10 @@
 # Model follow-up options
 
-[MiMo 9B Q6 capacity and training project](evaluations/2026-11-27-mimo-local-training/README.md):98k/33 of33GPU/8,350MiB peak; genuine short tool history and reference-template16k/60k/80k markers pass. Strict owner/Codex restoration and exact cleanup pass. Native coding/Gitea quality is still untested; production Vibe stays unchanged.
+Active plan: [coding-agent milestones](https://github.com/SickProdigy/llm-training/blob/main/docs/coding-agent-milestones.md). New research: [community checkpoints and clients](docs/coding-agent-research-20261203.md). The dated entries below are historical observations; they do not define an active queue or current inventory.
 
-[November 27 owner-authorized model cleanup](evaluations/2026-11-27-model-cleanup/README.md) is the current retention inventory: 19 main-folder GGUFs, all four Vibes variants preserved. Removed files are historical results, not installed choices; hard failures and redundant/mixed candidates are distinguished in the receipt.
+[MiMo 9B Q6 capacity and training project](evaluations/2026-11-27-mimo-local-training/README.md):98k/33 of33GPU/8,350MiB peak; genuine short tool history and reference-template16k/60k/80k markers pass. Strict owner/Codex restoration and exact cleanup pass. Subsequent coding/Gitea comparisons are recorded in the linked report and found no reliable replacement; production Vibe stays unchanged.
+
+[November 27 owner-authorized model cleanup](evaluations/2026-11-27-model-cleanup/README.md) records the historical retention inventory at that date: 19 main-folder GGUFs, all four Vibes variants preserved. Removed files are historical results, not installed choices; hard failures and redundant/mixed candidates are distinguished in the receipt.
 
 [Current public adapted 27B Q3_K_M coding/Gitea](evaluations/2026-11-24-gpu-quant/native-adapted-q3km-current-cold-beets.md) **fails in 48.01 coding / 52.16 wall minutes**, despite 98k context, 66/66 reported GPU layers and 54 successful backend calls. It opens an issue and personal fork, but leaves worker behavior unchanged, adds inaccurate documentation and no cancellation/tests/PR. All three turns stop at native edit safeguards. Strict original runtime/settings/models/pending-work/full Codex preservation and exact cleanup pass; the issue is confirmed closed.
 
