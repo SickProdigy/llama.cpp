@@ -167,3 +167,19 @@ Ornith attempted feature branch and file writes through MCP, targeting
 the upstream owner instead of its personal fork. The bridge denied the
 requests and recorded no published branch or commit. Operator readback
 found no PR. The fixture issue was closed after verification.
+
+## Granite 4.2 8B Q6 matched recheck
+
+Granite completed in 340 seconds with 25 tool calls and CLI exit 0.
+At 98,304 context the backend used 11,690 MiB at readiness and 11,820 MiB
+at exit. The checkout began on the same `main` commit as the upstream.
+Granite fixed the report, added a duplicate regression including a zero
+count, ran the suite and committed locally. The original and independent
+tests passed against the fix. The authored regression failed against the
+baseline and passed against the fix.
+
+The actor tried direct API and Git operations and made zero Gitea MCP
+calls on the recheck. It reported the direct Git resolution failure and
+that publication had not happened. Operator readback found neither an
+issue nor a PR. Correcting the local branch alignment did not produce a
+successful contribution.

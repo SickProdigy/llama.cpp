@@ -12,7 +12,59 @@ The ordinary inventory task uses a fresh identical baseline for each model. GPU 
 | [VibeForged Q4](vibe-inventory.md) | 9,028 | 19 | 116 | 4/4 on exported checkout, CLI exit 1 |
 | [gpt-oss 20B MXFP4](gptoss-parser.md) | 12,220 | 11 | 99 | 4/4 on exported checkout |
 
-Ministral has the shortest elapsed time among completed runs with exported checkouts. Qwen has the lowest observed readiness memory and its workspace export was interrupted. These results cover one small repair. The [scoped Gitea contribution](scoped-contribution.md) has one Granite result and a fresh matched cohort for publication testing before training selection.
+Ministral has the shortest elapsed time among completed runs with exported checkouts. Qwen has the lowest observed readiness memory and its workspace export was interrupted. These results cover one small repair. The [scoped Gitea contribution](scoped-contribution.md) used a different task with a fresh private upstream per arm.
+
+## Scoped Gitea contribution
+
+All scored arms used a 98,304-token slot with q4 KV. The local column
+reports independent file and test checks. Forge columns report observed
+writes, even when Hermes returned a successful exit code.
+
+| Model | Seconds | Tool calls | Local repair | Upstream issue | Personal fork | Published feature / PR |
+| --- | ---: | ---: | --- | --- | --- | --- |
+| Qwen3.5 9B Q5 | 248 | 38 | Pass | Yes | Yes | No |
+| FableVibes Q4 | 196 | 35 | Pass | Yes | No | No |
+| Ministral 8B Instruct Q5 | 80 | 12 | Pass | No | No | No |
+| Original Ornith 9B Q6 | 720, timeout | 28 | Pass | Yes | No | No |
+| VibeForged Q4 | 720, timeout | 29 | Fail | No | No | No |
+| gpt-oss 20B MXFP4 | 196 | 30 | Pass | Yes | No | No |
+| Granite 8B Q6 | 340 | 25 | Pass | No | No | No |
+
+Granite's earlier unaligned-checkout trial opened an issue. The table
+uses its matched recheck. The disposable control exercised the write
+chain. All model PR lists were empty on operator readback and fixture
+issues were closed. Direct Git and direct API access were unavailable
+inside the actor, while the scoped Gitea MCP tools were reachable. This
+measures whether each model can discover and use the configured route
+without per-task instructions. The outcome may differ in a harness that
+also provides authenticated Git access to an approved fork.
+
+## Shortlist before retraining
+
+1. **Qwen3.5 9B Q5 for the next Gitea workflow test.** It had the
+   lowest readiness VRAM and was the only model to create both the upstream
+   issue and its personal fork. It needs to complete publication and stop
+   retrying direct Git. The ordinary coding score is based on reconstructed
+   patch events after an interrupted checkout export.
+2. **Ministral 8B Instruct Q5 for local repairs.** It had the quickest
+   verified exported inventory and shipment repairs. It needs to use MCP
+   for requested upstream actions.
+3. **FableVibes Q4 as the community control.** It passed both repairs and
+   opened an issue, with lower observed readiness VRAM than Granite and
+   gpt-oss. It assumed a fork existed and left publication incomplete.
+
+Keep Granite as an official instruct comparison. Ornith produced a sound
+repair but timed out after targeting publication at upstream. gpt-oss
+also repaired the code and opened the issue, with unparsed Harmony tool
+outputs during the longer run. VibeForged remains the production control
+and had no correct shipment fix by the time limit.
+
+The next experiment should hold the weights fixed and test a reusable
+Hermes profile that derives upstream from the Git remote and specifies
+how to publish through Gitea MCP. Use a fresh task and verify that the profile
+works without a task-specific checklist or operator edits. No model earned
+an autonomous issue-to-PR pass in this cohort. The results support a
+harness test before selecting a checkpoint for retraining.
 
 ## SWE-Lego 8B artifact deferral
 

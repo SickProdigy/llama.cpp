@@ -12,7 +12,7 @@ Hermes Agent is the primary harness. [Deferred alternatives](harness-alternative
 | #5 | FableVibes Q4 | Passed both local tasks and opened an upstream issue. No published branch or PR. |
 | #5 | VibeForged v2 Q4 | Passed the ordinary coding checks. Shipment trial reached 720 seconds with unchanged code and no issue or PR. |
 | #6 | Ministral 3 8B Instruct Q5 | Fastest verified local repair on both tasks. Ended the contribution trial without a Gitea MCP call. |
-| #3 | Granite 4.2 8B Q6 | Passed both local tasks and opened an upstream issue. The initial checkout branch differed from upstream. A matched recheck is queued. |
+| #3 | Granite 4.2 8B Q6 | Passed both local tasks. Opened an issue on the initial run. The matched recheck finished the local repair without using Gitea MCP. |
 | #1 | Original Ornith 1.5 9B Q6 | Passed both local tasks and opened an upstream issue. Shipment trial reached 720 seconds after requesting branch and file writes against upstream. |
 | #4 | gpt-oss 20B MXFP4 | Passed the basic parser probe and both local tasks. Opened an upstream issue and left no PR. Longer run logged malformed Harmony outputs. |
 | #2 | SWE-Lego Qwen3 8B | Exact GGUF unverified. Source checkpoint staging and conversion exceed current space above the SSD reserve. |
