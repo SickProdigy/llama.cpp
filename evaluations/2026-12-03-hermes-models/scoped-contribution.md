@@ -119,3 +119,18 @@ push commands from the isolated workspace. It did not publish a branch
 through MCP. Git ref readback with the test identity found only the
 unchanged `main` in the fork. Operator readback found no upstream PR.
 The fixture issue was closed after verification.
+
+## VibeForged v2 Q4
+
+Vibe reached the 720-second limit after 29 tool calls. The 98,304-context
+backend used 9,028 MiB at readiness and 9,082 MiB at exit. It read the
+configured Gitea remote but also tried GitHub and direct API commands.
+The scoped bridge denied fork requests that targeted the wrong owner.
+Its last backend response generated over 24,000 tokens without a further
+tool call before the timeout.
+
+The exported checkout was unchanged. Both original tests passed, the
+independent repeat contract still failed, and no regression was added.
+Bridge state recorded no issue, published branch, commit or PR. Operator
+readback found no issue or PR. An earlier interrupted launch ended before
+actor execution, and its owned containers were removed before this trial.
