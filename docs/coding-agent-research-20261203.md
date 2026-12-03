@@ -20,6 +20,8 @@ A Gitea-specific fine-tune is not established by the sources checked. The strong
 
 ## Alternate routes to the desired workflow
 
+Hermes remains primary. The following are deferred research options; see [fallback evidence and issues](harness-alternatives.md). Resolve Hermes model/template/settings/context/tool issues first; an alternate harness comparison requires a documented reason.
+
 **Continue:** its [llama.cpp provider guide](https://docs.continue.dev/customize/model-providers/more/llamacpp) documents a local endpoint. Its [agent setup](https://docs.continue.dev/ide-extensions/agent/model-setup) describes system-message XML tools; its [MCP guide](https://docs.continue.dev/customize/deep-dives/mcp) connects external tools. This suggests a useful comparison with native function calling, not guaranteed better reliability. Pin client version and inspect actual requests: the documented format may differ from another release. Treat it as an optional alternate tool interface; editor installation is not a target milestone. Confirm actual Gitea actions if this route is selected.
 
 **Cline:** an editor-oriented candidate supporting custom endpoints through its [OpenAI-compatible provider](https://docs.cline.bot/provider-config/openai-compatible). Its [project](https://github.com/cline/cline) documents MCP integration. This is documented capability, not a locally tested combination. Qualify the chosen client build, tool format, context behavior and resource cost before recommending it. Its editor interface is optional.
@@ -32,4 +34,4 @@ A Gitea-specific fine-tune is not established by the sources checked. The strong
 
 ## Research conclusion and immediate priorities
 
-Compare complete model/client configurations before spending more on retraining. First use retained weights to test whether a different harness or a training-aligned action format removes a measured bottleneck; add SWE-Lego only after provenance/artifact and memory admission. Keep all useful historical evidence, quantify unsuccessful attempts and retain source revisions. Strong benchmark claims on larger hardware or another harness remain leads rather than P100 results. No new weights, extensions, services or training were installed by this research update.
+Compare complete model/client configurations before spending more on retraining. First test retained weights and admitted configurations in Hermes. Later, if a Hermes limitation is documented, investigate a different harness or training-aligned action format; add SWE-Lego only after provenance/artifact and memory admission. Keep all useful historical evidence, quantify unsuccessful attempts and retain source revisions. Strong benchmark claims on larger hardware or another harness remain leads rather than P100 results. No new weights, extensions, services or training were installed by this research update.

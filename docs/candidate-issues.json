@@ -29,7 +29,7 @@
     {
       "issue": 5,
       "candidate": "Qwen9B and Vibe/Fable controls",
-      "status": "retained; alternate-client comparison pending"
+      "status": "retained; Hermes-first model/config comparison pending"
     },
     {
       "issue": 6,
@@ -40,5 +40,23 @@
   "coordination": {
     "repo": "llm-training",
     "issue": 1
-  }
+  },
+  "primary_harness": "Hermes Agent",
+  "deferred_harnesses": [
+    {
+      "issue": 7,
+      "harness": "Pi",
+      "status": "deferred;16GB firsthand reports, no P100/Gitea qualification"
+    },
+    {
+      "issue": 8,
+      "harness": "OpenCode",
+      "status": "deferred; capability evidence only"
+    },
+    {
+      "issue": 2,
+      "harness": "OpenHands",
+      "status": "deferred; training-aligned route tracked with SWE-Lego"
+    }
+  ]
 }

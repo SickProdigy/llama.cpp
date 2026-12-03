@@ -2,13 +2,15 @@
 
 Updated December 3, 2026. Actual tracking issues live on the configured Gitea service under `sickprodigy/llama.cpp`; numbers below are Gitea numbers, not GitHub mirror issues. Public evidence links use GitHub. No new model inference was performed for this research pass.
 
+Hermes Agent is the primary harness. [Deferred alternatives](harness-alternatives.md) are tracked in Gitea #7/#8 and the existing SWE-Lego #2 route; compare them later only if Hermes/P100 limitations justify it.
+
 ## Prioritized queue
 
 This is an order for resolving uncertainty with limited cost, not a demonstrated quality ranking. No universal best P100 agent model is established. Keep model, quantization, client, parser and context together when comparing evidence.
 
 | Gitea issue | Candidate / current stage | Why investigate / immediate next step |
 | --- | --- | --- |
-| llama.cpp #5 | Retained Qwen 9B plus Vibe/Fable controls; historical results available | Cheapest client/interface comparison. Qwen9B has publisher documentation, P100-specific community interest and measured local history. Verify original conversion lineage and admit one alternate client using fresh equivalent tasks. |
+| llama.cpp #5 | Retained Qwen 9B plus Vibe/Fable controls; historical results available | Retained Hermes model/configuration comparison. Qwen9B has publisher documentation, P100-specific community interest and measured local history. Verify original conversion lineage and qualify Hermes settings and use fresh tasks; defer alternate-client comparison until justified. |
 | llama.cpp #6 | Retained Ministral 3 8B Instruct Q5; narrow successes, not general reliability | Outside preferred families. Local focused contribution successes are stronger evidence than generic rankings, but grounding/native failures remain. Test fresh local-code work after client/template admission. |
 | llama.cpp #3 | Granite 4.2 8B Q6; verified download, no agent qualification | Already staged official alternate family, useful without acquiring more weights. Measure template/parser and actual context fit before coding. |
 | llama.cpp #1 | Original Ornith 1.5 9B Q6; new acquisition lead | Publisher coding-agent evaluation plus firsthand Hermes reports and a known GGUF route. Our retained uncensored Q5 is a different candidate. Verify artifact/template and storage before download. |
