@@ -1,4 +1,8 @@
-# Local Hermes Gitea read defaults
+# Hermes Gitea integration
+
+Use the [issue-backed contribution profile](issue-contributions.md) for the verified Qwen P100 issue, fork and PR workflow.
+
+## Local Gitea read defaults
 
 The separate [experimental compression guard](compression-guard/README.md) is
 disabled by default. Version 0.1.2 passes 22 standalone checks and 17 native
