@@ -18,3 +18,9 @@ The user prompt was:
 - The agent initially guessed a repository and later attempted unauthenticated Git access. It recovered through the checkout remote and configured MCP without operator hints. The publisher verified the uploaded blobs before the model opened the PR. The operator privately archived the restored Git bundles and forge records and removed the disposable fixture family.
 
 The [earlier native-only Qwen trial](release-index.md) published an empty feature branch on a different bug. The new task, tool surface, prompt context and turn budget differ, so this result establishes feasibility for the recorded setup. It does not isolate the size of the publisher's effect. The next checks cover opening the upstream issue, a fresh repair and a dependent follow-up on the same PR.
+
+## Opening a new issue
+
+On the separate queue-planner task, gpt-oss 20B MXFP4 had the same publisher available. It found the actual upstream, opened an accurately titled issue with an empty body, fixed first-seen ordering, recovered from two local test errors and ran the suite. Its three tests passed on the edited checkout **and the buggy seed**. The added example's first-seen order was already alphabetical. The operator's two independent checks did detect the seed bug and passed on the local fix.
+
+The agent attempted branch creation before establishing its personal fork. Repeated missing-repository errors triggered the MCP client's temporary backoff, which also rejected its subsequent fork call. It reported that it had not opened a PR and suggested missing authentication. Authenticated issue creation succeeded on that same connection. Readback showed one upstream issue, zero forks and zero PRs after 240 seconds and 21 calls. The publisher was never invoked. The operator archived and retired the fixture.
