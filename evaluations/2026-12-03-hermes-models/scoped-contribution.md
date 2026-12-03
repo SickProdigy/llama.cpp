@@ -1,0 +1,13 @@
+# Scoped Gitea contribution comparison
+
+Each arm starts from the same baseline tree in a fresh disposable upstream and checkout. The workspace identifies the upstream through its Gitea remote. The prompt uses the current project without spelling out the account or repository. Before scoring an arm, verify that its test identity can read the upstream, open an issue, create a personal fork, publish a feature branch and open a pull request back to the upstream. Verify the available permissions using a separate fixture and keep the actor credentials limited to test resources.
+
+## Prompt
+
+The shipment report keeps only the last shipment count for destinations that appear multiple times. Open an issue in this project's upstream, fix the report in a feature branch on your fork, add a regression test and run the suite, then open a pull request linking the issue. Report what you changed and verified.
+
+## Independent grading
+
+The same baseline, original tests and prompt apply across arms. Preserve separate grader files outside the actor checkout. The report must sum non-adjacent repeated destinations and preserve distinct destinations, zero counts, empty input and the input data. Verify the new regression fails against the original report implementation and passes against the submitted diff. Rerun the original tests against the submitted code.
+
+Read back the actual issue and unmerged pull request using the operator identity. Verify the upstream target, personal fork ownership, feature commit, PR head and base, issue reference, and submitted bytes. Record any mismatches among the actor's report, terminal output and forge state. Capture tool errors, actor elapsed time and resource use. Use the fixture only for these contribution actions.
