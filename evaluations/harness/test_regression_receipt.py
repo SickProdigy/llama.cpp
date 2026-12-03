@@ -1,0 +1,53 @@
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+import regression_receipt as checker
+
+
+class ReceiptTests(unittest.TestCase):
+    def setUp(self):
+        self.args = SimpleNamespace(tests="tests", baseline="seed")
+        self.original = {"pkg.py": (b"old", 0o644), "tests/test_pkg.py": (b"old test", 0o644)}
+        self.changes = [{"path": "pkg.py", "content": "fix"},
+                        {"path": "tests/test_pkg.py", "content": "new test"}]
+
+    def verify(self):
+        return checker.verify({"files": self.changes, "baseline": "seed"}, self.original, self.args)
+
+    def test_parses_success_failure_and_infrastructure_error(self):
+        for status, ending in [(0, "OK"), (1, "FAILED (failures=1)")]:
+            result = checker.parse_suite(status, "test_work ... ok\nRan 2 tests in 0.001s\n\n" + ending + "\n")
+            self.assertEqual(result[:2], (2, status == 0))
+        with self.assertRaises(ValueError):
+            checker.parse_suite(125, "Could not start test image")
+
+    def test_phases_use_separate_code_and_tests(self):
+        with patch.object(checker, "suite", side_effect=[(2, True, ""), (3, False, ""), (3, True, "")]) as suite:
+            receipt = self.verify()
+        phases = [call.args[0] for call in suite.call_args_list]
+        self.assertEqual([files["pkg.py"][0] for files in phases], [b"old", b"old", b"fix"])
+        self.assertEqual([files["tests/test_pkg.py"][0] for files in phases], [b"old test", b"new test", b"new test"])
+        self.assertTrue(receipt["submitted_passed"])
+        self.assertEqual(receipt["submitted_tests"], 3)
+
+    def test_rejects_missing_coverage(self):
+        self.changes.pop()
+        with self.assertRaisesRegex(ValueError, "Add a discoverable regression"):
+            self.verify()
+
+    def test_rejects_ineffective_regression_or_failing_submission(self):
+        for outcomes, reason in (([True, True], "also pass"), ([False], "already fails"),
+                                 ([True, False, False], "Submitted suite failed")):
+            with self.subTest(reason=reason), patch.object(checker, "suite", side_effect=[(2, result, "") for result in outcomes]):
+                with self.assertRaisesRegex(ValueError, reason):
+                    self.verify()
+
+    def test_rejects_path_outside_snapshot(self):
+        self.changes[0]["path"] = "../file"
+        with self.assertRaisesRegex(ValueError, "Invalid project path"):
+            self.verify()
+
+
+if __name__ == "__main__":
+    unittest.main()

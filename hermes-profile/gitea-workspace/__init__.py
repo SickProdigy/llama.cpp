@@ -1,6 +1,6 @@
 """Publish a model-edited Git workspace through the configured Gitea MCP service."""
 from pathlib import Path, PurePosixPath
-import hashlib,json,subprocess,re
+import hashlib,json,subprocess,re,socket
 PREFIX='mcp__mcp_gitea_hermes__'
 TOOLSET='gitea-workspace'
 
@@ -14,12 +14,35 @@ def decode(value):
   return value
  raise RuntimeError('Unexpected nested MCP result')
 
+def request_regression_receipt(socket_path, baseline, files):
+    request = json.dumps({"baseline": baseline, "files": files}, ensure_ascii=False)
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as channel:
+            channel.settimeout(300)
+            channel.connect(socket_path)
+            channel.sendall(request.encode() + b"\n")
+            with channel.makefile("rb") as stream:
+                reply = json.loads(stream.readline(16384))
+    except (OSError, ValueError) as error:
+        raise ValueError("Regression verification unavailable: " + str(error)) from error
+    if not isinstance(reply, dict):
+        raise ValueError("Invalid regression receipt")
+    if "error" in reply:
+        raise ValueError(str(reply["error"]))
+    receipt = reply.get("receipt")
+    if (not isinstance(receipt, dict) or receipt.get("submitted_passed") is not True
+            or receipt.get("old_code_failed") is not True):
+        raise ValueError("Incomplete regression receipt")
+    return receipt
+
+
 class Publisher:
- def __init__(self,root,baseline_ref,transport,allowed_upstreams,allowed_paths,public_url='https://gitea.rcs1.top',allowed_path_prefixes=(),explicit_object_ids=False):
+ def __init__(self,root,baseline_ref,transport,allowed_upstreams,allowed_paths,public_url='https://gitea.rcs1.top',allowed_path_prefixes=(),explicit_object_ids=False,regression_socket=None):
   self.root=Path(root).resolve();self.baseline=baseline_ref;self.transport=transport;self.allowed=frozenset(allowed_upstreams);self.paths=frozenset(allowed_paths);self.public=public_url.rstrip('/');self.last=None
   self.prefixes=tuple(allowed_path_prefixes or ())
   if type(explicit_object_ids) is not bool:raise ValueError('explicit_object_ids must be a boolean')
   self.explicit_object_ids=explicit_object_ids
+  self.regression_socket=regression_socket
   for prefix in self.prefixes:
    if not isinstance(prefix,str) or not prefix.endswith('/') or PurePosixPath(prefix).is_absolute() or not PurePosixPath(prefix).parts or '..' in PurePosixPath(prefix).parts or '.git' in PurePosixPath(prefix).parts or chr(92) in prefix or prefix!=str(PurePosixPath(prefix))+'/':raise ValueError('Allowed path prefixes must be normalized relative directory paths ending in /')
  def git(self,*args):return subprocess.check_output(['git','-C',str(self.root),*args])
@@ -97,6 +120,9 @@ class Publisher:
    files.append(entry)
   fingerprint=hashlib.sha256(json.dumps([fork_owner,fork_repo,branch_name,expected],sort_keys=True).encode()).hexdigest()
   if fingerprint==self.last:raise ValueError('These exact workspace changes were already published')
+  receipt=None
+  if self.regression_socket:
+   receipt=request_regression_receipt(self.regression_socket,self.baseline,files)
   result=self.native('create_or_update_file',{'owner':fork_owner,'repo':fork_repo,'branch_name':branch_name,'message':commit_message,'files':files});verified=[]
   verified_commit=None
   if self.explicit_object_ids:
@@ -110,8 +136,10 @@ class Publisher:
    elif not isinstance(remote,dict) or remote.get('sha')!=sha:raise RuntimeError('Commit returned but blob verification failed: '+name)
    verified.append({'path':name,'verified':True,('blob_sha' if self.explicit_object_ids else 'sha'):sha,'url':self.public+'/'+fork_owner+'/'+fork_repo+'/src/branch/'+branch_name+'/'+name})
   self.last=fingerprint
-  if self.explicit_object_ids:return {'ok':True,'verified_commit_sha':verified_commit,'commit_url':self.public+'/'+fork_owner+'/'+fork_repo+'/commit/'+verified_commit,'result':result,'files':verified,'checks_executed_by_this_tool':False}
-  return {'ok':True,'result':result,'files':verified,'checks_executed_by_this_tool':False}
+  response={'ok':True,'result':result,'files':verified,'checks_executed_by_this_tool':bool(receipt)}
+  if receipt:response['regression_receipt']=receipt
+  if self.explicit_object_ids:response.update(verified_commit_sha=verified_commit,commit_url=self.public+'/'+fork_owner+'/'+fork_repo+'/commit/'+verified_commit)
+  return response
  def handle(self,args):
   try:return json.dumps(self.publish(**args),ensure_ascii=False)
   except (ValueError,RuntimeError,subprocess.CalledProcessError,UnicodeError) as e:return json.dumps({'error':str(e)})
@@ -120,6 +148,7 @@ def register(ctx):
  from tools.registry import registry
  root=ctx.get_config('workspace_root','');baseline=ctx.get_config('baseline_ref','')
  if not root or not baseline:raise ValueError('gitea-workspace requires an explicit selected workspace root and baseline ref')
- p=Publisher(root,baseline,registry.dispatch,ctx.get_config('allowed_upstream_repositories',[]),ctx.get_config('allowed_paths',[]),ctx.get_config('public_url','https://gitea.rcs1.top'),allowed_path_prefixes=ctx.get_config('allowed_path_prefixes',[]),explicit_object_ids=ctx.get_config('explicit_object_ids',False))
+ p=Publisher(root,baseline,registry.dispatch,ctx.get_config('allowed_upstream_repositories',[]),ctx.get_config('allowed_paths',[]),ctx.get_config('public_url','https://gitea.rcs1.top'),allowed_path_prefixes=ctx.get_config('allowed_path_prefixes',[]),explicit_object_ids=ctx.get_config('explicit_object_ids',False),regression_socket=ctx.get_config('regression_socket',None))
  schema={'name':'gitea_commit_workspace','description':'Commit the selected local Git workspace changes to an existing personal-fork feature branch through Gitea MCP. Includes committed and uncommitted changes since the frozen baseline. Verifies remote blob hashes. Does not run tests: execute appropriate checks before publishing.','parameters':{'type':'object','properties':{k:{'type':'string','minLength':1} for k in ['fork_owner','fork_repo','branch_name','commit_message']},'required':['fork_owner','fork_repo','branch_name','commit_message'],'additionalProperties':False}}
+ if p.regression_socket:schema['description']='Publish tested workspace changes to the personal-fork feature branch through Gitea MCP. The configured project checker requires an effective regression that fails on the original code and passes on the submitted code. Fix a rejected regression and retry. Verifies remote blobs.'
  ctx.register_tool(name=schema['name'],toolset=TOOLSET,schema=schema,handler=p.handle)

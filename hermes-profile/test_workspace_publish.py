@@ -24,6 +24,20 @@ class Publication(unittest.TestCase):
  def test_existing_and_new_files_are_published_and_verified(self):
   (self.root/'code.py').write_text('new\n');(self.root/'tests').mkdir();(self.root/'tests/test_code.py').write_text('test\n');r=self.publish();self.assertTrue(r['ok']);self.assertEqual(len(r['files']),2);self.assertTrue(all(f['verified'] for f in r['files']));self.assertFalse(r['checks_executed_by_this_tool']);writes=[a for n,a in self.calls if n.endswith('create_or_update_file')];self.assertEqual(writes[0]['files'][0]['sha'],blob(b'old\n'))
   self.assertNotIn('verified_commit_sha',r);self.assertTrue(all('sha' in f and 'blob_sha' not in f for f in r['files']));self.assertFalse(any(n.endswith('branch_read') for n,a in self.calls))
+ def test_regression_gate_precedes_remote_write(self):
+  from unittest.mock import patch
+  self.p.regression_socket='/selected/gate.sock'
+  (self.root/'code.py').write_text('fix\n')
+  with patch.object(m,'request_regression_receipt',side_effect=ValueError('old code also passes')):
+   with self.assertRaisesRegex(ValueError,'also passes'): self.publish()
+  self.assertFalse(any(name.endswith('create_or_update_file') for name,_ in self.calls))
+  receipt={'submitted_passed':True,'old_code_failed':True}
+  with patch.object(m,'request_regression_receipt',return_value=receipt) as check:
+   result=self.publish()
+  self.assertTrue(result['checks_executed_by_this_tool'])
+  self.assertEqual(result['regression_receipt'],receipt)
+  self.assertEqual(check.call_args.args[1],self.base)
+  self.assertEqual(check.call_args.args[2][0]['content'],'fix\n')
  def enable_explicit_ids(self,branch='fix',missing=False):
   original=self.transport
   def transport(name,args):

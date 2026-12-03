@@ -114,3 +114,18 @@ checks pass, including pinned snapshot verification, missing metadata, deletions
 and the existing 40-character branch behavior. This option has not yet received
 a real native transport or model-quality qualification. The running Announcer
 comparison uses its previously pinned 0.1.3 copy, without this option.
+
+### Require a regression before publishing a Python repair
+
+Version 0.1.5 supports an optional `regression_socket` setting for selected unittest projects. The operator starts the [receipt service](../../evaluations/harness/regression_receipt.py) in an environment with Docker access and the selected baseline repository. Expose only its Unix socket to the isolated Hermes gateway. Use a private directory accessible to the operator and gateway account and a pinned local test image with the project's dependencies.
+
+```bash
+python3 evaluations/harness/regression_receipt.py \
+  --socket /private/selected-project/receipt.sock \
+  --repository /path/to/upstream-checkout --baseline "$BASELINE_SHA" \
+  --image "$TEST_IMAGE_DIGEST" --tests tests
+```
+
+Configure `regression_socket` with the socket path inside the gateway and use the same full commit SHA for `baseline_ref`. Choose `--tests .` for root-level unittest suites. Each phase runs in a fresh, network-isolated Docker container. Only regular files from the Git archive and proposed edits enter those containers. Operator-supplied dependencies can be mounted read-only. The gateway receives a short result before the first file write to the fork branch.
+
+The original suite must pass. At least one changed test must be discovered, the proposed tests must fail with the original code, and the proposed suite must pass on the patch. The receipt compares the entire submission with the selected baseline. Check a later dependent change against its own starting commit when assessing its additional coverage. Review behavior, scope and independent cases separately. The setting is off by default and intended for projects where regression coverage is appropriate.
