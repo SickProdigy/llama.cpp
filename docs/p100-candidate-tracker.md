@@ -8,7 +8,7 @@ Hermes Agent is the primary harness. [Deferred alternatives](harness-alternative
 
 | Gitea issue | Candidate | Verified stage |
 | --- | --- | --- |
-| #5 | Qwen3.5 9B Q5 | Opened a shipment issue and fork. On release selection it fixed numeric ordering and created a fork branch, but both remote heads stayed at the seed. |
+| #5 | Qwen3.5 9B Q5 | Opened a shipment issue and fork. The native release-selection branch stayed at the seed. With the workspace publisher it delivered a verified settings-reader upstream PR and effective regression in 252 seconds. Its final link used the internal host. |
 | #5 | FableVibes Q4 | Opened a shipment issue. On release selection it fixed ordering, added a meaningful regression and created a personal fork branch. The fix required an undeclared dependency and the branch stayed at the seed. |
 | #5 | VibeForged v2 Q4 | Passed the ordinary coding checks. Shipment trial reached 720 seconds with unchanged code and no issue or PR. |
 | #6 | Ministral 3 8B Instruct Q5 | Fastest verified inventory and shipment repairs. On release selection it called Gitea but repeatedly supplied its personal account as an organization. The local fix required an undeclared dependency and its regression passed on the buggy seed. |
@@ -17,7 +17,7 @@ Hermes Agent is the primary harness. [Deferred alternatives](harness-alternative
 | #4 | gpt-oss 20B MXFP4 | Passed the parser probe and both local tasks, with historical Harmony parsing errors. On release selection it made a dependency-free fix and a personal fork branch, then timed out without a regression or published changes. |
 | #2 | SWE-Lego Qwen3 8B | Exact GGUF unverified. Source checkpoint staging and conversion exceed current space above the SSD reserve. |
 
-The [matched stable-release comparison](../evaluations/2026-12-03-hermes-models/release-retest.md) identifies Qwen and gpt-oss for a controlled workspace-publisher trial. FableVibes is the community control.
+The [workspace-publisher report](../evaluations/2026-12-03-hermes-models/workspace-publisher.md) records the first verified existing-issue Qwen PR in this cohort. The [matched stable-release comparison](../evaluations/2026-12-03-hermes-models/release-retest.md) identifies Qwen and gpt-oss for a controlled workspace-publisher trial. FableVibes is the community control.
 
 OpenHands LM7B remains a lower-priority research comparison, not a newly queued download. DeepSeek remains of interest, but an exact supported checkpoint and fit plan must be identified before opening a model-testing issue. The old unsupported-architecture file is not evidence against every DeepSeek model. Other families can enter when new evidence justifies a specific test.
 

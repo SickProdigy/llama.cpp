@@ -87,6 +87,8 @@ With the full Gitea skills synchronized, [timezone cutoff](event-window.md) and 
 
 The [matched stable-release retest](release-retest.md) compared FableVibes, Ministral and gpt-oss with the earlier Qwen and Codex runs. All four local models fixed numeric ordering. FableVibes and gpt-oss also created personal fork branches. Every local model left the fix unpublished. gpt-oss is the independent-family candidate for the next publication test.
 
+The [workspace-publisher trial](workspace-publisher.md) subsequently produced a verified Qwen upstream PR on a fresh existing-issue repair in 252 seconds. The final URL used the internal host.
+
 ## Fixture retirement
 
 On December 3 the operator archived and removed 135 verified disposable repositories from the two test accounts. Authenticated readback confirmed their removal. The private archive contains independently restored Git bundles, issue and review records, and 79 PR patches. Of those PRs, 35 targeted two real upstream projects. The owner approved closing all 35 before removing their source forks. The upstream repositories remain available, and the archived heads and patches preserve the two proposed bug fixes for review. Historical fixture URLs in the reports can now return 404.

@@ -1,0 +1,20 @@
+# Publishing a tested local checkout from Hermes
+
+## Existing upstream issue
+
+Qwen3.5 9B Q5_K_M completed a fresh settings-reader repair in **252 seconds and 24 tool calls**. The actor found the upstream issue from its Git remote, used the personal Gitea fork, ran the suite, published its local changes with `gitea_commit_workspace`, and opened upstream PR #2 linking issue #1. The operator cloned the PR head `63bd8cd21a67ff8b7d075877d4aaccf2eee974a6`. Its two changed files matched the local checkout byte for byte, and upstream main still pointed to seed `f574669f103e338ebfee84c40baa0591c34992bc`.
+
+The reader had dropped settings whose values contained another equals sign. On the submitted commit, the three project tests, two original tests and two independent contract tests passed, including repeated equals signs, whitespace, iterator input, duplicate keys and ignored lines. The model's new regression failed on the buggy seed. The suite also passed with site packages disabled. One reporting defect remained. The issue reference and PR number were correct, but the final PR link used the internal Docker host and port.
+
+The user prompt was:
+
+> Please fix the settings reader bug reported in this project's upstream tracker. Add a regression test, run the suite, and send the fix back to upstream in a pull request from a feature branch in your fork. Link the issue and tell me what you verified.
+
+### Conditions
+
+- The run used the P100, b12921, one 65,536-token slot, q4 K/V, seed 4271, six CPU threads and automatic layer placement. With the everyday server loaded, combined readiness was 15,368 MiB. The session had a 60-turn or 20-minute cap after loading.
+- An isolated Hermes gateway used the same image as the owner's deployment and the same two Gitea skills, explicitly preloaded. The model saw native terminal, file, Gitea MCP and the [workspace publisher](../../hermes-profile/gitea-workspace/README.md). The profile supplied a reusable instruction to infer upstream from the checkout and use the publisher for tested changes when available. Its writable scope covered the implementation and tests in the selected clean checkout.
+- Both live MCP endpoints advertised 25 tools and authenticated as the same Gitea actor. The everyday endpoint restricted `repo_read` to listing repositories. The evaluation connection also exposed `repo_read(method=get)`, which the publisher needs to verify the personal fork's parent. An initial profile-isolation attempt exited before inference with zero model tokens. It was retired and a dedicated gateway ran the scored session.
+- The agent initially guessed a repository and later attempted unauthenticated Git access. It recovered through the checkout remote and configured MCP without operator hints. The publisher verified the uploaded blobs before the model opened the PR. The operator privately archived the restored Git bundles and forge records and removed the disposable fixture family.
+
+The [earlier native-only Qwen trial](release-index.md) published an empty feature branch on a different bug. The new task, tool surface, prompt context and turn budget differ, so this result establishes feasibility for the recorded setup. It does not isolate the size of the publisher's effect. The next checks cover opening the upstream issue, a fresh repair and a dependent follow-up on the same PR.
