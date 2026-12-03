@@ -4,6 +4,7 @@ The operator runs this outside Hermes. Only its private Unix socket is shared
 with the selected gateway. Each suite runs in a fresh, offline Docker container.
 """
 import argparse
+import hashlib
 import io
 import json
 import os
@@ -88,6 +89,15 @@ def parse_suite(status, output):
     return count, passed, output[-900:]
 
 
+def tested_tree_digest(files):
+    """Fingerprint the entire tested Git tree, including executable bits."""
+    entries = []
+    for name, (data, mode) in sorted(files.items()):
+        blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+        entries.append([name, "100755" if mode & 0o111 else "100644", blob])
+    return hashlib.sha256(json.dumps(entries, separators=(",", ":")).encode()).hexdigest()
+
+
 def verify(request, original, settings):
     if request["baseline"] != settings.baseline:
         raise ValueError("Verification service has a different baseline")
@@ -127,7 +137,7 @@ def verify(request, original, settings):
     final_count, final_pass, detail = suite(edited, settings)
     if not final_pass or final_count < count:
         raise ValueError("Submitted suite failed or lost original coverage. " + detail)
-    return {"baseline_tests": count, "old_code_with_proposed_tests": red_count,
+    return {"tested_tree": tested_tree_digest(edited), "baseline_tests": count, "old_code_with_proposed_tests": red_count,
             "old_code_failed": True, "submitted_tests": final_count,
             "submitted_passed": True, "changed_tests": test_changes}
 
@@ -143,6 +153,8 @@ def main():
         normalized(args.tests)
     original = load_commit(args.repository, args.baseline)
 
+    tested_trees = set()
+
     class Handler(socketserver.StreamRequestHandler):
         def handle(self):
             self.connection.settimeout(10)
@@ -150,7 +162,15 @@ def main():
                 data = self.rfile.readline(MAX_REQUEST + 1)
                 if len(data) > MAX_REQUEST or not data.endswith(b"\n"):
                     raise ValueError("Invalid request size")
-                result = {"receipt": verify(json.loads(data), original, args)}
+                request = json.loads(data)
+                if request.get("method") == "check_tree":
+                    if request.get("baseline") != args.baseline or request.get("tree") not in tested_trees:
+                        raise ValueError("Publish the tested workspace with gitea_commit_workspace before opening this PR. The remote change has no passing receipt for this upstream base.")
+                    result = {"verified": True}
+                else:
+                    receipt = verify(request, original, args)
+                    tested_trees.add(receipt["tested_tree"])
+                    result = {"receipt": receipt}
             except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as exc:
                 result = {"error": str(exc)[:1500]}
             self.wfile.write(json.dumps(result).encode() + b"\n")

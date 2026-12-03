@@ -126,3 +126,5 @@ creation tool then requires the upstream issue number, reads that issue
 through the configured MCP account, and adds its public link to the PR body.
 An existing closing instruction in the supplied description is preserved.
 Set `public_url` to the owner-facing forge origin.
+
+Version 0.1.10 resolves both branch tips, checks the feature against its shared upstream history, and rejects empty changes before creating a PR. The workspace-only profile inherits the workspace publisher's regression socket. The focused plugin also accepts an explicit `regression_socket` setting. The matching receipt service must have passed the complete proposed file tree against the current upstream base. Re-run publication and verification after a service restart. A successful response includes `verified_base_sha`, `verified_head_sha` and `changed_paths` from PR verification. If the refs move during creation, the tool returns the existing PR URL for inspection.

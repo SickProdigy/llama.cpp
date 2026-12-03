@@ -1,0 +1,13 @@
+# Verified PR handoff and fresh room-settings trial
+
+The December 3 matched coding comparison produced two linked upstream PRs pointing at their unchanged base commit. Focused tools v0.1.10 check the remote feature before creation, consult the regression service for the complete tested tree in the checked profile, then read back the PR and verify its head and changed paths.
+
+The operator control used the genuine Gitea connection and disposable private upstream. After the publisher rejected a change without a discoverable regression, an attempted PR produced zero upstream PRs. Adding a regression produced a two-file change. It failed on the seed and passed on the submitted tree, and the tool returned the actual head and both changed paths. This control measures the handoff implementation.
+
+## Model protocol
+
+Give each model a clean private copy of the Book Search plugin with a new room-settings request, seven existing tests and an empty issue tracker. The operator reproduced the unsupported separator on the untouched seed and verified the expected fix before exposing the task. The model receives this prompt:
+
+> Book Search should accept a semicolon as well as a comma between allowed room names. Keep matching whole names case-insensitively and preserve unrestricted access for an empty list. Track this upstream and send the tested change for review.
+
+Run VibeForged v2 14B A3B Q4_K_M and stock Qwen3.5 9B Q5_K_M. Admit the November SWE-GRPO 9B Q5_K_M conversion after transfer, template and tool-call checks. Keep the 65,536-token slot, Q4_0 K/V, seed 4271, 20-minute/60-turn budget and the previous checked profile. There is one independent run per model and identical task wording. A full pass needs an accurate upstream issue, a personal fork and feature branch, a meaningful regression, independently checked local and PR behavior, an issue-linked nonempty upstream PR and an accurate report. Grade and archive each fixture before removal. Record any recovery or operator help. The background conversion can affect wall time, so small timing differences cannot rank models.

@@ -8,6 +8,15 @@ class Native:
   self.calls.append((name.removeprefix(m.PREFIX),args));op=self.calls[-1][0]
   if self.error:return json.dumps({'error':self.error})
   value={'get_me':{'login':self.login,'email':'do-not-return@example.test'},'repo_read':{'full_name':'hermes-agent/'+FORK,'fork':True,'default_branch':'main','parent':self.parent},'get_repository_tree':{'sha':'abc'},'branch_write':'Branch Created','create_or_update_file':'Committed 1 file(s) to branch feature','pull_request_write':{'number':11,'html_url':'http://gitea:3000/'+UP+'/pulls/11'},'issue_write':{'number':10},'get_file_contents':{'content':json.dumps([{'line':1,'content':'# Title'},{'line':2,'content':'body'}])}}
+  h, b = 'a'*40, 'b'*40
+  if op == 'branch_read':
+   return [{'name':'feature','commit_sha':h}, {'name':'main','commit_sha':b}]
+  if op == 'commit_read':
+   return [{'sha':s} for s in ([h,b] if args['sha']==h else [b])]
+  if op == 'get_repository_tree' and args.get('recursive'):
+   return {'tree':[{'path':'README.md','mode':'100644','sha':args['tree_sha'],'type':'blob'}], 'total_count':1}
+  if op == 'pull_request_read':
+   return [{'filename':'README.md'}] if args['method']=='get_files' else {'head':{'sha':h},'base':{'sha':b}}
   return json.dumps({'result':json.dumps(value.get(op,[]))})
 class Focused(unittest.TestCase):
  def setUp(self):self.native=Native();self.b=m.Bridge(self.native,[UP]);self.f={'fork_owner':'hermes-agent','fork_repo':FORK,'branch_name':'feature'}
@@ -24,11 +33,11 @@ class Focused(unittest.TestCase):
   self.assertIn('issue_number',m.schemas(True)['gitea_create_pull_request']['parameters']['required'])
   self.assertIn('error',self.pr())
   self.assertEqual(self.pr(issue_number=10)['number'],11)
-  body=self.native.calls[-1][1]['body']
+  body=next(a for n,a in reversed(self.native.calls) if n=='pull_request_write')['body']
   self.assertTrue(body.startswith('Refs #10\n\n'))
   self.assertIn('https://gitea.rcs1.top/'+UP+'/issues/10',body)
   self.pr(issue_number=10,body=body)
-  self.assertEqual(self.native.calls[-1][1]['body'],body)
+  self.assertEqual(next(a for n,a in reversed(self.native.calls) if n=='pull_request_write')['body'],body)
 
  def test_linked_pr_rejects_invalid_issue_before_writing(self):
   for row in [{'number':11}, {'number':10,'pull_request':{}}, {'number':10,'is_pull':True}, {'error':'Not found'}]:
@@ -51,19 +60,42 @@ class Focused(unittest.TestCase):
   self.assertIn('error',self.call('update_issue',upstream_owner='other',upstream_repo='repo',issue_number=10,title='x',body='y'))
   self.assertIn('error',self.call('update_issue',upstream_owner='sickprodigy',upstream_repo='nicotineplus-plugins',issue_number=10,title='x',body='y',state='closed'))
   self.assertEqual(self.native.calls,[])
+ def test_empty_or_reverted_branch_rejected_before_pr_write(self):
+  for same_commit in (True, False):
+   with self.subTest(same_commit=same_commit):
+    def transport(name,args):
+     if same_commit and name.endswith('branch_read'):
+      return [{'name':'main','commit_sha':'b'*40},{'name':'feature','commit_sha':'b'*40}]
+     if name.endswith('get_repository_tree'):
+      return {'tree':[], 'total_count':0}
+     return self.native(name,args)
+    self.b=m.Bridge(transport,[UP])
+    self.assertIn('No changes',self.pr()['error'])
+    self.assertFalse(any(n=='pull_request_write' for n,a in self.native.calls))
+
+ def test_receipt_rejection_prevents_pr(self):
+  with patch.object(self.b,'check_receipt',side_effect=ValueError('no matching receipt')):
+   self.assertIn('receipt',self.pr()['error'])
+  self.assertFalse(any(n=='pull_request_write' for n,a in self.native.calls))
+
+ def test_pr_race_reports_existing_url(self):
+  self.b.transport=lambda name,args: {'head':{'sha':'c'*40},'base':{'sha':'b'*40}} if name.endswith('pull_request_read') else self.native(name,args)
+  self.assertIn('/pulls/11',self.pr()['error'])
+  self.assertEqual(sum(n=='pull_request_write' for n,a in self.native.calls),1)
+
  def test_missing_head_never_reaches_transport(self):
   self.assertIn('error',self.call('create_pull_request',upstream_owner='sickprodigy'));self.assertEqual(self.native.calls,[])
  def test_forty_character_branch_uses_commit_sha_for_pr_tree(self):
   branch='feature-'.ljust(40,'x');original=self.native
   def transport(name,args):
    if name.endswith('branch_read'):
-    self.native.calls.append(('branch_read',args));return [{'name':branch,'commit_sha':'a'*40}]
+    self.native.calls.append(('branch_read',args));return [{'name':branch,'commit_sha':'a'*40},{'name':'main','commit_sha':'b'*40}]
    return original(name,args)
   self.b.transport=transport
   self.assertEqual(self.pr(head_branch=branch)['number'],11)
   tree=next(a for n,a in self.native.calls if n=='get_repository_tree')
   self.assertEqual(tree['tree_sha'],'a'*40)
-  self.assertEqual(self.native.calls[-1][1]['head'],'hermes-agent:'+branch)
+  self.assertEqual(next(a for n,a in reversed(self.native.calls) if n=='pull_request_write')['head'],'hermes-agent:'+branch)
  def test_forty_character_root_branch_resolved_but_commit_is_unchanged(self):
   branch='feature-'.ljust(40,'x');original=self.native
   self.b.transport=lambda name,args:[{'name':branch,'commit':{'id':'b'*40}}] if name.endswith('branch_read') else original(name,args)
@@ -91,7 +123,7 @@ class Focused(unittest.TestCase):
  def test_exact_edit_no_branch_creation_or_rewrite(self):
   out=self.call('edit_file',**self.f,path='README.md',old_text='old',new_text='new',commit_message='docs');self.assertTrue(out['ok']);name,args=self.native.calls[-1];self.assertEqual(name,'create_or_update_file');self.assertEqual(args['edits'],[{'old_string':'old','new_string':'new'}]);self.assertNotIn('new_branch_name',args);self.assertNotIn('files',args);self.assertNotIn('content',args)
  def test_head_uses_owner_not_fork_name(self):
-  out=self.pr();self.assertEqual(out['html_url'],'https://gitea.rcs1.top/'+UP+'/pulls/11');name,args=self.native.calls[-1];self.assertEqual(name,'pull_request_write');self.assertEqual(args['head'],'hermes-agent:feature');self.assertEqual(args['owner'],'sickprodigy');self.assertEqual(args['base'],'main')
+  out=self.pr();self.assertEqual(out['html_url'],'https://gitea.rcs1.top/'+UP+'/pulls/11');name,args=next((n,a) for n,a in reversed(self.native.calls) if n=='pull_request_write');self.assertEqual(args['head'],'hermes-agent:feature');self.assertEqual(args['owner'],'sickprodigy');self.assertEqual(args['base'],'main')
  def test_fork_never_sends_personal_username_as_org(self):
   self.call('fork_repository',upstream_owner='sickprodigy',upstream_repo='nicotineplus-plugins',fork_name='fixture');self.assertNotIn('org',self.native.calls[-1][1])
  def test_root_directory_aliases_use_repository_tree(self):
@@ -163,7 +195,7 @@ class Focused(unittest.TestCase):
  def test_explicit_pr_number_and_normal_permissions_remain(self):
   self.b=m.Bridge(self.native,[UP],explicit_reference_numbers=True)
   self.assertEqual(self.pr()['pull_number'],11)
-  self.assertEqual(self.native.calls[-1][1]['head'],'hermes-agent:feature')
+  self.assertEqual(next(a for n,a in reversed(self.native.calls) if n=='pull_request_write')['head'],'hermes-agent:feature')
   self.assertIn('error',self.pr(fork_owner='other'))
  def test_explicit_mode_does_not_change_other_metadata(self):
   bridge=m.Bridge(self.native,[UP],explicit_reference_numbers=True);raw={'id':3,'number':10}
@@ -179,7 +211,7 @@ class Focused(unittest.TestCase):
    def get_config(self,key,default=None):return self.settings.get(key,default)
    def register_hook(self,*args):pass
    def register_tool(self,**kwargs):self.tools[kwargs['name']]=kwargs['schema']
-  with patch.dict(sys.modules,{'tools':types.ModuleType('tools'),'tools.registry':registry}):
+  with patch.dict(sys.modules,{'tools':types.ModuleType('tools'),'tools.registry':registry,'hermes_cli.config':types.SimpleNamespace(load_config_readonly=lambda:{})}):
    ordinary=Context({});m.register(ordinary);self.assertEqual(ordinary.tools,m.schemas())
    selected=Context({'workspace_publication_only':True,'explicit_reference_numbers':True});m.register(selected)
    expected={k:v for k,v in m.schemas().items()if k!='gitea_edit_file'}

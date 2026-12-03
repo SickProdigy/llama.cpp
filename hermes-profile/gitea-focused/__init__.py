@@ -4,7 +4,7 @@ No credentials, HTTP client, shell, implicit retries or model-specific defaults.
 Native tools remain registered for transport but should be hidden by toolset config.
 """
 from functools import partial
-import json,re
+import hashlib, json, re, socket
 from pathlib import PurePosixPath
 
 PREFIX = 'mcp__mcp_gitea_hermes__'
@@ -64,7 +64,8 @@ def decode(value):
  raise MCPFailure('Unexpected nested MCP response')
 
 class Bridge:
- def __init__(self,transport,allowed_upstream_repositories,public_url='https://gitea.rcs1.top',explicit_reference_numbers=False, require_linked_issue=False):
+ def __init__(self,transport,allowed_upstream_repositories,public_url='https://gitea.rcs1.top',explicit_reference_numbers=False, require_linked_issue=False, regression_socket=None):
+  self.regression_socket = regression_socket
   self.transport=transport
   self.allowed=frozenset(allowed_upstream_repositories)
   self.public_url=public_url.rstrip('/')
@@ -94,6 +95,8 @@ class Bridge:
  def tree_ref(self,owner,repo,ref,branch_required=False):
   # Gitea's tree endpoint interprets a 40-character ref as an object ID.
   if len(ref)!=40 or (not branch_required and re.fullmatch(r'[0-9a-fA-F]{40}',ref)):return ref
+  return self.branch_sha(owner,repo,ref)
+ def branch_sha(self,owner,repo,ref):
   previous=None
   for page in range(1,51):
    rows=self.native('branch_read',{'method':'list','owner':owner,'repo':repo,'per_page':100,'page':page})
@@ -108,6 +111,118 @@ class Bridge:
     return sha
    if len(rows)<100:break
   raise ValueError('Branch not found for tree lookup: '+ref)
+ def remote_entries(self, owner, repo, sha):
+  files = {}
+  for page in range(1, 51):
+   result = self.native('get_repository_tree', dict(owner=owner, repo=repo, tree_sha=sha, recursive=True, page=page, per_page=100))
+   rows = result.get('tree') if isinstance(result, dict) else None
+   if not isinstance(rows, list):
+    raise ValueError('Could not read the remote tree for ' + sha)
+   for entry in rows:
+    if entry['type'] != 'tree':
+     path = entry['path']
+     if path in files or not re.fullmatch(r'[0-9a-f]{40}', entry['sha']):
+      raise ValueError('Incomplete or repeated remote tree metadata')
+     files[path] = (entry['mode'], entry['sha'])
+   total = result.get('total_count')
+   if type(total) is int:
+    # Some Gitea versions ignore per_page and return the entire tree.
+    if page == 1:
+     seen = 0
+    seen += len(rows)
+    if seen >= total:
+     return files
+    if not rows:
+     break
+   elif len(rows) < 100 and not result.get('truncated'):
+    return files
+  raise ValueError('Could not verify the complete remote tree')
+
+ def common_commit(self, base_repo, base, fork_repo, head):
+  # The configured MCP exposes commit lists but may omit the compare operation.
+  histories = [[], []]
+  done = [False, False]
+  for page in range(1, 51):
+   for index, (repo, tip) in enumerate(((fork_repo, head), (base_repo, base))):
+    if done[index]:
+     continue
+    rows = self.native('commit_read', dict(method='list', **repo, sha=tip, page=page, per_page=100))
+    if not isinstance(rows, list):
+     raise ValueError('Could not verify branch history')
+    ids = [row['sha'] for row in rows]
+    if page == 1 and ids[:1] != [tip]:
+     raise ValueError('Gitea did not return history for the requested commit')
+    if any(sha in histories[index] for sha in ids):
+     raise ValueError('Commit history pagination did not advance')
+    histories[index].extend(ids)
+    done[index] = len(ids) < 100
+   upstream_history = set(histories[1])
+   common = next((sha for sha in histories[0] if sha in upstream_history), None)
+   if common:
+    return common
+   if all(done):
+    break
+  raise ValueError('Could not establish a shared base for the proposed PR')
+
+ def check_receipt(self, base, entries):
+  if not self.regression_socket:
+   return
+  manifest = [[name, *entries[name]] for name in sorted(entries)]
+  digest = hashlib.sha256(json.dumps(manifest, separators=(',', ':')).encode()).hexdigest()
+  try:
+   with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as channel:
+    channel.settimeout(10)
+    channel.connect(self.regression_socket)
+    channel.sendall(json.dumps(dict(method='check_tree', baseline=base, tree=digest)).encode() + b'\n')
+    with channel.makefile('rb') as stream:
+     result = json.loads(stream.readline(16384))
+  except (OSError, ValueError) as error:
+   raise ValueError('Cannot confirm the tested workspace: ' + str(error)) from error
+  if not isinstance(result, dict) or result.get('verified') is not True:
+   raise ValueError(result.get('error', 'The remote change has no matching regression receipt') if isinstance(result, dict) else 'Missing regression receipt')
+
+ def submit_pr(self, args):
+  upstream = dict(owner=args['upstream_owner'], repo=args['upstream_repo'])
+  fork = dict(owner=args['fork_owner'], repo=args['fork_repo'])
+  head = self.branch_sha(**fork, ref=args['head_branch'])
+  base = self.branch_sha(**upstream, ref=args['base_branch'])
+  empty = 'No changes to review. Publish the fix to the personal feature branch before opening a PR.'
+  if head == base:
+   raise ValueError(empty)
+  common = self.common_commit(upstream, base, fork, head)
+  if common == head:
+   raise ValueError(empty)
+  proposed = self.remote_entries(**fork, sha=head)
+  before = self.remote_entries(**upstream, sha=common)
+  paths = sorted(path for path in before.keys() | proposed.keys() if before.get(path) != proposed.get(path))
+  if not paths or (common != base and proposed == self.remote_entries(**upstream, sha=base)):
+   raise ValueError(empty)
+  self.check_receipt(base, proposed)
+  body = self.linked_pr_body(args)
+  value = self.native('pull_request_write', dict(method='create', **upstream, head=fork['owner'] + ':' + args['head_branch'], base=args['base_branch'], title=args['title'], body=body))
+  number = value.get('number')
+  url = f"{self.public_url}/{upstream['owner']}/{upstream['repo']}/pulls/{number}"
+  try:
+   metadata = self.native('pull_request_read', dict(method='get', **upstream, pull_number=number))
+   if (metadata.get('head') or {}).get('sha') != head or (metadata.get('base') or {}).get('sha') != base:
+    raise ValueError('base or head moved during publication')
+   actual_paths = []
+   for page in range(1, 51):
+    rows = self.native('pull_request_read', dict(method='get_files', **upstream, pull_number=number, page=page, per_page=100))
+    if not isinstance(rows, list):
+     raise ValueError('missing changed files')
+    for row in rows:
+     actual_paths.append(row['filename'])
+     if row.get('previous_filename'):
+      actual_paths.append(row['previous_filename'])
+    if len(rows) < 100:
+     break
+   if set(actual_paths) != set(paths):
+    raise ValueError('remote changed files differ from the verified feature')
+  except (KeyError, TypeError, ValueError, MCPFailure) as error:
+   raise ValueError(f'PR already opened at {url}. Read and inspect that PR before retrying: {error}') from error
+  return {**value, 'verified_head_sha': head, 'verified_base_sha': base, 'changed_paths': paths}
+
  def fork(self,owner,repo,branch=None):
   me=self.native('get_me',{})
   if owner!=me.get('login'):raise ValueError('Working fork owner must be the authenticated Gitea account: '+str(me.get('login')))
@@ -201,8 +316,7 @@ class Bridge:
    elif operation=='create_pull_request':
     self.upstream(a['upstream_owner'],a['upstream_repo']);_,parent=self.fork(a['fork_owner'],a['fork_repo'],a['head_branch'])
     if parent!=a['upstream_owner']+'/'+a['upstream_repo']:raise ValueError('PR upstream does not match this fork\'s parent')
-    self.native('get_repository_tree',{'owner':a['fork_owner'],'repo':a['fork_repo'],'tree_sha':self.tree_ref(a['fork_owner'],a['fork_repo'],a['head_branch'],True),'recursive':False,'per_page':1})
-    value=self.native('pull_request_write',{'method':'create','owner':a['upstream_owner'],'repo':a['upstream_repo'],'head':a['fork_owner']+':'+a['head_branch'],'base':a['base_branch'],'title':a['title'],'body':self.linked_pr_body(a)})
+    value=self.submit_pr(a)
    else:raise ValueError('Unknown operation')
    return self.urls(self.reference_numbers(operation,value))
   except (ValueError,MCPFailure) as e:return {'error':str(e)}
@@ -219,7 +333,12 @@ def register(ctx):
  workspace_only=ctx.get_config('workspace_publication_only',False)
  if type(workspace_only) is not bool:raise ValueError('workspace_publication_only must be a boolean')
  ctx.register_hook('pre_tool_call',block_direct_native)
- bridge=Bridge(registry.dispatch,ctx.get_config('allowed_upstream_repositories',[]),ctx.get_config('public_url','https://gitea.rcs1.top'),explicit_reference_numbers=ctx.get_config('explicit_reference_numbers',False),require_linked_issue=ctx.get_config('require_linked_issue',False))
+ receipt_socket = ctx.get_config('regression_socket', None)
+ if workspace_only and not receipt_socket:
+  from hermes_cli.config import load_config_readonly
+  entry = (load_config_readonly() or {}).get('plugins', {}).get('entries', {}).get('gitea-workspace', {})
+  receipt_socket = entry.get('settings', entry.get('config', {})).get('regression_socket')
+ bridge=Bridge(registry.dispatch,ctx.get_config('allowed_upstream_repositories',[]),ctx.get_config('public_url','https://gitea.rcs1.top'),explicit_reference_numbers=ctx.get_config('explicit_reference_numbers',False),require_linked_issue=ctx.get_config('require_linked_issue',False),regression_socket=receipt_socket)
  for name,schema in schemas(bridge.require_linked_issue).items():
   if workspace_only and name=='gitea_edit_file':continue
   ctx.register_tool(name=name,toolset=TOOLSET,schema=schema,handler=partial(bridge.handle,name[len('gitea_'):]))

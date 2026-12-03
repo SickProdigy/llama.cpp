@@ -31,6 +31,14 @@ class ReceiptTests(unittest.TestCase):
         self.assertTrue(receipt["submitted_passed"])
         self.assertEqual(receipt["submitted_tests"], 3)
 
+    def test_receipt_fingerprints_every_file_and_executable_mode(self):
+        files = {"main.py": (b"data", 0o644), "other": (b"untouched", 0o644)}
+        digest = checker.tested_tree_digest(files)
+        self.assertEqual(digest, checker.tested_tree_digest(dict(reversed(list(files.items())))))
+        for other in [dict(files, other=(b"changed", 0o644)),
+                      dict(files, other=(b"untouched", 0o755)), {"main.py": files["main.py"]}]:
+            self.assertNotEqual(digest, checker.tested_tree_digest(other))
+
     def test_rejects_missing_coverage(self):
         self.changes.pop()
         with self.assertRaisesRegex(ValueError, "Add a discoverable regression"):
