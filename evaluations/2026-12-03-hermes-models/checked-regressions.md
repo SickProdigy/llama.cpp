@@ -1,0 +1,13 @@
+# Testing the issue-linked Hermes profile on fresh projects
+
+These trials use Qwen3.5 9B Q5_K_M, a 65,536-token llama.cpp slot on the P100, selected-project and workspace-roles context, focused Gitea tools v0.1.9, and workspace publisher v0.1.5. The project profile includes the reusable engineering instructions. The publisher asks an [isolated unittest service](../../hermes-profile/gitea-workspace/README.md#require-a-regression-before-publishing-a-python-repair) to grade the baseline, proposed tests on the baseline and the final suite before uploading files. The model receives no private grader or reference solution. At each PR the operator independently clones the head, checks the exact files and runs the original and held-out tests.
+
+The prospective repeatability target is eight full successes in nine fresh sessions over three project families, including a dependent follow-up and error recovery. Two strict failures rule out that score for a given configuration. We count real code and forge successes separately from unreliable tests or an inaccurate final report. Each fixture starts private with zero issues, and the operator archives and removes the run-owned repositories after grading.
+
+## Book Search publication year
+
+> Book Search drops publication years when Open Library sends four ASCII digits as a string. Accept that format after trimming whitespace, keep current integer years, and leave other strings unknown. Please track this upstream, fix it, and send the tested change for review. Give me the links.
+
+On the actual Book Search provider and seven original tests, Qwen filed a substantive 65-word issue, created a personal fork and feature branch, executed the suite and opened linked PR #2. The two changed files matched the workspace. The model returned the correct issue, commit and PR links. Its independently cloned commit `3834072a42b6a7389f436505708ff5a7447e58e6` passed the 12 submitted tests, all seven original tests and an independent provider-level check covering integers, trimmed ASCII digits, empty input, malformed strings and non-ASCII digits. Elapsed time was **632 seconds and 32 tool calls**, after loading.
+
+The receipt correctly found that five new tests errored on the old code. All five called a new private helper that the old code did not define. In a separate negative control, the operator kept the helper but restored the old provider behavior. All 12 model tests passed while the independent provider check failed. The final answer also claimed seven new tests; the diff contains five. The submitted feature and forge workflow worked, but this misses the strict repeatability standard for a regression that catches the reported bug and accurate reporting.
