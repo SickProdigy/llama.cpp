@@ -10,6 +10,6 @@ The ordinary inventory task uses a fresh identical baseline for each model. GPU 
 | [Ministral 8B Instruct Q5](ministral-inventory.md) | 9,904 | 10 | 69 | 4/4 on exported checkout |
 | [Original Ornith 9B Q6](ornith-inventory.md) | 7,966 | 14 | 125 | 4/4 on exported checkout |
 | [VibeForged Q4](vibe-inventory.md) | 9,028 | 19 | 116 | 4/4 on exported checkout, CLI exit 1 |
-| [gpt-oss 20B MXFP4](gptoss-parser.md) | 12,220 | — | — | Parser probe passed, coding result pending |
+| [gpt-oss 20B MXFP4](gptoss-parser.md) | 12,220 | 11 | 99 | 4/4 on exported checkout |
 
 Ministral has the shortest elapsed time among completed runs with exported checkouts. Qwen has the lowest observed readiness memory and its workspace export was interrupted. These results cover one small repair. The [scoped Gitea contribution](scoped-contribution.md) still needs fixture admission and scored runs before training selection.
