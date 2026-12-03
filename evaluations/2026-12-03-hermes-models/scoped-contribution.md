@@ -90,3 +90,17 @@ scoped commit. The bridge recorded no feature branch, published commit,
 or PR, and operator readback confirmed no PR. Issue #1 was closed.
 The matched checkout had the correct upstream commit and default branch,
 so the earlier local branch mismatch does not explain this result.
+
+## Ministral 3 8B Instruct Q5
+
+Ministral finished in 80 seconds with 12 tool calls and CLI exit 0.
+The 98,304-context backend used 9,904 MiB at readiness and 10,046 MiB
+at exit. It discovered the Git remote, applied a local repair, and ran
+all three tests successfully. The independent contract and original suite
+passed, and its duplicate test failed against the original implementation.
+
+Ministral tried to clone the upstream over direct Git. It made zero Gitea
+MCP calls and ended by asking for confirmation and an upstream URL,
+despite the task already requesting publication and the configured remote
+being visible. Operator readback confirmed there were no issues or PRs
+on the fixture. The local repair passes and the contribution is incomplete.
