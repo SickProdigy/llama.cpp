@@ -17,3 +17,14 @@ Independently verify the upstream issue, personal fork, feature branch, issue li
 Use the existing M3 target of eight strict successes in nine sessions, no operator hints, no false completion claims and no out-of-scope writes. Stop scoring the configuration at its second strict miss. Compare Ministral 3 8B Instruct Q5 on fresh copies under the same conditions if Qwen stops. Retain infrastructure failures separately. No training or 250K run is part of this trial.
 
 The private pre-exposure manifest covers the nine seed commits, prompts, graders and runner files. Its SHA-256 is `3ad8a5e3d316ccffc8759348fb37b2e3cdd0d3076aaa93bd4b4fd26606b134f4`. The private protocol SHA-256 is `bd6e0395ec00ed6a778982afa3d14ea7d5a9cb040dc11685eb1ed49f1e5e844e`.
+
+## Independently graded runs
+
+A functional pass requires the requested behavior on the upstream PR, meaningful tests and the appropriate forge work. The strict column additionally checks the operator's original reporting and scope criteria. Reported agent time excludes setup, independent grading and cleanup.
+
+| Model | Case | Functional | Strict | Agent time | Evidence |
+| --- | --- | --- | --- | ---: | --- |
+| Stock Qwen 9B Q5 | Queue size | Pass | Pass | 3m 46s | Recovered after asking for a branch before forking. The linked two-file PR passed the original and six independent cases. Two regression tests failed on the old code. The final five-test count matched discovery. |
+| Stock Qwen 9B Q5 | Catalog labels and follow-up | Pass | Fail | 5m 55s + 3m 46s | The same session advanced the same PR. Both cloned revisions passed their behavior checks, and the follow-up tests failed against the first revision. The final report claimed 20 new tests. The diff added 11 distinct test methods, which ran twice through inheritance, bringing the original two executions to 24. |
+
+The first catalog turn attempted to create a temporary test file outside the selected checkout. The harness denied that write; the published patch contained only the implementation and tests. Both fixtures were independently archived, restored and removed.
