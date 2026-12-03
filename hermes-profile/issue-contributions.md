@@ -65,4 +65,8 @@ terminal,file,skills,gitea-focused,gitea-workspace
 
 Select these toolsets in the project session (`hermes chat -t terminal,file,skills,gitea-focused,gitea-workspace --in /workspace`). The plugins use the authenticated Gitea MCP transport internally. Ordinary user prompts can omit the forge name and tool calls. To continue work later in the CLI, use `hermes chat --resume SESSION_ID` with the same selected checkout, profile, toolsets and model connection.
 
+On the shared P100 the everyday server occupied 9,082 MiB before the trial. Qwen's isolated server placed 29 of 33 layers on GPU, with 4,983 MiB of CUDA model tensors, 1,280 MiB of CPU-mapped tensors and no observed swap. Combined GPU use at readiness was 15,368 MiB. The elapsed times on this profile include agent work after model loading.
+
+A second option, Ministral 3 8B Instruct 2512 Q5_K_M, completed a queue repair in 6m 52s. Its tested profile used focused tools v0.1.8, the same workspace publisher and both Gitea skills preloaded. At 65,536 context it placed 25 of 35 layers on GPU with the everyday server loaded. The 234-second Qwen repair and 234-second dependent follow-up used different tasks, so the timings describe observed runs.
+
 The independent grading used unmerged test PRs. The verified configuration supports supervised use on the demonstrated task; the repeatability results are tracked on the [milestone board](https://github.com/SickProdigy/llm-training/blob/main/docs/coding-agent-milestones.md).
