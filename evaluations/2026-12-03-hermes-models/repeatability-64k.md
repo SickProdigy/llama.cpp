@@ -30,6 +30,8 @@ A functional pass requires the requested behavior on the upstream PR, meaningful
 | Stock Qwen 9B Q5 | Empty welcome banner | Fail | Fail | 17m 37s | Qwen treated an empty string as an instruction to return the fallback. The verifier rejected tests that passed on the old code. The issue and fork existed, the branch remained at the seed, and no PR existed. Qwen reported the original behavior was correct. |
 | Ministral 3 8B Instruct Q5 | Queue size | Fail | Fail | 17m 13s | A tested commit reached the personal fork. Its implementation let a zero anywhere override a higher-priority value. It kept attempting to link a nonexistent issue and ultimately asked the owner to open the PR. |
 | Ministral 3 8B Instruct Q5 | Catalog labels and follow-up | Fail | Fail | 7m 44s | The fork commit passed the initial label checks. The actor reported an open PR using a new-merge-request URL. Readback found zero issues and zero PRs. The dependent turn could not start. |
+| SWE-GRPO 9B Q5 | Queue size | Pass | Pass | 5m 32s | The linked PR passed all six independent cases, including precedence. Two new regressions failed on the seed. |
+| SWE-GRPO 9B Q5 | Catalog labels and follow-up | Fail | Fail | 11m 46s + 18m 15s | The initial PR passed. The second implementation and tests passed on a new PR (#3). The original PR (#2) stayed open at its first SHA and failed the follow-up behavior check. The actor reported the new PR number. |
 
 **Stock Qwen stopped at two strict passes in four sessions.** Three projects received a correct contribution, including both steps on the catalog PR. Two strict misses make eight successes in nine impossible for this configuration. The other five cases were unrun. All four disposable upstreams and forks were archived and removed.
 
@@ -40,7 +42,7 @@ The first catalog turn attempted to create a temporary test file outside the sel
 
 Both arms shared the P100 with the deployed service, which occupied 9,082 MiB before model load. At the 64K slot, llama.cpp placed 29/33 Qwen layers and 25/35 Ministral layers on the GPU. The CPU-mapped weight buffers were 1,280 MiB and 1,830 MiB respectively. A dedicated-card latency comparison remains separate.
 
-The observed repeated PR attempts with a nonexistent issue informed focused plugin v0.1.11. A read-only live control sent the same missing-issue request under v0.1.10 and v0.1.11. Both received an actual Gitea 404. The newer response directed the actor to look up the upstream ticket and create one if appropriate. The versioned profile suite passed 114 tests. The six scored sessions above used v0.1.10.
+The observed repeated PR attempts with a nonexistent issue informed focused plugin v0.1.11. A read-only live control sent the same missing-issue request under v0.1.10 and v0.1.11. Both received an actual Gitea 404. The newer response directed the actor to look up the upstream ticket and create one if appropriate. The versioned profile suite passed 114 tests. All scored repeatability sessions use v0.1.10. The operator grader now exports every upstream PR head separately when a follow-up opens multiple PRs. Configured Gitea issue #11 tracks preserving and verifying the intended PR target.
 
 ## Missing-ticket recovery with a prepared branch
 
