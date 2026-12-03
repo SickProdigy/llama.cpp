@@ -78,3 +78,5 @@ lists the model as queued. The fast model filesystem had approximately
 source download size. No weights were downloaded or evaluated. Revisit
 issue #2 when an exact quant is verified or the source and conversion
 output can be staged within the reserve.
+
+The [Qwen routing skill comparison](qwen-routing.md) tested the same Q5 weights on two fresh fixtures with the old and corrected Gitea PR skill.
