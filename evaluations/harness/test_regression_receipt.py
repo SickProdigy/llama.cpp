@@ -31,6 +31,14 @@ class ReceiptTests(unittest.TestCase):
         self.assertTrue(receipt["submitted_passed"])
         self.assertEqual(receipt["submitted_tests"], 3)
 
+    def test_red_summary_distinguishes_failures_and_errors_from_executed_tests(self):
+        red = "FAILED (failures=99)\nRan 7 tests in 0.01s\n\nFAILED (failures=2, errors=1, skipped=1)\n"
+        with patch.object(checker, "suite", side_effect=[(2, True, ""), (7, False, red), (7, True, "")]):
+            receipt = self.verify()
+        self.assertEqual(receipt["old_code_with_proposed_tests"], 7)
+        self.assertEqual(receipt["old_code_unittest_failures"], 2)
+        self.assertEqual(receipt["old_code_unittest_errors"], 1)
+
     def test_receipt_fingerprints_every_file_and_executable_mode(self):
         files = {"main.py": (b"data", 0o644), "other": (b"untouched", 0o644)}
         digest = checker.tested_tree_digest(files)

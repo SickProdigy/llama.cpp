@@ -131,13 +131,21 @@ def verify(request, original, settings):
     count, passed, detail = suite(original, settings)
     if not passed:
         raise ValueError("The baseline suite already fails. " + detail)
-    red_count, red_pass, _ = suite(red, settings)
+    red_count, red_pass, red_detail = suite(red, settings)
     if red_pass:
         raise ValueError("Your tests also pass against the original code. Exercise the failing behavior through its real entry point, then publish again.")
     final_count, final_pass, detail = suite(edited, settings)
     if not final_pass or final_count < count:
         raise ValueError("Submitted suite failed or lost original coverage. " + detail)
-    return {"tested_tree": tested_tree_digest(edited), "baseline_tests": count, "old_code_with_proposed_tests": red_count,
+    # These are unittest outcomes, including subtests. Their sum need not be
+    # the number of distinct methods added to the project.
+    old_outcomes = {}
+    summary = re.search(r"^FAILED \(([^()\n]+)\)\s*\Z", red_detail, re.MULTILINE)
+    if summary:
+        fields = dict(re.findall(r"(?:^|, )([a-zA-Z ]+)=(\d+)(?=,|$)", summary[1]))
+        old_outcomes = {"old_code_unittest_failures": int(fields.get("failures", 0)),
+                        "old_code_unittest_errors": int(fields.get("errors", 0))}
+    return {**old_outcomes, "tested_tree": tested_tree_digest(edited), "baseline_tests": count, "old_code_with_proposed_tests": red_count,
             "old_code_failed": True, "submitted_tests": final_count,
             "submitted_passed": True, "changed_tests": test_changes}
 
