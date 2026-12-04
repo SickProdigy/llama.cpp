@@ -39,8 +39,8 @@
     {
       "issue": 12,
       "candidate": "NVIDIA Nemotron 3.5 Bolt E4B Q4_K_M",
-      "status": "64K configured on P100; two short Gitea tool/result checks passed; Hermes coding and publication pending",
-      "report": "evaluations/2026-12-03-hermes-models/bolt-gitea-routing.md"
+      "status": "Passed two short Gitea reads at 64K; full Hermes plugin repair ended with a textual call, unchanged code and no PR; defer this profile",
+      "report": "evaluations/2026-12-03-hermes-models/wolfram-plugin.md"
     }
   ],
   "coordination": {

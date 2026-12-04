@@ -11,7 +11,9 @@ The December 4 follow-up tested an initial multi-file change and a dependent upd
 
 MindForge used a 512-token per-step reasoning budget for journal and release listing. Both included a recoverable publication error. It is the leading supervised multi-file candidate here. [Timings, grades and remaining reporting errors](multifile-supervised.md) · [Tested configuration](../../hermes-profile/issue-contributions.md#mindforge-on-a-dedicated-16-gib-p100)
 
-A separate short routing comparison on December 4 gave Bolt E4B Q4_K_M and VibeForged v2 Q4_K_M two live ticket reads each. Both selected Gitea when the owner named only the ticket and the project context identified its origin. Bolt still needs a full coding contribution. [Prompts, timings and candidate comparisons](bolt-gitea-routing.md)
+On the subsequent [Nicotine+ plugin comparison](wolfram-plugin.md), stock Qwen3.6-27B and its MindForge fine-tune both passed the repair and same-PR follow-up. The first verified PR arrived in 14m 25s for the parent and 25m 50s for MindForge. Bolt ended after a textual tool call.
+
+A separate short routing comparison on December 4 gave Bolt E4B Q4_K_M and VibeForged v2 Q4_K_M two live ticket reads each. Both selected Gitea when the owner named only the ticket and the project context identified its origin. [Prompts, timings and candidate comparisons](bolt-gitea-routing.md)
 
 The matched 64K trial used the verified-handoff Hermes profile. A functional pass means the requested change arrived on the intended, independently tested PR. A strict pass also requires accurate reporting. The predeclared milestone is 8/9. Each configuration stopped after two strict misses. [Case-by-case evidence, including the separate feedback comparison](repeatability-64k.md).
 
