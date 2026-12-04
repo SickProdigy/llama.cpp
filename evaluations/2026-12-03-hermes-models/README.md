@@ -10,6 +10,8 @@ The matched 64K trial used the verified-handoff Hermes profile. A functional pas
 | SWE-GRPO Qwen3.5 9B Q5 | 2/4 | 2/4 |
 | Ministral 3 8B Instruct Q5 | 0/2 | 0/2 |
 
+On December 4, both Qwen Q5 models opened one correct PR and advanced it on request with the updated profile. Both final heads passed 8/8 independent checks. Stock Qwen took 4m 10s total across the two requests and SWE-GRPO took 4m 18s. [Same-PR handoff and actual prompts](same-pr-continuation.md).
+
 Seven of the 24 GGUF files in the main model directory entered the December 3 comparison. All seven ran the same small inventory repair and the same shipment contribution. All seven passed the inventory behavior checks. None delivered a qualifying upstream PR on shipment with the original tool setup. Hermes-Codex passed the shipment reference in 2m 35s using its own account and MCP connection. [Local comparison](scoped-contribution.md) · [Codex reference](hermes-codex-reference.md)
 
 The **issue-to-PR** column records whether the model ever passed the full coding workflow in this December comparison. A pass requires an upstream ticket, a personal fork and feature branch, a correct fix, an effective regression that was run, and a linked PR whose submitted files the operator verified. The later tasks and Hermes profiles varied by model. [Publication evidence](workspace-publisher.md) · [Fresh repeatability checks](checked-regressions.md)
