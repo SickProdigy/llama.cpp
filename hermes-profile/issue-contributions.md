@@ -1,6 +1,6 @@
 # Hermes profile for issue-backed Gitea contributions
 
-The validated P100 checkpoint is `Qwen3.5-9B-Q5_K_M.gguf` (6,577,841,376 bytes). On the activity-interval task it created the upstream ticket and personal fork, ran the regression, published a linked PR and updated the same PR on a resumed turn. [Timing, PR heads and independent checks](../evaluations/2026-12-03-hermes-models/workspace-publisher.md#issue-linked-focused-tools).
+For supervised multi-file changes, the [MindForge profile](#mindforge-on-a-dedicated-16-gib-p100) passed two fresh repairs and their dependent PR updates within the per-request budget. A faster checkpoint for simpler work is `Qwen3.5-9B-Q5_K_M.gguf` (6,577,841,376 bytes). On the activity-interval task it created the upstream ticket and personal fork, ran the regression, published a linked PR and updated the same PR on a resumed turn. [Timing, PR heads and independent checks](../evaluations/2026-12-03-hermes-models/workspace-publisher.md#issue-linked-focused-tools).
 
 ## Select the project once
 
@@ -54,6 +54,21 @@ plugins:
 ```
 
 For a package layout, directory scopes such as `allowed_path_prefixes: [sonicratings/, tests/]` permit new source and test files under those directories. Use exact scopes appropriate to each selected project.
+
+For the checked Python workflow, run the regression service for the frozen baseline and set `plugins.entries.gitea-workspace.settings.regression_socket` to its socket path inside Hermes. The service runs the proposed tests on both the original and edited code before publication. For additive changes, configure the existing public functions whose call forms should be preserved. Include the [engineering defaults](engineering-defaults.md) in the project environment hint. [Regression service setup](gitea-workspace/README.md#require-a-regression-before-publishing-a-python-repair)
+
+## MindForge on a dedicated 16 GiB P100
+
+Use the locally converted `MindForge-27B-IQ3_S.gguf`, a read-only weights mount, and the corresponding model alias in the selected Hermes session. The following llama-server arguments reproduce the bounded journal configuration. Set `/weights` to the mounted GGUF directory.
+
+```sh
+llama-server -m /weights/MindForge-27B-IQ3_S.gguf --alias MindForge-27B-IQ3_S.gguf \
+  --ctx-size 65536 --parallel 1 --jinja -ngl auto --fit on --fit-target 768 \
+  --fit-ctx 65536 --flash-attn on -ctk q4_0 -ctv q4_0 -t 6 --seed 4271 \
+  --reasoning-budget 512
+```
+
+Both Hermes and llama.cpp used 65,536 context. Keep the Gitea MCP profile and account selected for the project. Time to the actual unmerged PR and time to the final chat response can differ when the CLI disconnects or the gateway continues verifying a change. [Multi-file timings and independently tested PRs](../evaluations/2026-12-03-hermes-models/multifile-supervised.md)
 
 ## Start and resume work
 

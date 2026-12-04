@@ -6,7 +6,7 @@ Model training and customization live in [sickprodigy/llm-training](https://gith
 
 **Main target:** a local coding-agent harness with a Codex-like working loop that edits, tests and completes configured Gitea contributions. Use the [milestone board](https://github.com/SickProdigy/llm-training/blob/main/docs/coding-agent-milestones.md) and [community-model/client research](docs/coding-agent-research-20261203.md). Any model family or client can qualify; Qwen, DeepSeek and gpt-oss are preferences, not limits.
 
-Stock Qwen3.5 9B Q5 and SWE-GRPO 9B Q5 both [opened and updated the same tested Gitea PR](evaluations/2026-12-03-hermes-models/same-pr-continuation.md) on the P100. [MindForge 27B IQ3_S](evaluations/2026-12-03-hermes-models/mindforge-64k.md) and Ministral 3 8B Instruct Q5 have also completed tested issue-to-PR repairs. See the [model pass/fail matrix](evaluations/2026-12-03-hermes-models/README.md#model-passfail-matrix), [working Hermes profile](hermes-profile/issue-contributions.md) and [candidate tracker](docs/p100-candidate-tracker.md).
+MindForge 27B IQ3_S is the leading supervised multi-file coding candidate on the dedicated 16 GiB P100. With a 65,536-token slot and a 512-token reasoning budget per step, it completed two fresh issue-to-PR repairs, recovered from a publication failure in each and updated both original PRs on request. Stock Qwen3.5 9B Q5 is faster on simpler work. [Model pass/fail matrix](evaluations/2026-12-03-hermes-models/README.md#model-passfail-matrix) · [Working Hermes profile](hermes-profile/issue-contributions.md) · [Candidate tracker](docs/p100-candidate-tracker.md).
 
 ## Repository layout
 

@@ -2,6 +2,15 @@
 
 ## Model pass/fail matrix
 
+The December 4 follow-up tested an initial multi-file change and a dependent update on the same PR. These are functional grades from independent clones. “Extended pass” includes completion beyond the 35-minute first-request limit.
+
+| Dedicated P100, 64K | Playlist exchange | Transfer journal | Release listing |
+| --- | --- | --- | --- |
+| Stock Qwen3.5 9B Q5 | Pass | Fail, wrong public signature | Fail, no PR |
+| MindForge 27B IQ3_S | Extended pass | Pass | Pass |
+
+MindForge used a 512-token per-step reasoning budget for journal and release listing. Both included a recoverable publication error. It is the leading supervised multi-file candidate here. [Timings, grades and remaining reporting errors](multifile-supervised.md) · [Tested configuration](../../hermes-profile/issue-contributions.md#mindforge-on-a-dedicated-16-gib-p100)
+
 The matched 64K trial used the verified-handoff Hermes profile. A functional pass means the requested change arrived on the intended, independently tested PR. A strict pass also requires accurate reporting. The predeclared milestone is 8/9. Each configuration stopped after two strict misses. [Case-by-case evidence, including the separate feedback comparison](repeatability-64k.md).
 
 | Model | Strict passes / attempts | Functional passes / attempts |
@@ -26,7 +35,7 @@ The **issue-to-PR** column records whether the model ever passed the full coding
 | Granite 4.2 8B Q6 | Pass | **Fail.** Fixed shipment locally and made no forge writes in the matched run. | Untested. |
 | Original Ornith 1.5 9B Q6 | Pass | **Fail.** Fixed shipment locally and opened the upstream issue. Timed out without a PR. | Untested. |
 | SWE-GRPO Qwen3.5 9B Q5 | Untested on inventory | **Pass** on the verified Book Search room-settings PR in 7m 42s. | **2/4 strict, 2/4 functional** at 64K after local conversion and native tool admission. [Exact comparison](verified-pr-handoff.md). |
-| MindForge 27B IQ3_S | Untested on inventory | **Pass** on disabled notifications in 18m 35s. | 5/5 held-out checks on the unmerged PR. One dedicated-card run. [64K admission and coding results](mindforge-64k.md). |
+| MindForge 27B IQ3_S | Untested on inventory | **Pass** on disabled notifications in 18m 35s. | First repair passed 5/5 held-out checks. The subsequent [multi-file series](multifile-supervised.md) produced three correct same-PR updates, including an extended run. [64K hardware admission](mindforge-64k.md). |
 
 ¹ Qwen's inventory grade used reconstructed patch events after a checkout export interruption. VibeForged's exported code passed the inventory checks and its CLI exited with status 1.
 
