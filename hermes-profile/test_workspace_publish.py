@@ -156,4 +156,62 @@ class Publication(unittest.TestCase):
   with self.assertRaises(RuntimeError):self.publish()
  def test_handler_accepts_registry_argument_dict(self):
   (self.root/'code.py').write_text('new');r=json.loads(self.p.handle({'fork_owner':'agent','fork_repo':'fork','branch_name':'fix','commit_message':'fix'}));self.assertTrue(r['ok'])
+
+ def pr_transport(self, *, fork='agent/fork', branch='fix', parent='owner/up', state='open', ancestry=True):
+  original=self.transport
+  def transport(name,args):
+   suffix=name.removeprefix(m.PREFIX)
+   wrote=any(n.endswith('create_or_update_file') for n,_ in self.calls)
+   head=('b' if wrote else 'a')*40
+   if suffix=='pull_request_read':
+    return dict(number=2,state=state,merged=False,base={'repo':{'full_name':'owner/up'}},
+                head={'repo':{'full_name':fork},'ref':branch,'sha':head})
+   if suffix=='branch_read':return [{'name':branch,'commit_sha':head}]
+   if suffix=='commit_read':return [{'sha':head},{'sha':('a' if ancestry else 'c')*40}]
+   if suffix=='repo_read':return dict(fork=True,default_branch='main',parent={'full_name':parent})
+   return original(name,args)
+  self.p=m.Publisher(self.root,self.base,transport,['owner/up'],['code.py'],explicit_object_ids=True)
+  self.remote['code.py']=b'first fix'
+  (self.root/'code.py').write_bytes(b'second fix')
+
+ def test_update_uses_existing_pr_and_checks_ancestry(self):
+  self.pr_transport()
+  result=self.p.update_pr(2,'a'*40,'Follow-up')
+  self.assertEqual((result['pull_number'],result['previous_head_sha'],result['verified_head_sha']),(2,'a'*40,'b'*40))
+  target=next(a for n,a in self.calls if n.endswith('create_or_update_file'))
+  self.assertEqual((target['owner'],target['repo'],target['branch_name']),('agent','fork','fix'))
+
+ def test_update_duplicate_no_write_even_in_fresh_handler(self):
+  self.pr_transport()
+  (self.root/'code.py').write_bytes(self.remote['code.py'])
+  with self.assertRaisesRegex(ValueError,'already contains'):self.p.update_pr(2,'a'*40,'Repeat')
+  self.assertFalse(any(n.endswith('create_or_update_file') for n,a in self.calls))
+
+ def test_stale_pr_head_closed_pr_and_wrong_destinations_do_not_write(self):
+  for params,sha in [({},'b'),({'state':'closed'},'a'),({'branch':'main'},'a'),
+                     ({'fork':'someone/fork'},'a'),({'parent':'owner/other'},'a')]:
+   with self.subTest(params=params,sha=sha):
+    self.pr_transport(**params)
+    with self.assertRaises(ValueError):self.p.update_pr(2,sha*40,'Follow-up')
+    self.assertFalse(any(n.endswith('create_or_update_file') for n,a in self.calls))
+
+ def test_unrelated_new_head_cannot_be_reported_as_success(self):
+  self.pr_transport(ancestry=False)
+  with self.assertRaisesRegex(RuntimeError,'Inspect existing PR'):self.p.update_pr(2,'a'*40,'Follow-up')
+
+ def test_missing_previous_changes_require_verified_checkout(self):
+  self.pr_transport();self.remote['README.md']=b'other change'
+  with self.assertRaisesRegex(ValueError,'missing previous PR changes'):self.p.update_pr(2,'a'*40,'Follow-up')
+  self.assertFalse(any(n.endswith('create_or_update_file') for n,a in self.calls))
+
+ def test_context_uses_only_paired_verified_pr_tool_results(self):
+  self.pr_transport()
+  row=dict(base={'repo':{'full_name':'owner/up'}},pull_number=2,verified_head_sha='a'*40)
+  call=dict(role='assistant',tool_calls=[dict(id='123',function=dict(name='gitea_create_pull_request'))])
+  result=dict(role='tool',tool_call_id='123',content=json.dumps(row))
+  self.assertIn('a'*40,self.p.continuation_context([call,result])['context'])
+  self.assertIsNone(self.p.continuation_context([result]))
+  self.assertIsNone(self.p.continuation_context([call,dict(result,role='user')]))
+  self.assertIsNone(self.p.continuation_context([call,dict(result,content=json.dumps(dict(row,base={'repo':{'full_name':'wrong/up'}})))]))
+
 if __name__=='__main__':unittest.main()
