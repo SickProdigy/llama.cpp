@@ -4,8 +4,10 @@ The operator runs this outside Hermes. Only its private Unix socket is shared
 with the selected gateway. Each suite runs in a fresh, offline Docker container.
 """
 import argparse
+import ast
 import hashlib
 import io
+import inspect
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -39,6 +41,70 @@ def load_commit(repository, sha):
             elif not item.isdir():
                 raise ValueError("The unittest receipt supports regular project files only")
     return files
+
+
+def public_signature(files, target):
+    """Read a selected top-level Python function without running project code."""
+    filename, sep, name = target.partition(":")
+    if not sep or not name.isidentifier() or normalized(filename).suffix != ".py":
+        raise ValueError("Expected a public function as path/to/module.py:function")
+    if filename not in files:
+        raise ValueError("Missing public function source: " + target)
+    try:
+        module = ast.parse(files[filename][0], filename)
+    except (SyntaxError, ValueError) as exc:
+        raise ValueError("Cannot parse public function source: " + target) from exc
+    definitions = [node for node in module.body
+                   if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == name]
+    if len(definitions) != 1 or definitions[0].decorator_list:
+        raise ValueError("Expected one undecorated top-level function: " + target)
+    args = definitions[0].args
+    param = inspect.Parameter
+    parameters = []
+    fixed = args.posonlyargs + args.args
+    for index, arg in enumerate(fixed):
+        kind = param.POSITIONAL_ONLY if index < len(args.posonlyargs) else param.POSITIONAL_OR_KEYWORD
+        default = param.empty if index < len(fixed) - len(args.defaults) else None
+        parameters.append(param(arg.arg, kind, default=default))
+    if args.vararg:
+        parameters.append(param(args.vararg.arg, param.VAR_POSITIONAL))
+    for arg, default in zip(args.kwonlyargs, args.kw_defaults):
+        parameters.append(param(arg.arg, param.KEYWORD_ONLY, default=param.empty if default is None else None))
+    if args.kwarg:
+        parameters.append(param(args.kwarg.arg, param.VAR_KEYWORD))
+    return inspect.Signature(parameters)
+
+
+def check_public_calls(original, edited, target):
+    """Verify that representative calls accepted by the baseline still bind."""
+    before = public_signature(original, target)
+    after = public_signature(edited, target)
+    param = inspect.Parameter
+    params = list(before.parameters.values())
+    positional = [p for p in params if p.kind in (param.POSITIONAL_ONLY, param.POSITIONAL_OR_KEYWORD)]
+    named = [p for p in params if p.kind in (param.POSITIONAL_OR_KEYWORD, param.KEYWORD_ONLY)]
+    extra = any(p.kind == param.VAR_POSITIONAL for p in params)
+    keywords = any(p.kind == param.VAR_KEYWORD for p in params)
+    extra_name = "extra_keyword"
+    while extra_name in before.parameters or extra_name in after.parameters:
+        extra_name += "_"
+    for count in range(len(positional) + 1 + int(extra)):
+        for include_optional in (False, True):
+            values = [None] * count
+            occupied = {p.name for p in positional[:count]}
+            kwargs = {p.name: None for p in named if p.name not in occupied
+                      and (include_optional or p.default is param.empty)}
+            if include_optional and keywords:
+                kwargs[extra_name] = None
+            try:
+                before.bind(*values, **kwargs)
+            except TypeError:
+                continue
+            try:
+                after.bind(*values, **kwargs)
+            except TypeError as exc:
+                raise ValueError(f"Existing call to {target} with {count} positional and "
+                                 f"keyword arguments {sorted(kwargs)} is no longer accepted: {exc}") from exc
 
 
 def pack(files):
@@ -128,6 +194,9 @@ def verify(request, original, settings):
             raise ValueError("Missing workspace file contents")
     if not test_changes:
         raise ValueError("Add a discoverable regression test for the reported behavior before publishing.")
+    public_calls = getattr(settings, "preserve_public_call", ())
+    for target in public_calls:
+        check_public_calls(original, edited, target)
     count, passed, detail = suite(original, settings)
     if not passed:
         raise ValueError("The baseline suite already fails. " + detail)
@@ -145,6 +214,8 @@ def verify(request, original, settings):
         fields = dict(re.findall(r"(?:^|, )([a-zA-Z ]+)=(\d+)(?=,|$)", summary[1]))
         old_outcomes = {"old_code_unittest_failures": int(fields.get("failures", 0)),
                         "old_code_unittest_errors": int(fields.get("errors", 0))}
+    if public_calls:
+        old_outcomes["verified_public_call_forms"] = list(public_calls)
     return {**old_outcomes, "tested_tree": tested_tree_digest(edited), "baseline_tests": count, "old_code_with_proposed_tests": red_count,
             "old_code_failed": True, "submitted_tests": final_count,
             "submitted_passed": True, "changed_tests": test_changes}
@@ -156,11 +227,15 @@ def main():
         parser.add_argument("--" + key, required=True)
     parser.add_argument("--dependency-mount", action="append", default=[],
                         help="Operator-supplied src=HOST_PATH,dst=PACKAGE_PATH")
+    parser.add_argument("--preserve-public-call", action="append", default=[], metavar="PATH:FUNCTION",
+                        help="Check existing positional and keyword call forms for this public Python function")
     args = parser.parse_args()
     if args.tests != ".":
         normalized(args.tests)
     original = load_commit(args.repository, args.baseline)
 
+    for target in args.preserve_public_call:
+        public_signature(original, target)
     tested_trees = set()
 
     class Handler(socketserver.StreamRequestHandler):

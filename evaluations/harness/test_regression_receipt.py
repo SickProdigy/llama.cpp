@@ -39,6 +39,32 @@ class ReceiptTests(unittest.TestCase):
         self.assertEqual(receipt["old_code_unittest_failures"], 2)
         self.assertEqual(receipt["old_code_unittest_errors"], 1)
 
+    def test_public_calls_preserve_keyword_and_positional_forms(self):
+        def files(params):
+            return {"pkg.py": (f"def run({params}): pass".encode(), 0o644)}
+        original = files("events, mode=None")
+        checker.check_public_calls(original, files("events, mode=None, *, limit=None"), "pkg.py:run")
+        for changed in ("events, /, mode=None, limit=None", "*, events, mode=None", "events, mode", "events, mode=None, *, limit"):
+            with self.subTest(changed=changed), self.assertRaisesRegex(ValueError, "Existing call"):
+                checker.check_public_calls(original, files(changed), "pkg.py:run")
+
+    def test_public_calls_support_variadic_and_optional_keyword_params(self):
+        def files(params):
+            return {"pkg.py": (f"async def run({params}): pass".encode(), 0o644)}
+        original = files("a, /, *args, flag=True, **kwargs")
+        checker.check_public_calls(original, files("a, /, *args, flag=True, added=None, **kwargs"), "pkg.py:run")
+        for changed in ("a, /, *, flag=True, **kwargs", "a, /, *args, flag=True"):
+            with self.subTest(changed=changed), self.assertRaisesRegex(ValueError, "Existing call"):
+                checker.check_public_calls(original, files(changed), "pkg.py:run")
+
+    def test_receipt_rejects_breaking_public_call_before_running_any_tests(self):
+        self.args.preserve_public_call = ["pkg.py:run"]
+        self.original["pkg.py"] = (b"def run(events): pass", 0o644)
+        self.changes[0]["content"] = "def run(events, /, limit=None): pass"
+        with patch.object(checker, "suite") as run, self.assertRaisesRegex(ValueError, "events"):
+            self.verify()
+        run.assert_not_called()
+
     def test_receipt_fingerprints_every_file_and_executable_mode(self):
         files = {"main.py": (b"data", 0o644), "other": (b"untouched", 0o644)}
         digest = checker.tested_tree_digest(files)
