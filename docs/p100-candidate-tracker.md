@@ -15,6 +15,7 @@ Hermes Agent is the primary harness. [Deferred alternatives](harness-alternative
 | #3 | Granite 4.2 8B Q6 | Passed both local tasks. Opened an issue on the initial run. The matched recheck finished the local repair without using Gitea MCP. |
 | #1 | Original Ornith 1.5 9B Q6 | Passed both local tasks and opened an upstream issue. Shipment trial reached 720 seconds after requesting branch and file writes against upstream. |
 | #4 | gpt-oss 20B MXFP4 | Passed the parser probe and both local tasks, with historical Harmony parsing errors. On release selection it made a dependency-free fix and a personal fork branch, then timed out without a regression or published changes. |
+| #12 | NVIDIA Nemotron 3.5 Bolt E4B Q4_K_M | Passed explicit and inferred Gitea ticket reads at 64K on the P100. Selected Gitea with GitHub offered first. Hermes coding and publication pending. [Measured alongside VibeForged](../evaluations/2026-12-03-hermes-models/bolt-gitea-routing.md) |
 | #2 | SWE-Lego Qwen3 8B | Exact GGUF unverified. Source checkpoint staging and conversion exceed current space above the SSD reserve. |
 
 The [workspace-publisher report](../evaluations/2026-12-03-hermes-models/workspace-publisher.md) records the first verified existing-issue Qwen PR in this cohort. The [matched stable-release comparison](../evaluations/2026-12-03-hermes-models/release-retest.md) identifies Qwen and gpt-oss for a controlled workspace-publisher trial. FableVibes is the community control.

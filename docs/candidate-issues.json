@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "forge": "configured-gitea",
   "owner": "sickprodigy",
   "repo": "llama.cpp",
   "issue_numbers_are_not_github_mirror_numbers": true,
-  "inference_runs_started_this_update": false,
+  "inference_runs_started_this_update": true,
   "entries": [
     {
       "issue": 1,
@@ -35,6 +35,12 @@
       "issue": 6,
       "candidate": "Ministral3 8B Instruct Q5",
       "status": "retained; fresh coding evaluation pending"
+    },
+    {
+      "issue": 12,
+      "candidate": "NVIDIA Nemotron 3.5 Bolt E4B Q4_K_M",
+      "status": "64K configured on P100; two short Gitea tool/result checks passed; Hermes coding and publication pending",
+      "report": "evaluations/2026-12-03-hermes-models/bolt-gitea-routing.md"
     }
   ],
   "coordination": {
