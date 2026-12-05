@@ -14,6 +14,8 @@ mliu444 post-trained the official Qwen3.5-9B checkpoint. SickProdigy converted t
 
 ## Evaluation evidence
 
+- December 5, the model opened the clip-label PR in 4m 07s and advanced it in the same session. Both remote revisions passed the hidden checks (4/4, then 7/7). The final remote suite passed all 18 tests. Six of the new checks errored on the previous PR head. Its handoff omitted both the test total and the seven errors on the seed. Combined with cache expiry, that gives 2/2 working deliveries and 0/2 strict passes. The recovery case remains queued for coverage. [Matched 64K comparison](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+
 - The earlier profile scored 2/4 strict and 2/4 functional. One follow-up reached a second PR and one patch mishandled an empty value. [Matched 64K repeatability matrix](../evaluations/2026-12-03-hermes-models/repeatability-64k.md).
 - The revised handoff updated the same PR on a fresh task in 4m 18s across both requests. [Same-PR handoff after the profile change](../evaluations/2026-12-03-hermes-models/same-pr-continuation.md).
 - On cache expiry the verified PR arrived in 3m 07s. All five hidden checks passed. The final report omitted the two failures on the seed. [December 5 matched PR and reporting results](../evaluations/2026-12-03-hermes-models/dec05-repeatability.md).
