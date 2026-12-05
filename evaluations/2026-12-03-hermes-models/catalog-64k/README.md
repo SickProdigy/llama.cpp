@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 02:04 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 02:06 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -31,6 +31,14 @@ Same-session follow-up after the first PR exists
 ## Coverage
 
 Of 28 registered configurations, 7 have a reviewed cache-expiry result. 5 delivered a verified working PR and 2 also met the reporting requirements. The standing Hermes instructions ask for the submitted test total and the failures or errors on the original code.
+
+Core case totals include descriptive runs after a configuration leaves repeatability scoring. The per-model M3 totals exclude those runs.
+
+| Core case | Reviewed / registered | Working PR | Strict pass | Coverage only |
+| --- | ---: | ---: | ---: | ---: |
+| cache-age | 7/28 | 5 | 2 | 0 |
+| clip-label | 1/28 | 1 | 0 | 0 |
+| track-notes | 0/28 | 0 | 0 | 0 |
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded |
 | --- | --- | --- | --- | ---: | ---: |
@@ -77,6 +85,10 @@ Working counts require independent verification of the submitted fix and an effe
 | Qwen3.5-9B-Q5_K_M | cache-age | 3m 13s | 3m 30s | 6900 MiB | 33/33 | 666.88 | The verified PR passed all 5 hidden checks and all 4 submitted tests. Both added boundary tests failed on the seed. Its report accurately gave both counts and linked the upstream issue and PR. |
 | Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M | cache-age | — | 7m 40s | 8752 MiB | 41/41 | 272.81 | The local fix passed 5/5 hidden checks and two new tests failed on the seed. It replaced an existing test and created only a fork. The independent upstream readback and archive contained no issue or PR. The agent exited after 7m 40s without claiming delivery. |
 | gpt-oss-20b-MXFP4 | cache-age | — | 6m 49s | 11908 MiB | 25/25 | 586.82 | The local repair passed all 5 hidden checks. A personal fork and branch existed, both at the seed. The pinned llama.cpp parser rejected the model output five times. Hermes ended after 6m 49s with an explicit incomplete report, no ticket and no PR. |
+
+## Fixture records
+
+The 8 reviewed sessions account for 16 retired repositories (8 upstream copies and 8 forks). The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. The snapshot verifies the saved forge and bundle checksums against the retirement records.
 
 ## Reproduction
 
