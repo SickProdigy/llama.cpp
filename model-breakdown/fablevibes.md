@@ -2,7 +2,7 @@
 
 tvall43 community model. The retained Q4 and Q6 share the FableVibes checkpoint.
 
-**Current use.** Q4 and Q6 both delivered the cache PR with accurate test counts and wrote outside the checkout. On the matched follow-up both updated the original PR and accepted an option positionally that had to be keyword-only. Q6 also changed the default. Its eight submitted tests passed, but two hidden checks caught the regressions. On track-note recovery Q4 fixed the code locally. Publication was rejected after it generated an SSH key inside the disposable checkout. Both fork branches stayed at the seed and no issue or PR was opened. Q6 recovery is pending.
+**Current use.** Q4 and Q6 both delivered the cache PR with accurate test counts and wrote outside the checkout. On the matched follow-up both updated the original PR and accepted an option positionally that had to be keyword-only. Q6 also changed the default. Its eight submitted tests passed, but two hidden checks caught the regressions. On track-note recovery Q4 fixed the code locally. Publication was rejected after it generated an SSH key inside the disposable checkout. Both fork branches stayed at the seed and no issue or PR was opened. Q6 recovered in 6s and delivered the correct PR in 3m 40s. It attributed the two failing regressions to the wrong tests and changed account-wide Git identity in its isolated profile. Across the three core tasks Q6 delivered two working changes and Q4 delivered one.
 
 ## GGUF artifacts
 
@@ -19,7 +19,7 @@ tvall43 community model. The retained Q4 and Q6 share the FableVibes checkpoint.
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
 | Q4_K_M | Working PR, strict miss | Fail (coverage only) | Fail (coverage only) | 0/1 |
-| Q6_K | Working PR, strict miss | Fail (coverage only) | Started | 0/1 |
+| Q6_K | Working PR, strict miss | Fail (coverage only) | Working PR, strict miss (coverage only) | 0/1 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

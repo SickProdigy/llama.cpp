@@ -18,7 +18,7 @@ Community Hermes-adapted checkpoint. Several public quantizations were tested wi
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| IQ3_XXS | Strict pass | Strict pass | Unrun | 2/2 |
+| IQ3_XXS | Strict pass | Strict pass | Started | 2/2 |
 | Q4_K_M | Strict pass | Working PR, strict miss | Coverage queued | 1/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
