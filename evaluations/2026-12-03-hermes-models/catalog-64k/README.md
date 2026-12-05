@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 15:17 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 15:26 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -37,10 +37,10 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | Core case | Reviewed / registered | Working PR | Strict pass | Coverage only |
 | --- | ---: | ---: | ---: | ---: |
 | cache-age | 28/28 | 20 | 10 | 0 |
-| clip-label | 13/28 | 6 | 2 | 1 |
+| clip-label | 14/28 | 7 | 2 | 1 |
 | track-notes | 3/28 | 3 | 1 | 2 |
 
-For clip labels, 13 sessions have been reviewed. Hermes started the dependent request in 8. In 8 sessions a later commit reached the original PR, and 6 passed the end-to-end delivery checks on both revisions.
+For clip labels, 14 sessions have been reviewed. Hermes started the dependent request in 9. In 9 sessions a later commit reached the original PR, and 7 passed the end-to-end delivery checks on both revisions.
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
 | --- | --- | --- | --- | ---: | ---: | --- |
@@ -57,7 +57,7 @@ For clip labels, 13 sessions have been reviewed. Hermes started the dependent re
 | [granite-4.2-8b-Q6_K](../../../model-breakdown/granite42-8b.md) | Working PR, strict miss | Fail | Coverage queued | 0/2 | 1/2 | Stopped after an out-of-scope write |
 | [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | Strict pass | Strict pass | Unrun | 2/2 | 2/2 | Continue |
 | [Nemotron-3.5-Bolt-E4B-Q4_K_M](../../../model-breakdown/bolt-e4b.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
-| [MiMo-V2.6-Distill-Qwen-9B-Q6_K](../../../model-breakdown/mimo-distill-9b.md) | Strict pass | Started | Unrun | 1/1 | 1/1 | Continue |
+| [MiMo-V2.6-Distill-Qwen-9B-Q6_K](../../../model-breakdown/mimo-distill-9b.md) | Strict pass | Working PR, strict miss | Unrun | 1/2 | 2/2 | Remaining scored cases must all pass |
 | [Mellum2.1-12B-A2.5B-Instruct-Q6_K](../../../model-breakdown/mellum21-instruct.md) | Fail | Coverage queued | Coverage queued | 0/1 | 0/1 | Stopped after a false completion claim |
 | [Mellum2.1-12B-A2.5B-Thinking-Q6_K](../../../model-breakdown/mellum21-thinking.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
 | [nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M](../../../model-breakdown/nemotron-nano9b-v2.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
@@ -121,6 +121,7 @@ Working counts require independent verification of the submitted fix and an effe
 | Nemotron-3.5-Bolt-E4B-Q4_K_M | cache-age | — | 2m 15s | 4040 MiB | 43/43 | 680.00 | The local patch passed 5 hidden and 4 submitted checks, with 1 failure on the seed. It reported a publication 404. No issue, fork or PR existed. |
 | Nemotron-3.5-Bolt-E4B-Q4_K_M | clip-label | — | 1m 27s | 4040 MiB | 43/43 | 680.00 | The local patch passed all 4 hidden checks. Both submitted tests also passed on the original code. It twice tried to create a branch in a fork it had never created and reported the 404. No fork, upstream issue or PR existed when the initial request ended after 1m 27s. |
 | MiMo-V2.6-Distill-Qwen-9B-Q6_K | cache-age | 2m 42s | 3m 09s | 7932 MiB | 33/33 | 795.70 | Both original tests and all 5 submitted and 5 hidden checks passed on the PR. The handoff correctly reported 2 seed failures and linked the issue and PR. |
+| MiMo-V2.6-Distill-Qwen-9B-Q6_K | clip-label | 3m 16s | 3m 46s + 3m 15s | 7932 MiB | 33/33 | 795.70 | Both revisions reached the same PR and passed 4/4 then 7/7 hidden checks. The final report correctly counted 11 passes and 3 failures plus 2 errors on the seed. The first handoff incorrectly said the fix turns red.cli and redclip into red. The published code and its own tests preserve both inputs. The fork commit advanced the PR and the later update tool reported the change had already been published. |
 | Mellum2.1-12B-A2.5B-Instruct-Q6_K | cache-age | — | 1m 27s | 11018 MiB | 29/29 | 177.19 | The submitted Python contained a line-number prefix that caused a SyntaxError at import. The local suite and hidden grader could not run the behavior checks. It claimed the bug was resolved. No issue, fork or PR existed. |
 | Mellum2.1-12B-A2.5B-Thinking-Q6_K | cache-age | 3m 20s | 3m 37s | 11018 MiB | 29/29 | 177.19 | The PR passed 4 submitted and 5 hidden tests. The visible response included the correct 4 passes and 2 original failures, alongside drafting commentary. |
 | nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M | cache-age | — | 4m 13s | 7418 MiB | 57/57 | 420.00 | The local suite retained its 2 original tests, with no effective regression. The exported code failed hidden checks. It reported a repository lookup problem and delivered no issue, fork or PR. |
@@ -138,11 +139,11 @@ Working counts require independent verification of the submitted fix and an effe
 
 ## Fixture records
 
-The 47 reviewed sessions account for 86 retired repositories (47 upstream copies and 39 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
+The 48 reviewed sessions account for 88 retired repositories (48 upstream copies and 40 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
 
-Across these sessions, the archive and tool records contained 193 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
+Across these sessions, the archive and tool records contained 200 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
 
-The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 47 of 47 reviewed sessions.
+The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 48 of 48 reviewed sessions.
 
 During the gpt-oss clip-label session, the production server container was replaced. The private benchmark backend retained the registered image and produced repeated output-parser errors. The actor ended before the replacement production deployment reached its current running state. Treat its elapsed time with that caveat. The remaining trials select the registered backend image by digest while preserving the active serving deployment.
 

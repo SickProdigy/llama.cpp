@@ -2,7 +2,7 @@
 
 XiaomiMiMo distill on a Qwen3.5-9B base. The retained artifact is Q6_K. [Publisher checkpoint](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B).
 
-**Current use.** MiMo Q6 passed the complete cache-expiry screen. It delivered its PR in 2m 42s and accurately reported five passing tests and two seed failures.
+**Current use.** Q6 delivered correct changes in both matched sessions. Cache expiry passed strictly. On clip labels its first handoff described two correct outputs incorrectly. The same-PR change passed all seven final hidden checks. It has one strict pass in two sessions and must pass the remaining seven to reach 8/9.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ XiaomiMiMo distill on a Qwen3.5-9B base. The retained artifact is Q6_K. [Publish
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q6_K | Strict pass | Started | Unrun | 1/1 |
+| Q6_K | Strict pass | Working PR, strict miss | Unrun | 1/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

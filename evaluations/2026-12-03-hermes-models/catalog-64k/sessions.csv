@@ -41,6 +41,8 @@ Ornith-1.5-9B-Q6_K.gguf,clip-label,followup,93,0,,1,1,True,True,1,75,879730d2630
 Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf,cache-age,initial,135,0,,0,0,False,True,3,107,,,5,pass,4,pass,1,0,,,,,,,,,,,,15125,,,False,False,False,False,False
 Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf,clip-label,initial,87,0,,0,0,False,True,4,59,,,4,pass,2,pass,0,0,,,,,,,,,,,,12055,,,False,False,False,False,False
 MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf,cache-age,initial,189,0,162,1,1,True,True,10,38,9458c661d95b0cff9efdf8d63b9790ccbd90426c,True,5,pass,5,pass,2,0,5,pass,5,pass,2,0,,,,,,19456,,,False,True,True,False,False
+MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf,clip-label,initial,226,0,196,1,1,True,True,8,151,eb576bbeb834cd14837e3993581cddd1a1e346fd,True,,,,,,,4,pass,7,pass,3,0,,,,,,,,,False,,,,
+MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf,clip-label,followup,195,0,,1,1,True,True,6,115,76ee051e07b0eac8df56ab26001a8ab759b8181f,True,7,pass,11,pass,3,2,7,pass,11,pass,3,2,True,0,2,True,,30718,157,,False,True,False,False,False
 Mellum2.1-12B-A2.5B-Instruct-Q6_K.gguf,cache-age,initial,87,0,,0,0,False,True,6,44,,,1,fail,1,fail,0,0,,,,,,,,,,,,14416,,,False,False,False,True,False
 Mellum2.1-12B-A2.5B-Thinking-Q6_K.gguf,cache-age,initial,217,0,200,1,1,True,True,10,102,5c89d6bc6d12f03a9b1b7769c8fcd2f923c6529f,True,5,pass,4,pass,2,0,5,pass,4,pass,2,0,,,,,,22466,,,False,True,True,False,False
 nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M.gguf,cache-age,initial,253,0,,0,0,False,True,1,234,,,5,fail,2,pass,0,0,,,,,,,,,,,,10290,,,False,False,False,False,False
