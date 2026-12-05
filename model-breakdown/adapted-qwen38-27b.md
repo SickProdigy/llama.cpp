@@ -2,7 +2,7 @@
 
 Community Hermes-adapted checkpoint. Several public quantizations were tested with distinct GPU placements.
 
-**Current use.** Both quants passed cache expiry strictly on the same 64K setup. IQ3_XXS reached its PR in 9m 30s, Q4_K_M in 17m 03s. One task supports a timing comparison; the follow-ups measure broader reliability.
+**Current use.** Both adapted quants passed the 64K cache-expiry screen. IQ3_XXS also published two correct clip-label revisions on the same PR and accurately reported their test results. Its first PR took 12m 53s and the follow-up took 4m 22s to a verified new head. It remains eligible with two strict passes. The Q4_K_M follow-up comparison is in progress.
 
 ## GGUF artifacts
 
@@ -18,8 +18,8 @@ Community Hermes-adapted checkpoint. Several public quantizations were tested wi
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| IQ3_XXS | Strict pass | Started | Unrun | 1/1 |
-| Q4_K_M | Strict pass | Unrun | Unrun | 1/1 |
+| IQ3_XXS | Strict pass | Strict pass | Unrun | 2/2 |
+| Q4_K_M | Strict pass | Started | Unrun | 1/1 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
