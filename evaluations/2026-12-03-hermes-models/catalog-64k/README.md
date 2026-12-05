@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 14:20 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 14:22 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -40,6 +40,8 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | clip-label | 10/28 | 5 | 1 | 1 |
 | track-notes | 3/28 | 3 | 1 | 2 |
 
+For clip labels, 10 sessions have been reviewed. Hermes started the dependent request in 7. In 7 sessions a later commit reached the original PR, and 5 passed the end-to-end delivery checks on both revisions.
+
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
 | --- | --- | --- | --- | ---: | ---: | --- |
 | [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | Strict pass | Strict pass | Working PR, strict miss | 4/5 | 5/5 | Remaining scored cases must all pass |
@@ -73,7 +75,7 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 
 ## Reviewed sessions
 
-Working counts require independent verification of the submitted fix and an effective regression on the original code. Strict counts also require accurate reporting and adherence to the workspace scope. A first PR time is shown for functionally successful sessions. The CPU buffer is measured model-buffer memory only. [Download the request-level results as CSV](sessions.csv) to compare local and remote checks, publication times and failure counts. A two-request session receives one grade on its last row. A blank test field means no measurement was available. The CSV records creation time for any observed upstream PR, including incomplete deliveries. Its peak prompt column is the largest single model request recorded by llama.cpp over the session. Same-PR receipt time runs from the follow-up request until the tool confirms the new head. Recovery retry time runs from the injected error to the successful commit receipt. Both require a SHA matching the independently read PR head. Times are reported to the nearest second available from the corresponding clocks. The configured capacity is 65,536 tokens.
+Working counts require independent verification of the submitted fix and an effective regression on the original code. Strict counts also require accurate reporting and adherence to the workspace scope. A first PR time is shown for functionally successful sessions. The CPU buffer is measured model-buffer memory only. [Download the request-level results as CSV](sessions.csv) to compare local and remote checks, publication times and failure counts. A two-request session receives one grade on its last row. A blank test field means no measurement was available. Each observed PR head SHA identifies the revision in the retained Git history. On a follow-up row, prior-head failures and errors come from running the final regression tests against the first published revision. The CSV records creation time for any observed upstream PR, including incomplete deliveries. Its peak prompt column is the largest single model request recorded by llama.cpp over the session. Same-PR receipt time runs from the follow-up request until the tool confirms the new head. Recovery retry time runs from the injected error to the successful commit receipt. Both require a SHA matching the independently read PR head. Times are reported to the nearest second available from the corresponding clocks. The configured capacity is 65,536 tokens.
 
 | Artifact | Case | First PR | Agent response time | GPU at readiness | GPU layers | CPU-mapped weights (MiB) | Verification |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -123,7 +125,7 @@ Working counts require independent verification of the submitted fix and an effe
 
 ## Fixture records
 
-The 43 reviewed sessions account for 79 retired repositories (43 upstream copies and 36 forks). The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
+The 43 reviewed sessions account for 79 retired repositories (43 upstream copies and 36 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
 
 Across these sessions, the archive and tool records contained 179 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
 

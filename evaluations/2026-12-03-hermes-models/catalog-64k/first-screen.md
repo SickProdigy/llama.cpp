@@ -30,6 +30,12 @@ FlashModel Q5 published the fastest working PR in 2m 01s. It omitted the two fai
 
 All 28 ran with a 65,536-token slot. The largest prompt logged per configuration ranged from 10,290 to 35,199 tokens on this request. These measurements cover ordinary tool use and a small checkout. Sustained work near the context limit remains a separate milestone. [Per-configuration prompt sizes and independent checks](sessions.csv).
 
+## Did the models try GitHub?
+
+Three of the 28 checked whether the GitHub CLI (`gh`) was installed during the cache task. VibeForged Q4, FableVibes Q4 and Empero Q5 all found it unavailable. VibeForged Q4 and Mellum Thinking Q6 also used GitHub-style email addresses for local Git author settings. FableVibes, Empero and Mellum still published their changes to Gitea. VibeForged stopped after creating a Gitea fork.
+
+A review of recorded tool names and arguments, including shell commands and generated scripts, found no explicit GitHub issue or PR target. This checks visible tool activity. The eight missing upstream PRs are accounted for by the local and Gitea outcomes above.
+
 ## What the paired quants tell us
 
 - **VibeForged v2.** Both Q4 and Q6 fixed the local bug. Q4 stopped at a fork after 7m 40s. Q6 delivered and accurately reported its PR in 2m 59s to publication. Both offloaded 41/41 layers.
