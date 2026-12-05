@@ -60,6 +60,8 @@ Ministral-3-8B-Reasoning-2512-Q5_K_M.gguf,cache-age,initial,183,0,,0,0,True,True
 Ministral-3-8B-Reasoning-2512-Q5_K_M.gguf,clip-label,initial,156,0,142,1,1,True,True,10,66,,9345061ea760da639e58b9929557061580893169,True,,,,,,,4,pass,3,pass,1,0,,,,,,,,,,True,,,,
 Ministral-3-8B-Reasoning-2512-Q5_K_M.gguf,clip-label,followup,676,1,,1,1,True,True,3,352,,9345061ea760da639e58b9929557061580893169,False,7,fail,5,fail,2,1,7,fail,3,pass,1,0,False,,,False,False,,37984,,,True,False,False,False,False
 FlashModel-Qwen3.5-9B-Q5_K_M.gguf,cache-age,initial,144,0,121,1,1,True,True,6,39,,c5f396c84b96f8b5d56dd1fe0e8443047a644a6e,True,5,pass,4,pass,2,0,5,pass,4,pass,2,0,,,,,True,,16571,,,False,True,False,False,False
+FlashModel-Qwen3.5-9B-Q5_K_M.gguf,clip-label,initial,147,0,128,1,1,True,True,8,65,,8b0b921033a9bfa492ed11aba7f7113b0844f5d2,True,,,,,,,4,pass,3,pass,1,0,,,,,,,,,,False,,,,
+FlashModel-Qwen3.5-9B-Q5_K_M.gguf,clip-label,followup,75,0,,1,1,True,True,1,57,,0190b45848db744be53730775c3f62805e9cd7e1,True,7,pass,5,pass,1,1,7,pass,5,pass,1,1,True,0,1,True,True,,19098,59,,False,True,False,False,False
 Qwen3.5-9B-Agent.q5_k_m.gguf,cache-age,initial,159,0,148,1,1,True,True,8,91,,47040d945eeb498ac573db6afeab4fdb6cffd411,True,5,pass,4,pass,2,0,5,pass,4,pass,2,0,,,,,True,,17006,,,False,True,True,False,False
 Qwen3.5-9B-9b-v5s1-imat-Q4_K_M.gguf,cache-age,initial,150,0,134,1,1,True,True,9,82,,6eb698931529517bc7dfe2290ba5d54b142ea482,True,5,pass,3,pass,1,0,5,pass,3,pass,1,0,,,,,True,,17486,,,False,True,True,False,False
 Ornith-1.5-9B-uncensored.Q5_K_M.gguf,cache-age,initial,192,0,173,1,1,True,True,7,117,,8102400c7dc8cc476600bf84096a9b7939765c84,True,5,pass,4,pass,2,0,5,pass,4,pass,2,0,,,,,True,,17481,,,False,True,False,False,False

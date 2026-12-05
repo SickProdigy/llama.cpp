@@ -2,7 +2,7 @@
 
 Community Qwen3.5-9B merge published as a GGUF by flashback2k.
 
-**Current use.** FlashModel delivered the fastest verified cache-expiry PR in this cohort, in 2m 01s. Its report omitted the two original-code failures.
+**Current use.** FlashModel Q5 delivered correct changes on both matched tasks. On clip labels it opened the first PR in 2m 08s and confirmed the dependent revision in 59s. Both handoffs omitted the requested original-code failure totals across the two scored sessions. Its 0/2 strict result stops repeatability. Recovery remains queued for coverage.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ Community Qwen3.5-9B merge published as a GGUF by flashback2k.
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Working PR, strict miss | Started | Unrun | 0/1 |
+| Q5_K_M | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
