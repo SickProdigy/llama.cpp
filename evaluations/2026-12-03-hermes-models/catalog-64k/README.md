@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 01:42 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 01:44 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -29,6 +29,8 @@ Same-session follow-up after the first PR exists
 > Saving a note on an existing track currently discards its other metadata. Update the note on a returned copy, keep the original and all other fields intact, and support an empty note as a deliberate edit. Please test the fix and send it for review.
 
 ## Coverage
+
+Of 28 registered configurations, 4 have a reviewed cache-expiry result. 4 delivered a verified working PR and 1 also met the reporting requirements. The standing Hermes instructions ask for the submitted test total and the failures or errors on the original code.
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded |
 | --- | --- | --- | --- | ---: | ---: |

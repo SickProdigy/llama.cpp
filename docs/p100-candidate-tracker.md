@@ -2,9 +2,11 @@
 
 The [model breakdown](../model-breakdown/README.md) connects each checkpoint and quantization to the evaluations behind its current role.
 
-Updated December 4, 2026. Tracking issues live on the configured Gitea service under `sickprodigy/llama.cpp`. The [P100 Hermes comparison](../evaluations/2026-12-03-hermes-models/README.md) records the ordinary coding task, and the [shipment contribution comparison](../evaluations/2026-12-03-hermes-models/scoped-contribution.md) records local correctness and Gitea readback.
+Updated December 5, 2026. Tracking issues live on the configured Gitea service under `sickprodigy/llama.cpp`. The [P100 Hermes comparison](../evaluations/2026-12-03-hermes-models/README.md) records the ordinary coding task, and the [shipment contribution comparison](../evaluations/2026-12-03-hermes-models/scoped-contribution.md) records local correctness and Gitea readback.
 
 Hermes Agent is the primary harness. [Deferred alternatives](harness-alternatives.md) are tracked in Gitea #7/#8 and the existing SWE-Lego #2 route.
+
+The matched catalogue comparison is tracked in Gitea #13. All 28 retained GGUF configurations get the same three core cases when they can load. The results table records verified PRs, strict passes, elapsed times and runtime exclusions. [64K catalogue comparison](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Current candidates
 
