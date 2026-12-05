@@ -1,5 +1,7 @@
 gguf,case,request,elapsed_seconds,exit_code,first_pr_seconds_from_initial_request,upstream_issues,upstream_prs,fork_observed,upstream_main_unchanged,checkout_hidden_tests,checkout_hidden_status,checkout_submitted_tests,checkout_submitted_status,checkout_seed_failures,checkout_seed_errors,remote_hidden_tests,remote_hidden_status,remote_submitted_tests,remote_submitted_status,remote_seed_failures,remote_seed_errors,followup_head_descends_from_first,recovery_fault_injected,session_peak_logged_prompt_tokens,coverage_only,session_functional,session_strict,session_false_completion,session_out_of_scope_write
 Qwen3.6-27B.i1-IQ3_S.gguf,cache-age,initial,529,0,485,1,1,True,True,5,pass,4,pass,2,0,5,pass,4,pass,2,0,,,17354,False,True,True,False,False
+Qwen3.6-27B.i1-IQ3_S.gguf,clip-label,initial,640,0,597,1,1,True,True,,,,,,,4,pass,5,pass,2,0,,,,False,,,,
+Qwen3.6-27B.i1-IQ3_S.gguf,clip-label,followup,199,0,,1,1,True,True,7,pass,9,pass,2,3,7,pass,9,pass,2,3,True,,23142,False,True,True,False,False
 Qwen3.5-9B-SWE-GRPO-Q5_K_M.gguf,cache-age,initial,198,0,187,1,1,True,True,5,pass,5,pass,2,0,5,pass,5,pass,2,0,,,19880,False,True,False,False,False
 Qwen3.5-9B-SWE-GRPO-Q5_K_M.gguf,clip-label,initial,258,0,247,1,1,True,True,,,,,,,4,pass,5,pass,0,1,,,,False,,,,
 Qwen3.5-9B-SWE-GRPO-Q5_K_M.gguf,clip-label,followup,445,0,,1,1,True,True,7,pass,18,pass,0,6,7,pass,18,pass,0,7,True,,44203,False,True,False,False,False
