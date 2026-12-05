@@ -2,6 +2,8 @@
 
 ## Model pass/fail matrix
 
+The [28-artifact coverage matrix](catalog-64k/README.md) tracks the common cache, same-PR and recovery tests at 64K.
+
 Browse the [model breakdown](../../model-breakdown/README.md) for artifact details and earlier evaluations of each checkpoint.
 
 [December 5 matched reliability trial](dec05-repeatability.md) compares stock Qwen3.6-27B, MindForge and SWE-GRPO on fresh projects at 64K.

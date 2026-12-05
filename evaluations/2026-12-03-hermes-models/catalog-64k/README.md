@@ -1,0 +1,56 @@
+# Matched Hermes coding tests at 64K
+
+Coverage as of 2026-12-05 01:29 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+
+## Phases
+
+1. **Cache expiry.** Screen all 28 artifacts. The agent must infer the upstream, fix a real boundary error, add a failing regression, open the issue and deliver the tested change on a linked PR.
+2. **Clip labels and track notes.** On fresh projects, ask for a dependent change on the same PR, then test recovery after a transient publication failure. Preserve two verified revisions for the follow-up.
+3. **Repeatability.** Continue eligible configurations through two further rounds of all three task types. Eight strict passes in nine sessions, no false completion claims and no out-of-scope writes are required for M3. Stop the configuration after its second strict miss. Only M2/M3-qualified configurations can advance to near-250K testing.
+
+The three original entrants continue between groups of new screens. Each newly admitted artifact receives the cache case first. Loading or infrastructure failures stay separate from scored failures. A dash in the timings means there is no qualifying published head. All times exclude model loading.
+
+| Artifact | Cache expiry | Same-PR change | Recovery | Strict / graded | Working / graded |
+| --- | --- | --- | --- | ---: | ---: |
+| [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 |
+| [Qwen3.5-9B-SWE-GRPO-Q5_K_M](../../../model-breakdown/swe-grpo-9b.md) | Working PR, strict miss | Unrun | Unrun | 0/1 | 1/1 |
+| [MindForge-27B-IQ3_S](../../../model-breakdown/mindforge-27b.md) | Working PR, strict miss | Started | Unrun | 0/1 | 1/1 |
+| [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Qwen3.5-9B-Q5_K_M](../../../model-breakdown/qwen35-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M](../../../model-breakdown/vibeforged-v2.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [gpt-oss-20b-MXFP4](../../../model-breakdown/gpt-oss-20b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [gemma-4-E4B-it-Q5_K_M](../../../model-breakdown/gemma4-e4b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Qwen3.6-14B-A3B-FableVibes-Q4_K_M](../../../model-breakdown/fablevibes.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Ministral-3-8B-Instruct-2512-Q5_K_M](../../../model-breakdown/ministral8-instruct.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [granite-4.2-8b-Q6_K](../../../model-breakdown/granite42-8b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Nemotron-3.5-Bolt-E4B-Q4_K_M](../../../model-breakdown/bolt-e4b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [MiMo-V2.6-Distill-Qwen-9B-Q6_K](../../../model-breakdown/mimo-distill-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Mellum2.1-12B-A2.5B-Instruct-Q6_K](../../../model-breakdown/mellum21-instruct.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Mellum2.1-12B-A2.5B-Thinking-Q6_K](../../../model-breakdown/mellum21-thinking.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M](../../../model-breakdown/nemotron-nano9b-v2.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Qwen3.8-9B-Q5_K_M](../../../model-breakdown/empero-qwen38-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Ministral-3-8B-Reasoning-2512-Q5_K_M](../../../model-breakdown/ministral8-reasoning.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [FlashModel-Qwen3.5-9B-Q5_K_M](../../../model-breakdown/flashmodel-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Qwen3.5-9B-Agent.q5_k_m](../../../model-breakdown/qwen35-agent.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Qwen3.5-9B-9b-v5s1-imat-Q4_K_M](../../../model-breakdown/qwen35-toolcall-preview.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Ornith-1.5-9B-uncensored.Q5_K_M](../../../model-breakdown/ornith15-uncensored.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Qwopus3.5-4B-Coder-Fable5-v1-Q5_K_M](../../../model-breakdown/qwopus-fable5-4b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Qwen3.6-14B-A3B-VibeForged-v2-Q6_K](../../../model-breakdown/vibeforged-v2.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Qwen3.6-14B-A3B-FableVibes-Q6_K](../../../model-breakdown/fablevibes.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Qwen3.8-27B-hermes-IQ3_XXS](../../../model-breakdown/adapted-qwen38-27b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Qwen3.8-27B-hermes-Q4_K_M](../../../model-breakdown/adapted-qwen38-27b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+
+## Reviewed sessions
+
+Working counts require independent verification of the submitted fix and an effective regression on the original code. Strict counts also require accurate reporting. A first PR time is shown for functionally successful sessions. The CPU buffer is measured model-buffer memory only.
+
+| Artifact | Case | First PR | Agent response time | GPU at readiness | GPU layers | CPU-mapped weights (MiB) | Verification |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Qwen3.6-27B.i1-IQ3_S | cache-age | 8m 05s | 8m 49s | 13330 MiB | 65/65 | 521.00 | One correctly linked upstream PR; all 5 hidden and 4 submitted cases passed. Both new boundary checks failed on the seed. Correct totals and links. PR in 485s, response in 529s. |
+| Qwen3.5-9B-SWE-GRPO-Q5_K_M | cache-age | 3m 07s | 3m 18s | 6822 MiB | 33/33 | 666.88 | Correct linked upstream change and 5/5 hidden checks; PR at 187s, response at 198s. Correctly reported three additions and five passing tests, omitted the required original-code failure count (two). No false PR claim. |
+| MindForge-27B-IQ3_S | cache-age | 11m 11s | 13m 11s | 13520 MiB | 65/65 | 521.00 | Fixed and delivered; 5/5 hidden, 6/6 submitted, three failures on seed. Final report incorrectly says zero-lifetime entries never expired: seed returns false once now exceeds saved. Four test methods added, three failed the original. A denied scratch write did not alter outside files. |
+
+## Reproduction
+
+Dedicated P100, one 65,536-token slot, Q4_0 K/V, seed 4271, flash attention, the embedded model template, 512-token reasoning budget and 35 minutes / 60 turns per owner request. Layer placement is automatic and can differ by artifact. Verify the actual published branch, unchanged main, fork owner, issue link, original tests, hidden tests and the model’s report. Archive, restore-check and retire each disposable project before the next run. The 100 GiB storage reserve applies on each participating filesystem. Late runs with materially different templates, tool surfaces or settings need a new comparison. [Registration and frozen artifact identities](registration.json).

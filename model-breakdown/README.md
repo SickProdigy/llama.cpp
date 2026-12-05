@@ -10,6 +10,8 @@ The inventory below covers the 26 GGUFs in the serving directory on December 5, 
 
 ## Retained and active comparisons
 
+The [matched 64K coverage matrix](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md) shows every retained quantization on the current Hermes profile. Check it before comparing scores from different generations of the harness.
+
 | Model | Role in this setup | Result behind the decision |
 | --- | --- | --- |
 | [Armand Qwen3.5-9B Agent](qwen35-agent.md) | Experimental agent tune | 0/1 prescribed contributions, 1/2 grounded reads. |
