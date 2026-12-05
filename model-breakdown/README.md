@@ -2,7 +2,7 @@
 
 For an independently verified code change on the 16 GiB P100, [stock Qwen3.6-27B](qwen36-27b.md) is the 27B reference, [MindForge](mindforge-27b.md) has the broader supervised multi-file record, and [SWE-GRPO 9B](swe-grpo-9b.md) delivered the fastest PR on the first December 5 case. All three fixed cache expiry. Only stock Qwen accurately reported the complete result. One matched task is too little to choose an unattended agent. [Matched timings and grading](../evaluations/2026-12-03-hermes-models/dec05-repeatability.md)
 
-For smaller everyday work, [VibeForged](vibeforged-v2.md) has strong results on prescribed Gitea edits. [Gemma 4 E4B](gemma4-e4b.md) handled grounded reads and prescribed PRs but missed a real bug fix. [Gemma 4 12B](gemma4-12b.md) passed repository review and issue creation. A verified coding PR with the current Hermes profile is still an open question for the 12B.
+For smaller everyday work, [VibeForged](vibeforged-v2.md) has strong results on prescribed Gitea edits. [Gemma 4 E4B](gemma4-e4b.md) handled grounded reads and prescribed PRs but missed a real bug fix. [Gemma 4 12B](gemma4-12b.md) delivered a verified cache-expiry PR on the current Hermes profile, with incomplete test counts in its final report.
 
 **How to compare runs.** A guided Gitea write measures whether the agent can follow specified forge steps. A functional coding pass requires the requested behavior on the actual upstream PR and an effective regression test. A strict pass also checks the final report against the independent results. Use matched tasks, quantizations, context and tool profiles when attributing differences to a model. The repeatability target is eight strict successes in nine fresh sessions, with no false completion claims or out-of-scope writes. [Scoring protocol](../evaluations/2026-12-03-hermes-models/repeatability-64k.md) · [Full pass/fail matrix](../evaluations/2026-12-03-hermes-models/README.md)
 
@@ -17,7 +17,7 @@ The [matched 64K coverage matrix](../evaluations/2026-12-03-hermes-models/catalo
 | [Armand Qwen3.5-9B Agent](qwen35-agent.md) | Experimental agent tune | 0/1 prescribed contributions, 1/2 grounded reads. |
 | [Empero Qwen3.8 9B Distill](empero-qwen38-9b.md) | Community distill comparison | Q5 and Q8 passed the prescribed PR. Later published code failed the zero-value contract. |
 | [FlashModel Qwen3.5-9B](flashmodel-9b.md) | Community forge comparison | 1/1 strict prescribed contribution, 1/2 grounded reads. |
-| [Gemma 4 12B Instruct](gemma4-12b.md) | Official model for a coding retest | Q4 and Q6 both filed a grounded issue. The current bug-to-PR profile is untested on 12B. |
+| [Gemma 4 12B Instruct](gemma4-12b.md) | Official coding comparison | Q6 delivered a verified cache-expiry PR. The report omitted the test totals. |
 | [Gemma 4 E4B Instruct](gemma4-e4b.md) | Small Gitea reader | 4/4 grounded reads, 2/2 prescribed PRs. Failed the symptom-led plugin fix. |
 | [gpt-oss-20b](gpt-oss-20b.md) | Tool parser and coding comparison | Passed inventory repair. Release-order branch stayed at its seed. |
 | [Granite 4.2 8B](granite42-8b.md) | Official local coding comparison | 4/4 inventory checks. No Gitea write in matched contribution run. |
