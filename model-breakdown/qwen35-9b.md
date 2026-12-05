@@ -16,7 +16,7 @@ Local SHA-256 `dc2a39aef291f91a9116ad214058da0d86eb648743a124bd8c333787c4b9c91c`
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Strict pass | Fail | Coverage queued | 1/2 |
+| Q5_K_M | Strict pass | Fail | Started | 1/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

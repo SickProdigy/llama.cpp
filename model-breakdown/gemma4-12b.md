@@ -2,7 +2,7 @@
 
 Google DeepMind instruction model. The earlier QAT Q4_0 and the retained Q6_K are distinct artifacts. [Publisher checkpoint](https://huggingface.co/google/gemma-4-12b-it).
 
-**Current use.** Q6 delivered cache expiry and both revisions of the clip-label change. Its reports omitted original-code failure counts on both tasks. Keep it for supervised contributions.
+**Current use.** Q6 delivered working PRs on all three core tasks. It confirmed the recovery commit 14 seconds after the transient error and opened the track-note PR in 5m 04s. Each handoff omitted the original-code failure count. These runs support supervised coding use. Its two scored strict misses stopped repeatability before the descriptive recovery trial.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ Local SHA-256 `e1602ddc224c159584eb4c7d6a6c8d682fc6afb2efb8f76c10bfd63ba71436a2`
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q6_K | Working PR, strict miss | Working PR, strict miss | Started | 0/2 |
+| Q6_K | Working PR, strict miss | Working PR, strict miss | Working PR, strict miss (coverage only) | 0/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

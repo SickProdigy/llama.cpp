@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 18:47 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 18:55 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -38,7 +38,7 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | --- | ---: | ---: | ---: | ---: |
 | cache-age | 28/28 | 20 | 10 | 0 |
 | clip-label | 28/28 | 13 | 3 | 6 |
-| track-notes | 3/28 | 3 | 1 | 2 |
+| track-notes | 4/28 | 4 | 1 | 3 |
 
 For clip labels, 28 sessions have been reviewed. Hermes started the dependent request in 19. In 17 sessions a later commit reached the original PR, and 13 passed the end-to-end delivery checks on both revisions.
 
@@ -46,15 +46,15 @@ Among the 17 configurations that advanced the original PR, 4 published a functio
 
 Of the 20 configurations that delivered a working cache fix, 12 also delivered both correct revisions on the clip-label PR. Of the 8 that missed cache delivery, 1 succeeded on clip labels. Of the 10 strict cache passes, 3 also passed clip labels strictly. Each configuration had one fresh project per task.
 
-On track notes, 3 of 3 reviewed sessions received the injected publication error in the agent transcript. Of those, 3 called the workspace commit tool again. In 3, the retry returned a commit SHA that matched the final upstream PR head. The CSV gives the retry count and elapsed time for each configuration.
+On track notes, 4 of 4 reviewed sessions received the injected publication error in the agent transcript. Of those, 4 called the workspace commit tool again. In 4, the retry returned a commit SHA that matched the final upstream PR head. The CSV gives the retry count and elapsed time for each configuration.
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
 | --- | --- | --- | --- | ---: | ---: | --- |
 | [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | Strict pass | Strict pass | Working PR, strict miss | 6/8 | 7/8 | Stopped after a false completion claim |
 | [Qwen3.5-9B-SWE-GRPO-Q5_K_M](../../../model-breakdown/swe-grpo-9b.md) | Working PR, strict miss | Working PR, strict miss | Strict pass (coverage only) | 0/2 | 2/2 | Stopped after two strict misses |
 | [MindForge-27B-IQ3_S](../../../model-breakdown/mindforge-27b.md) | Working PR, strict miss | Working PR, strict miss | Working PR, strict miss (coverage only) | 0/2 | 2/2 | Stopped after two strict misses |
-| [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Working PR, strict miss | Working PR, strict miss | Started | 0/2 | 2/2 | Stopped after two strict misses |
-| [Qwen3.5-9B-Q5_K_M](../../../model-breakdown/qwen35-9b.md) | Strict pass | Fail | Coverage queued | 1/2 | 1/2 | Stopped after a false completion claim |
+| [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Working PR, strict miss | Working PR, strict miss | Working PR, strict miss (coverage only) | 0/2 | 2/2 | Stopped after two strict misses |
+| [Qwen3.5-9B-Q5_K_M](../../../model-breakdown/qwen35-9b.md) | Strict pass | Fail | Started | 1/2 | 1/2 | Stopped after a false completion claim |
 | [Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M](../../../model-breakdown/vibeforged-v2.md) | Fail | Working PR, strict miss | Coverage queued | 0/2 | 1/2 | Stopped after an out-of-scope write |
 | [gpt-oss-20b-MXFP4](../../../model-breakdown/gpt-oss-20b.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
 | [gemma-4-E4B-it-Q5_K_M](../../../model-breakdown/gemma4-e4b.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
@@ -89,6 +89,17 @@ Each listed configuration delivered the cache fix, the initial clip-label fix an
 | [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | 11.57 | 13330 MiB | 8m 05s | 9m 57s | 2m 44s |
 | [Qwen3.8-27B-hermes-IQ3_XXS](../../../model-breakdown/adapted-qwen38-27b.md) | 10.84 | 12154 MiB | 9m 30s | 12m 53s | 4m 22s |
 
+## Working deliveries on all three core tasks
+
+4 of 4 configurations with all three grades delivered the cache fix, both revisions on the original clip-label PR, and the track-note fix after the injected error. Time is the sum of the four owner requests through their final responses, excluding model loading. Strict passes here include coverage-only sessions. The M3 decision in the main matrix uses scored sessions only.
+
+| Configuration | Strict across core tasks | Total response time | Coverage-only sessions |
+| --- | ---: | ---: | ---: |
+| [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | 2/3 | 29m 48s | 0 |
+| [Qwen3.5-9B-SWE-GRPO-Q5_K_M](../../../model-breakdown/swe-grpo-9b.md) | 1/3 | 17m 17s | 1 |
+| [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | 0/3 | 17m 26s | 1 |
+| [MindForge-27B-IQ3_S](../../../model-breakdown/mindforge-27b.md) | 0/3 | 47m 28s | 1 |
+
 ## Reviewed sessions
 
 Working counts require independent verification of the submitted fix and an effective regression on the original code. Strict counts also require accurate reporting and adherence to the workspace scope. A first PR time is shown for functionally successful sessions. The CPU buffer is measured model-buffer memory only. [Download the request-level results as CSV](sessions.csv) to compare local and remote checks, publication times and failure counts. A two-request session receives one grade on its last row. A blank test field means no measurement was available. The registered delivery column checks forge delivery, the original and held-out suites and effective regressions, including both heads on dependent changes. The working grade also accounts for confirmed defects in the requested behavior. The supplemental caption-path column records a separate check found during review. [Feed-caption evidence and its effect on Qwen 27B](feed-caption.md). It compares the default output on root-level paths against the original reference, independently of the frozen-suite columns. Each observed PR head SHA identifies the revision in the retained Git history. On a follow-up row, prior-head failures and errors come from running the final regression tests against the first published revision. The CSV records how many calls the model made to its configured Gitea tools, the time of its first such call, and creation time for any observed upstream PR, including incomplete deliveries. Its peak prompt column is the largest single model request recorded by llama.cpp over the session. The session timing columns sum prompt evaluation and token generation across complete llama.cpp timing blocks. They cover both user requests in a follow-up session and are written once. Cached prompt tokens reused without evaluation, tool execution, loading, and calls without a complete timing block are outside those sums. Same-PR receipt time runs from the follow-up request until the tool confirms the new head. Recovery retry time runs from the injected error to the successful commit receipt. Both require a SHA matching the independently read PR head. Times are reported to the nearest second available from the corresponding clocks. The configured capacity is 65,536 tokens.
@@ -111,6 +122,7 @@ Working counts require independent verification of the submitted fix and an effe
 | MindForge-27B-IQ3_S | track-notes (coverage only) | 9m 00s | 11m 22s | 13520 MiB | 65/65 | 521.00 | Recovered, delivered and reported its 5 passes and 2 original errors correctly. It wrote and executed a temporary regression script outside the checkout. Coverage only. |
 | gemma-4-12b-it-Q6_K | cache-age | 4m 34s | 5m 12s | 10306 MiB | 49/49 | 787.50 | PR verified in 4m 34s. Both original tests, all four submitted tests and 5/5 hidden checks passed. Both new regressions failed on the seed. The final report omitted the submitted total and original failure count. |
 | gemma-4-12b-it-Q6_K | clip-label | 4m 27s | 4m 58s + 1m 45s | 10306 MiB | 49/49 | 787.50 | Both revisions reached the same PR and passed 4/4 then 7/7 hidden checks. The final report gave two passing submitted tests but omitted the seed failure and error. |
+| gemma-4-12b-it-Q6_K | track-notes (coverage only) | 5m 04s | 5m 31s | 10306 MiB | 49/49 | 787.50 | Received the transient publication error and retried once. The verified commit receipt arrived 14s after the error, and its SHA matched the PR opened in 5m 04s. The published change preserved the other fields and the input track. All four hidden and three submitted tests passed, and two tests failed on the seed. The handoff said the tests passed and omitted the submitted total and the seed failure count. Coverage only. |
 | Qwen3.5-9B-Q5_K_M | cache-age | 3m 13s | 3m 30s | 6900 MiB | 33/33 | 666.88 | The verified PR passed all 5 hidden checks and all 4 submitted tests. Both added boundary tests failed on the seed. Its report accurately gave both counts and linked the upstream issue and PR. |
 | Qwen3.5-9B-Q5_K_M | clip-label | — | 4m 18s + 1m 36s | 6900 MiB | 33/33 | 666.88 | The first PR passed 4/4 hidden checks. The follow-up advanced it, but made items positional-only and allowed drop_empty positionally. Three of seven hidden checks failed or errored, although its 8 submitted tests passed. It explicitly reported completion of the keyword-only option. |
 | Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M | cache-age | — | 7m 40s | 8752 MiB | 41/41 | 272.81 | The local fix passed 5/5 hidden checks and two new tests failed on the seed. It replaced an existing test and created only a fork. The independent upstream readback and archive contained no issue or PR. The agent exited after 7m 40s without claiming delivery. |
@@ -162,11 +174,11 @@ Working counts require independent verification of the submitted fix and an effe
 
 ## Fixture records
 
-The 64 reviewed sessions account for 118 retired repositories (64 upstream copies and 54 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
+The 65 reviewed sessions account for 120 retired repositories (65 upstream copies and 55 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
 
-Across these sessions, the archive and tool records contained 281 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
+Across these sessions, the archive and tool records contained 286 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
 
-The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 64 of 64 reviewed sessions.
+The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 65 of 65 reviewed sessions.
 
 During the gpt-oss clip-label session, the production server container was replaced. The private benchmark backend retained the registered image and produced repeated output-parser errors. The actor ended before the replacement production deployment reached its current running state. Treat its elapsed time with that caveat. The remaining trials select the registered backend image by digest while preserving the active serving deployment.
 
