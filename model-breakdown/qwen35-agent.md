@@ -16,7 +16,7 @@ armand0e community Qwen3.5-9B agent checkpoint.
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Strict pass | Working PR, strict miss | Unrun | 1/2 |
+| Q5_K_M | Strict pass | Working PR, strict miss | Started | 1/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

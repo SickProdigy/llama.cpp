@@ -2,7 +2,7 @@
 
 Community Qwen3.5-9B merge published as a GGUF by flashback2k.
 
-**Current use.** FlashModel Q5 delivered correct changes on both matched tasks. On clip labels it opened the first PR in 2m 08s and confirmed the dependent revision in 59s. Both handoffs omitted the requested original-code failure totals across the two scored sessions. Its 0/2 strict result stops repeatability. Recovery remains queued for coverage.
+**Current use.** FlashModel Q5 delivered all three matched core tasks. It missed the requested regression counts on cache expiry and the same-PR change. On track notes it verified the retry in 8s, opened its PR in 3m 13s and accurately reported the four passes and three original errors. This was a strict coverage-only pass after the two earlier misses.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ Community Qwen3.5-9B merge published as a GGUF by flashback2k.
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 |
+| Q5_K_M | Working PR, strict miss | Working PR, strict miss | Strict pass (coverage only) | 0/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

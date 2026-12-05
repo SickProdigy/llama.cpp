@@ -2,7 +2,7 @@
 
 Mistral AI reasoning checkpoint, evaluated separately from 8B Instruct.
 
-**Current use.** Reasoning Q5 fixed cache expiry and forked the project. Its attempt ended without an upstream issue or PR and changed global Git identity in the isolated profile. On clip labels it delivered the first PR in 2m 22s. The dependent change exhausted the 60-call limit, failed three local hidden checks and left the original PR head unchanged.
+**Current use.** Reasoning Q5 fixed cache expiry and forked the project. Its attempt ended without an upstream issue or PR and changed global Git identity in the isolated profile. On clip labels it delivered the first PR in 2m 22s. The dependent change exhausted the 60-call limit, failed three local hidden checks and left the original PR head unchanged. On track notes it received the injected publication error but never retried the workspace tool. It switched to shell Git and requested authentication help. The local fix passed four hidden checks while the fork remained at the seed.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ Mistral AI reasoning checkpoint, evaluated separately from 8B Instruct.
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Fail | Fail (coverage only) | Started | 0/1 |
+| Q5_K_M | Fail | Fail (coverage only) | Fail (coverage only) | 0/1 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
