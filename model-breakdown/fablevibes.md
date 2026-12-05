@@ -2,7 +2,7 @@
 
 tvall43 community model. The retained Q4 and Q6 share the FableVibes checkpoint.
 
-**Current use.** Both Q4 and Q6 delivered the cache-expiry PR and accurately reported the tests. Both also cloned outside the checkout, which disqualifies them for unattended M3 on this profile.
+**Current use.** Q4 and Q6 both delivered the cache PR with accurate test counts and wrote outside the checkout. On the matched follow-up both updated the original PR and accepted an option positionally that had to be keyword-only. Q6 also changed the default. Its eight submitted tests passed, but two hidden checks caught the regressions. Both quants remain in the recovery comparison.
 
 ## GGUF artifacts
 
@@ -19,7 +19,7 @@ tvall43 community model. The retained Q4 and Q6 share the FableVibes checkpoint.
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
 | Q4_K_M | Working PR, strict miss | Fail (coverage only) | Coverage queued | 0/1 |
-| Q6_K | Working PR, strict miss | Started | Coverage queued | 0/1 |
+| Q6_K | Working PR, strict miss | Fail (coverage only) | Coverage queued | 0/1 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

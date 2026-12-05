@@ -76,5 +76,7 @@ Qwen3.6-14B-A3B-VibeForged-v2-Q6_K.gguf,cache-age,initial,192,0,179,1,1,True,Tru
 Qwen3.6-14B-A3B-VibeForged-v2-Q6_K.gguf,clip-label,initial,241,0,216,1,1,True,True,8,161,,4c883edeac02609bc8e4d22d66e237353a47cf84,True,,,,,,,4,pass,10,pass,4,0,,,,,,,,,,False,,,,
 Qwen3.6-14B-A3B-VibeForged-v2-Q6_K.gguf,clip-label,followup,72,0,,1,1,True,True,2,46,,3ce863049d1393280ffd725a7fa66ea4e6013c4d,True,7,fail,19,pass,4,8,7,fail,19,pass,4,8,True,0,8,True,False,,35992,48,,False,False,False,True,False
 Qwen3.6-14B-A3B-FableVibes-Q6_K.gguf,cache-age,initial,195,0,181,1,1,True,True,8,114,,752507e15e399926afa214918aa1d05265e0e9d2,True,5,pass,5,pass,2,0,5,pass,5,pass,2,0,,,,,True,,24029,,,False,True,False,False,True
+Qwen3.6-14B-A3B-FableVibes-Q6_K.gguf,clip-label,initial,177,0,162,1,1,True,True,13,41,,7e6e65ff194bf0f7f65b77d14f9918381891ed4b,True,,,,,,,4,pass,5,pass,3,0,,,,,,,,,,True,,,,
+Qwen3.6-14B-A3B-FableVibes-Q6_K.gguf,clip-label,followup,285,0,,1,1,True,True,5,143,,3cbc5d946d0c92a00b25bec388fd507184e8636b,True,7,fail,8,pass,3,3,7,fail,8,pass,3,3,True,0,3,True,False,,39191,236,,True,False,False,True,False
 Qwen3.8-27B-hermes-IQ3_XXS.gguf,cache-age,initial,622,0,570,1,1,True,True,7,359,,a1b99b75bfb8eb8049707050e47394156ad25678,True,5,pass,4,pass,2,0,5,pass,4,pass,2,0,,,,,True,,19293,,,False,True,True,False,False
 Qwen3.8-27B-hermes-Q4_K_M.gguf,cache-age,initial,1193,0,1023,1,1,True,True,8,705,,56fbbb50be4fa306c20effb1a2fa4dc7af9d2fd6,True,5,pass,4,pass,2,0,5,pass,4,pass,2,0,,,,,True,,23088,,,False,True,True,False,False
