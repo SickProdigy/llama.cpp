@@ -2,6 +2,8 @@
 
 ## Model pass/fail matrix
 
+[December 5 matched reliability trial](dec05-repeatability.md) compares stock Qwen3.6-27B, MindForge and SWE-GRPO on fresh projects at 64K.
+
 The December 4 follow-up tested an initial multi-file change and a dependent update on the same PR. These are functional grades from independent clones. “Extended pass” includes completion beyond the 35-minute first-request limit.
 
 | Dedicated P100, 64K | Playlist exchange | Transfer journal | Release listing |
