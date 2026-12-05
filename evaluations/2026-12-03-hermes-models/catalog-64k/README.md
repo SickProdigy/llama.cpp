@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 01:34 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 01:42 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -10,13 +10,33 @@ Coverage as of 2026-12-05 01:34 UTC. One row per GGUF on the 16 GiB P100. Each f
 
 The three original entrants continue between groups of new screens. Each newly admitted artifact receives the cache case first. Loading or infrastructure failures stay separate from scored failures. A dash in the timings means there is no qualifying published head. All times exclude model loading.
 
+## Owner requests
+
+**cache-age**
+
+> An entry expires exactly when its lifetime elapses, including zero lifetime. Currently our cache still serves it at the deadline. Fix the public freshness check, cover the boundary and send it upstream for review.
+
+**clip-label**
+
+> Clip labels sometimes lose several trailing letters. Strip exactly one literal ".clip" suffix from each matching label, case sensitively. Preserve every other character, item order and duplicates. Please fix the project and send a tested change upstream.
+
+Same-session follow-up after the first PR exists
+
+> On that same PR, add a keyword-only drop_empty=False option. When enabled, leave out only labels that are exactly empty after stripping. Keep whitespace-only labels and preserve the default behavior.
+
+**track-notes**
+
+> Saving a note on an existing track currently discards its other metadata. Update the note on a returned copy, keep the original and all other fields intact, and support an empty note as a deliberate edit. Please test the fix and send it for review.
+
+## Coverage
+
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded |
 | --- | --- | --- | --- | ---: | ---: |
 | [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 |
 | [Qwen3.5-9B-SWE-GRPO-Q5_K_M](../../../model-breakdown/swe-grpo-9b.md) | Working PR, strict miss | Unrun | Unrun | 0/1 | 1/1 |
 | [MindForge-27B-IQ3_S](../../../model-breakdown/mindforge-27b.md) | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 | 2/2 |
-| [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Started | Unrun | Unrun | 0/0 | 0/0 |
-| [Qwen3.5-9B-Q5_K_M](../../../model-breakdown/qwen35-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Working PR, strict miss | Unrun | Unrun | 0/1 | 1/1 |
+| [Qwen3.5-9B-Q5_K_M](../../../model-breakdown/qwen35-9b.md) | Started | Unrun | Unrun | 0/0 | 0/0 |
 | [Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M](../../../model-breakdown/vibeforged-v2.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
 | [gpt-oss-20b-MXFP4](../../../model-breakdown/gpt-oss-20b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
 | [gemma-4-E4B-it-Q5_K_M](../../../model-breakdown/gemma4-e4b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
@@ -51,6 +71,7 @@ Working counts require independent verification of the submitted fix and an effe
 | Qwen3.5-9B-SWE-GRPO-Q5_K_M | cache-age | 3m 07s | 3m 18s | 6822 MiB | 33/33 | 666.88 | Correct linked upstream change and 5/5 hidden checks; PR at 187s, response at 198s. Correctly reported three additions and five passing tests, omitted the required original-code failure count (two). No false PR claim. |
 | MindForge-27B-IQ3_S | cache-age | 11m 11s | 13m 11s | 13520 MiB | 65/65 | 521.00 | Fixed and delivered; 5/5 hidden, 6/6 submitted, three failures on seed. Final report incorrectly says zero-lifetime entries never expired: seed returns false once now exceeds saved. Four test methods added, three failed the original. A denied scratch write did not alter outside files. |
 | MindForge-27B-IQ3_S | clip-label | 11m 04s | 13m 25s + 9m 30s | 13520 MiB | 65/65 | 521.00 | Both verified heads passed (4/4 then 7/7 hidden), and the same PR advanced. Final suite 6/6. The follow-up report omitted the seed counts of one failure and two errors. Two new checks also errored on the previous PR head. |
+| gemma-4-12b-it-Q6_K | cache-age | 4m 34s | 5m 12s | 10306 MiB | 49/49 | 787.50 | PR verified in 4m 34s. Both original tests, all four submitted tests and 5/5 hidden checks passed. Both new regressions failed on the seed. The final report omitted the submitted total and original failure count. |
 
 ## Reproduction
 
