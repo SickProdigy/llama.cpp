@@ -38,7 +38,7 @@
     {
       "issue": 6,
       "candidate": "Ministral3 8B Instruct Q5",
-      "status": "Fixed cache expiry and clip labels locally. Neither session delivered an upstream PR. Repeatability stopped at 0/2. The recovery case remains for coverage.",
+      "status": "Fixed all three initial core requests locally, with zero upstream PRs. On track notes it made no Gitea calls and asked permission to publish despite explicit authorization. Repeatability stopped at 0/2. Recovery coverage complete.",
       "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     },
     {

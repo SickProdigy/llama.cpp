@@ -2,7 +2,7 @@
 
 Mistral AI instruction checkpoint, distinct from the 8B Reasoning model.
 
-**Current use.** Q5 fixed both cache expiry and clip labels locally on the December 5 Hermes profile. Neither session produced an upstream PR. Its two strict misses stop repeatability scoring. Publication recovery remains queued for coverage.
+**Current use.** The 8B Instruct Q5 solved all three initial core requests locally on the matched profile. It opened zero upstream PRs. On track notes it passed all four hidden checks in the local checkout, made no Gitea calls and asked the owner for permission to publish. The recovery fault was never reached.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ Mistral AI instruction checkpoint, distinct from the 8B Reasoning model.
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Fail | Fail | Started | 0/2 |
+| Q5_K_M | Fail | Fail | Fail (coverage only) | 0/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
