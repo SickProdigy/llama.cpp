@@ -14,6 +14,8 @@ Google DeepMind instruction model. NVIDIA used this checkpoint as the parent of 
 
 ## Evaluation evidence
 
+- On the December 5 cache-expiry task, E4B Q5 fixed the code locally. All four submitted and five hidden checks passed. Both new tests failed on the original. It tried to commit to a fork before creating it, received a 404 and stopped at 2m 30s without an upstream ticket or PR. Gemma 12B Q6 delivered a working PR on the same case. [Matched 64K comparison](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+
 - Across two batches Q5 answered 4/4 grounded reads and delivered both prescribed PRs. One final answer returned the PR URL where the file URL was requested. A 63,098-token retrieval request passed with a 98,304-token slot and a 4,804 MiB sampled peak. [Repeated focused contributions and large input check](../evaluations/2026-11-19-newer-models/investigation.md).
 - On an independently diagnosed numeric-setting bug it opened an issue and branch, proposed incorrect logic and produced no commit or PR. [Real plugin repair through focused Gitea tools](../evaluations/2026-11-20-real-code-fix/investigation.md).
 - It produced a structured session summary but invented completed work. [Accuracy of the Gemma session summary](../evaluations/2026-11-27-mimo-local-training/gemma-summary-component.md).
