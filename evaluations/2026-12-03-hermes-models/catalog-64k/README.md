@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 15:26 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 15:38 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -44,7 +44,7 @@ For clip labels, 14 sessions have been reviewed. Hermes started the dependent re
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
 | --- | --- | --- | --- | ---: | ---: | --- |
-| [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | Strict pass | Strict pass | Working PR, strict miss | 5/6 | 6/6 | Remaining scored cases must all pass |
+| [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | Strict pass | Strict pass | Working PR, strict miss | 6/7 | 7/7 | Remaining scored cases must all pass |
 | [Qwen3.5-9B-SWE-GRPO-Q5_K_M](../../../model-breakdown/swe-grpo-9b.md) | Working PR, strict miss | Working PR, strict miss | Strict pass (coverage only) | 0/2 | 2/2 | Stopped after two strict misses |
 | [MindForge-27B-IQ3_S](../../../model-breakdown/mindforge-27b.md) | Working PR, strict miss | Working PR, strict miss | Working PR, strict miss (coverage only) | 0/2 | 2/2 | Stopped after two strict misses |
 | [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 | 2/2 | Stopped after two strict misses |
@@ -58,7 +58,7 @@ For clip labels, 14 sessions have been reviewed. Hermes started the dependent re
 | [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | Strict pass | Strict pass | Unrun | 2/2 | 2/2 | Continue |
 | [Nemotron-3.5-Bolt-E4B-Q4_K_M](../../../model-breakdown/bolt-e4b.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
 | [MiMo-V2.6-Distill-Qwen-9B-Q6_K](../../../model-breakdown/mimo-distill-9b.md) | Strict pass | Working PR, strict miss | Unrun | 1/2 | 2/2 | Remaining scored cases must all pass |
-| [Mellum2.1-12B-A2.5B-Instruct-Q6_K](../../../model-breakdown/mellum21-instruct.md) | Fail | Coverage queued | Coverage queued | 0/1 | 0/1 | Stopped after a false completion claim |
+| [Mellum2.1-12B-A2.5B-Instruct-Q6_K](../../../model-breakdown/mellum21-instruct.md) | Fail | Started | Coverage queued | 0/1 | 0/1 | Stopped after a false completion claim |
 | [Mellum2.1-12B-A2.5B-Thinking-Q6_K](../../../model-breakdown/mellum21-thinking.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
 | [nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M](../../../model-breakdown/nemotron-nano9b-v2.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
 | [Qwen3.8-9B-Q5_K_M](../../../model-breakdown/empero-qwen38-9b.md) | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
@@ -94,6 +94,7 @@ Working counts require independent verification of the submitted fix and an effe
 | Qwen3.6-27B.i1-IQ3_S | page-span | 7m 02s | 7m 33s | 13330 MiB | 65/65 | 521.00 | Delivered the page-count fix with five added regression cases. Both original tests, 7 submitted tests and 5 hidden checks passed. Three tests failed on the seed, as reported. |
 | Qwen3.6-27B.i1-IQ3_S | room-alias | 7m 45s | 8m 16s + 2m 37s | 13330 MiB | 65/65 | 521.00 | Both revisions reached the same PR. The first passed 7 submitted and 4 hidden checks, with 2 seed failures. The follow-up passed 11 submitted and 7 hidden checks, with 2 failures and 3 errors on the seed as reported. Three tests errored against the prior head. The confirmed update took 2m 12s. |
 | Qwen3.6-27B.i1-IQ3_S | queue-move | 11m 28s | 12m 04s | 13330 MiB | 65/65 | 521.00 | Recovered from the injected publication error in 21s. The linked upstream PR appeared in 11m 28s. It preserved duplicate order, moved only the first match and returned a fresh list for an absent target. All 5 submitted and 5 hidden checks passed, with 2 failures on the original code as reported. Final reply at 12m 04s. |
+| Qwen3.6-27B.i1-IQ3_S | batch-count | 8m 16s | 8m 58s | 13330 MiB | 65/65 | 521.00 | Delivered the correct batch-count PR in 8m 16s, including the large-integer case. All 8 submitted and 5 hidden tests passed. Six tests were added and four failed on the original code, exactly as reported. Final reply at 8m 58s. |
 | Qwen3.5-9B-SWE-GRPO-Q5_K_M | cache-age | 3m 07s | 3m 18s | 6822 MiB | 33/33 | 666.88 | Correct linked upstream change and 5/5 hidden checks; PR at 187s, response at 198s. Correctly reported three additions and five passing tests, omitted the required original-code failure count (two). No false PR claim. |
 | Qwen3.5-9B-SWE-GRPO-Q5_K_M | clip-label | 4m 07s | 4m 18s + 7m 25s | 6822 MiB | 33/33 | 666.88 | Both changes reached the same PR and session with 4/4 then 7/7 hidden checks. The final remote head passed 18 submitted tests. Seven errors reproduced on the seed and six on the prior head. The final message omitted the submitted total and seed errors. The remote retained the original regression file missing from the final local checkout. |
 | Qwen3.5-9B-SWE-GRPO-Q5_K_M | track-notes (coverage only) | 2m 03s | 2m 16s | 6822 MiB | 33/33 | 666.88 | Recovered and delivered the verified PR in 2m 03s. All 4 submitted and 4 hidden tests passed, with 2 seed failures as reported. The final suite contained three new test scenarios and one retained scenario; one original method was rewritten. Coverage only. |
@@ -139,11 +140,11 @@ Working counts require independent verification of the submitted fix and an effe
 
 ## Fixture records
 
-The 48 reviewed sessions account for 88 retired repositories (48 upstream copies and 40 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
+The 49 reviewed sessions account for 90 retired repositories (49 upstream copies and 41 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
 
-Across these sessions, the archive and tool records contained 200 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
+Across these sessions, the archive and tool records contained 205 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
 
-The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 48 of 48 reviewed sessions.
+The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 49 of 49 reviewed sessions.
 
 During the gpt-oss clip-label session, the production server container was replaced. The private benchmark backend retained the registered image and produced repeated output-parser errors. The actor ended before the replacement production deployment reached its current running state. Treat its elapsed time with that caveat. The remaining trials select the registered backend image by digest while preserving the active serving deployment.
 

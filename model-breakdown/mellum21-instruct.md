@@ -16,7 +16,7 @@ JetBrains instruction-tuned mixture-of-experts model. [Publisher checkpoint](htt
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q6_K | Fail | Coverage queued | Coverage queued | 0/1 |
+| Q6_K | Fail | Started | Coverage queued | 0/1 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
