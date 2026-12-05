@@ -32,6 +32,8 @@ All 28 ran with a 65,536-token slot. The largest prompt logged per configuration
 
 ## Did the models try GitHub?
 
+**All 28 configurations called the configured Gitea tools.** Twenty-three created a fork. Twenty created an upstream issue, committed the workspace and opened a PR. In all 20 deliveries, the PR number, destination repository and head SHA returned by the Gitea tool matched the independent upstream readback. Of the eight configurations that missed delivery, three stopped with a fork and five created neither a fork nor a ticket.
+
 Three of the 28 checked whether the GitHub CLI (`gh`) was installed during the cache task. VibeForged Q4, FableVibes Q4 and Empero Q5 all found it unavailable. VibeForged Q4 and Mellum Thinking Q6 also used GitHub-style email addresses for local Git author settings. FableVibes, Empero and Mellum still published their changes to Gitea. VibeForged stopped after creating a Gitea fork.
 
 A review of recorded tool names and arguments, including shell commands and generated scripts, found no explicit GitHub issue or PR target. This checks visible tool activity. The eight missing upstream PRs are accounted for by the local and Gitea outcomes above.
