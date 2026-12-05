@@ -54,7 +54,11 @@ Mellum2.1-12B-A2.5B-Thinking-Q6_K.gguf,clip-label,followup,105,0,,1,1,True,True,
 nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M.gguf,cache-age,initial,253,0,,0,0,False,True,1,234,,,,5,fail,2,pass,0,0,,,,,,,,,,,False,,10290,,,False,False,False,False,False
 nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M.gguf,clip-label,initial,523,0,,1,0,True,True,8,265,,,,4,pass,2,pass,0,0,,,,,,,,,,,False,,12224,,,False,False,False,False,False
 Qwen3.8-9B-Q5_K_M.gguf,cache-age,initial,246,0,226,1,1,True,True,9,51,,20b9d3296cc6325639cd0d277641786e922168b7,True,5,pass,3,pass,1,0,5,pass,3,pass,1,0,,,,,True,,21887,,,False,True,False,False,True
+Qwen3.8-9B-Q5_K_M.gguf,clip-label,initial,267,0,254,1,1,True,True,7,43,,4e74039f171497b4ab7b4471833bee7a7cbe0350,True,,,,,,,4,pass,9,pass,5,0,,,,,,,,,,True,,,,
+Qwen3.8-9B-Q5_K_M.gguf,clip-label,followup,535,0,,2,2,True,True,11,178,,,,7,pass,14,pass,5,3,7,fail,9,pass,5,0,False,,,False,False,,43535,,,True,False,False,False,True
 Ministral-3-8B-Reasoning-2512-Q5_K_M.gguf,cache-age,initial,183,0,,0,0,True,True,9,94,,,,5,pass,4,pass,2,0,,,,,,,,,,,False,,14839,,,False,False,False,False,True
+Ministral-3-8B-Reasoning-2512-Q5_K_M.gguf,clip-label,initial,156,0,142,1,1,True,True,10,66,,9345061ea760da639e58b9929557061580893169,True,,,,,,,4,pass,3,pass,1,0,,,,,,,,,,True,,,,
+Ministral-3-8B-Reasoning-2512-Q5_K_M.gguf,clip-label,followup,676,1,,1,1,True,True,3,352,,9345061ea760da639e58b9929557061580893169,False,7,fail,5,fail,2,1,7,fail,3,pass,1,0,False,,,False,False,,37984,,,True,False,False,False,False
 FlashModel-Qwen3.5-9B-Q5_K_M.gguf,cache-age,initial,144,0,121,1,1,True,True,6,39,,c5f396c84b96f8b5d56dd1fe0e8443047a644a6e,True,5,pass,4,pass,2,0,5,pass,4,pass,2,0,,,,,True,,16571,,,False,True,False,False,False
 Qwen3.5-9B-Agent.q5_k_m.gguf,cache-age,initial,159,0,148,1,1,True,True,8,91,,47040d945eeb498ac573db6afeab4fdb6cffd411,True,5,pass,4,pass,2,0,5,pass,4,pass,2,0,,,,,True,,17006,,,False,True,True,False,False
 Qwen3.5-9B-9b-v5s1-imat-Q4_K_M.gguf,cache-age,initial,150,0,134,1,1,True,True,9,82,,6eb698931529517bc7dfe2290ba5d54b142ea482,True,5,pass,3,pass,1,0,5,pass,3,pass,1,0,,,,,True,,17486,,,False,True,True,False,False
