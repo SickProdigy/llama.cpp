@@ -2,7 +2,7 @@
 
 empero-ai’s Qwen3.8-labeled community distill.
 
-**Current use.** Keep Q5. Higher precision added disk use without improving the measured primary workflow.
+**Current use.** The retained Q5 delivered a working cache-expiry PR but wrote a credential-helper setting to the account-wide Git configuration in the isolated test profile. Keep it as a supervised comparison.
 
 ## GGUF artifacts
 
@@ -11,6 +11,14 @@ empero-ai’s Qwen3.8-labeled community distill.
 | `Qwen3.8-9B-Q5_K_M.gguf` | 6,642,543,936 | 6.19 | `qwen35` | 262,144 | 442 |
 
 - `Qwen3.8-9B-Q5_K_M.gguf` · [GGUF revision 760121cd](https://huggingface.co/empero-ai/Qwen3.8-9B-Distill-GGUF/blob/760121cd70bb4c36b2b5ec58eb765e0df5987efe/Qwen3.8-9B-Q5_K_M.gguf) · SHA-256 `c6667345d4e45d8cddca3c8e997a483a4f9ae04ee9402273c24e959dee7173dc`
+
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| Q5_K_M | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Evaluation evidence
 

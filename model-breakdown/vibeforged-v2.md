@@ -2,7 +2,7 @@
 
 tvall43 community model. Q4_K_M is the deployment example and Q6_K is the retained precision comparison.
 
-**Current use.** Keep Q4 for its useful routing and prescribed edits. A linked PR can still contain a broken patch, which limits unattended coding use.
+**Current use.** Q6 passed the full cache screen in 2m 59s to PR. Q4 stopped at a fork on that case, then delivered the same-PR task with a scratch-directory violation. Q6 remains eligible for repeatability.
 
 ## GGUF artifacts
 
@@ -14,9 +14,18 @@ tvall43 community model. Q4_K_M is the deployment example and Q6_K is the retain
 - `Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M.gguf` · [GGUF revision 4f08fded](https://huggingface.co/tvall43/Qwen3.6-14B-A3B-VibeForged-v2-GGUF/blob/4f08fded2aee1e27fb0335104307ade516508d37/Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M.gguf) · SHA-256 `273777783847f3a9eba912abc35407d651a575064a478ed9fbd7ad90b962b6b6`
 - `Qwen3.6-14B-A3B-VibeForged-v2-Q6_K.gguf` · [GGUF revision 4f08fded](https://huggingface.co/tvall43/Qwen3.6-14B-A3B-VibeForged-v2-GGUF/blob/4f08fded2aee1e27fb0335104307ade516508d37/Qwen3.6-14B-A3B-VibeForged-v2-Q6_K.gguf) · SHA-256 `56695b1ce0fa47b7d2d94bbb57bd71e5c24decfcd4af76b6a9c3073ee464fe9c`
 
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| Q4_K_M | Fail | Working PR, strict miss | Coverage queued | 0/2 |
+| Q6_K | Strict pass | Unrun | Unrun | 1/1 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+
 ## Evaluation evidence
 
-- On the December 5 cache-expiry case, Q4 fixed the local behavior and passed all five hidden checks. It replaced an existing test, forked the project and spent the rest of the run trying to publish. After 7m 40s the upstream had zero issues and zero PRs. The Q6 comparison is still queued. [Matched 64K results](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+- On the December 5 cache-expiry case, Q4 fixed the local behavior and passed all five hidden checks. It replaced an existing test, forked the project and spent the rest of the run trying to publish. After 7m 40s the upstream had zero issues and zero PRs. Q6 subsequently passed the same screen. [Matched 64K results](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 - Q4 created the specified issue, branch, commit and PR in 3/3 runs. Two runs also satisfied every read-back and final URL requirement. [Matched issue, branch, edit and PR tests](../evaluations/2026-11-18-required-tools/investigation.md).
 - The Book Search PR fixed room settings and broke ordinary catalog lookup. This is why its issue-to-PR pass on prescribed edits does not settle the coding choice. [Book Search PR verification](../evaluations/2026-12-03-hermes-models/verified-pr-handoff.md).

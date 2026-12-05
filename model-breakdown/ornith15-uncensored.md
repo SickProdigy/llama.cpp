@@ -12,6 +12,14 @@ Community derivative of ornith-ai/Ornith-1.5-9B. Its results belong to the uncen
 
 - `Ornith-1.5-9B-uncensored.Q5_K_M.gguf` · [GGUF revision 6fd9d4f9](https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/blob/6fd9d4f96fc8efe5032032a2635898f744903d01/Ornith-1.5-9B-uncensored.Q5_K_M.gguf) · SHA-256 `7f06a0e1da5103610153d1533ea9d75ab5e688acc44aa49391377188dbf2e203`
 
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| Q5_K_M | Working PR, strict miss | Unrun | Unrun | 0/1 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+
 ## Evaluation evidence
 
 - Q5 scored 1/2 grounded reads and 1/1 strict prescribed contribution in 92.8s, with 7,368 MiB observed. [Public-model read and write comparison](../evaluations/2026-11-19-public-models/matrix.md).

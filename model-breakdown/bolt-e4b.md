@@ -2,7 +2,7 @@
 
 NVIDIA further post-trained Google’s Gemma 4 E4B Instruct. This is separate from NVIDIA Nemotron Nano 9B v2. [Publisher checkpoint](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB).
 
-**Current use.** Keep its two successful routing probes as evidence. Defer this profile for general coding until it emits actual tool calls with the full Hermes prompt.
+**Current use.** Bolt emitted real tool calls and fixed cache expiry locally on the current profile. Its upstream submission stopped with a 404. Retain its grounded-read results and measure the remaining core tasks.
 
 ## GGUF artifacts
 
@@ -11,6 +11,14 @@ NVIDIA further post-trained Google’s Gemma 4 E4B Instruct. This is separate fr
 | `Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf` | 6,180,446,624 | 5.76 | `gemma4` | 65,536 | 720 |
 
 - `Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf` · [Matching GGUF revision f42033d1](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/blob/f42033d1f1cbbb6c01610ee05d33644e7a611f49/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf) · SHA-256 `813360d24b7a366bd376f6ad479d4064d33c00568a9ca69eee514832f31f6514`
+
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| Q4_K_M | Fail | Unrun | Unrun | 0/1 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Evaluation evidence
 

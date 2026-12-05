@@ -2,7 +2,7 @@
 
 Original ornith-ai checkpoint. The uncensored Q5 has its own training lineage and page. [Publisher checkpoint](https://huggingface.co/ornith-ai/Ornith-1.5-9B).
 
-**Current use.** Q6 demonstrated a correct inventory repair. Its publication trial exposed confusion over which repository to modify.
+**Current use.** Original Ornith Q6 delivered and correctly reported the cache-expiry PR in 3m 59s. It remains eligible for the repeatability comparison.
 
 ## GGUF artifacts
 
@@ -11,6 +11,14 @@ Original ornith-ai checkpoint. The uncensored Q5 has its own training lineage an
 | `Ornith-1.5-9B-Q6_K.gguf` | 7,558,901,696 | 7.04 | `qwen35` | 262,144 | 442 |
 
 - `Ornith-1.5-9B-Q6_K.gguf` · [GGUF revision abdd624b](https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF/blob/abdd624b12ebf020b767fff532ff44fe552b28c3/Ornith-1.5-9B-Q6_K.gguf) · SHA-256 `b6f76e74f86245b3caee014b797c10dca931c4dfdaabfb134eab655f81e4154a`
+
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| Q6_K | Strict pass | Unrun | Unrun | 1/1 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Evaluation evidence
 

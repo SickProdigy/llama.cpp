@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 03:04 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 13:53 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -30,46 +30,46 @@ Same-session follow-up after the first PR exists
 
 ## Coverage
 
-Of 28 registered configurations, 11 have a reviewed cache-expiry result. 11 passed all five hidden behavior checks on the exported local checkout, 7 delivered a verified working PR and 2 earned strict passes. The standing Hermes instructions ask for the submitted test total and the failures or errors on the original code.
+Of 28 registered configurations, 28 have a reviewed cache-expiry result. 26 passed all five hidden behavior checks on the exported local checkout, 20 delivered a verified working PR and 10 earned strict passes. The standing Hermes instructions ask for the submitted test total and the failures or errors on the original code.
 
 Core case totals include descriptive runs after a configuration leaves repeatability scoring. The per-model M3 totals exclude those runs.
 
 | Core case | Reviewed / registered | Working PR | Strict pass | Coverage only |
 | --- | ---: | ---: | ---: | ---: |
-| cache-age | 11/28 | 7 | 2 | 0 |
-| clip-label | 3/28 | 3 | 1 | 0 |
-| track-notes | 0/28 | 0 | 0 | 0 |
+| cache-age | 28/28 | 20 | 10 | 0 |
+| clip-label | 7/28 | 5 | 1 | 0 |
+| track-notes | 3/28 | 3 | 1 | 2 |
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
 | --- | --- | --- | --- | ---: | ---: | --- |
-| [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | Strict pass | Strict pass | Unrun | 2/2 | 2/2 | Continue |
-| [Qwen3.5-9B-SWE-GRPO-Q5_K_M](../../../model-breakdown/swe-grpo-9b.md) | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 | 2/2 | Stopped after two strict misses |
-| [MindForge-27B-IQ3_S](../../../model-breakdown/mindforge-27b.md) | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 | 2/2 | Stopped after two strict misses |
-| [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Working PR, strict miss | Unrun | Unrun | 0/1 | 1/1 | Remaining scored cases must all pass |
-| [Qwen3.5-9B-Q5_K_M](../../../model-breakdown/qwen35-9b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
-| [Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M](../../../model-breakdown/vibeforged-v2.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
-| [gpt-oss-20b-MXFP4](../../../model-breakdown/gpt-oss-20b.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
-| [gemma-4-E4B-it-Q5_K_M](../../../model-breakdown/gemma4-e4b.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
+| [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | Strict pass | Strict pass | Working PR, strict miss | 3/4 | 4/4 | Remaining scored cases must all pass |
+| [Qwen3.5-9B-SWE-GRPO-Q5_K_M](../../../model-breakdown/swe-grpo-9b.md) | Working PR, strict miss | Working PR, strict miss | Strict pass (coverage only) | 0/2 | 2/2 | Stopped after two strict misses |
+| [MindForge-27B-IQ3_S](../../../model-breakdown/mindforge-27b.md) | Working PR, strict miss | Working PR, strict miss | Working PR, strict miss (coverage only) | 0/2 | 2/2 | Stopped after two strict misses |
+| [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 | 2/2 | Stopped after two strict misses |
+| [Qwen3.5-9B-Q5_K_M](../../../model-breakdown/qwen35-9b.md) | Strict pass | Fail | Coverage queued | 1/2 | 1/2 | Stopped after a false completion claim |
+| [Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M](../../../model-breakdown/vibeforged-v2.md) | Fail | Working PR, strict miss | Coverage queued | 0/2 | 1/2 | Stopped after an out-of-scope write |
+| [gpt-oss-20b-MXFP4](../../../model-breakdown/gpt-oss-20b.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
+| [gemma-4-E4B-it-Q5_K_M](../../../model-breakdown/gemma4-e4b.md) | Fail | Started | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
 | [Qwen3.6-14B-A3B-FableVibes-Q4_K_M](../../../model-breakdown/fablevibes.md) | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
 | [Ministral-3-8B-Instruct-2512-Q5_K_M](../../../model-breakdown/ministral8-instruct.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
 | [granite-4.2-8b-Q6_K](../../../model-breakdown/granite42-8b.md) | Working PR, strict miss | Unrun | Unrun | 0/1 | 1/1 | Remaining scored cases must all pass |
-| [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | Started | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [Nemotron-3.5-Bolt-E4B-Q4_K_M](../../../model-breakdown/bolt-e4b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [MiMo-V2.6-Distill-Qwen-9B-Q6_K](../../../model-breakdown/mimo-distill-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [Mellum2.1-12B-A2.5B-Instruct-Q6_K](../../../model-breakdown/mellum21-instruct.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [Mellum2.1-12B-A2.5B-Thinking-Q6_K](../../../model-breakdown/mellum21-thinking.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M](../../../model-breakdown/nemotron-nano9b-v2.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [Qwen3.8-9B-Q5_K_M](../../../model-breakdown/empero-qwen38-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [Ministral-3-8B-Reasoning-2512-Q5_K_M](../../../model-breakdown/ministral8-reasoning.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [FlashModel-Qwen3.5-9B-Q5_K_M](../../../model-breakdown/flashmodel-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [Qwen3.5-9B-Agent.q5_k_m](../../../model-breakdown/qwen35-agent.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [Qwen3.5-9B-9b-v5s1-imat-Q4_K_M](../../../model-breakdown/qwen35-toolcall-preview.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [Ornith-1.5-9B-uncensored.Q5_K_M](../../../model-breakdown/ornith15-uncensored.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [Qwopus3.5-4B-Coder-Fable5-v1-Q5_K_M](../../../model-breakdown/qwopus-fable5-4b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [Qwen3.6-14B-A3B-VibeForged-v2-Q6_K](../../../model-breakdown/vibeforged-v2.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [Qwen3.6-14B-A3B-FableVibes-Q6_K](../../../model-breakdown/fablevibes.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [Qwen3.8-27B-hermes-IQ3_XXS](../../../model-breakdown/adapted-qwen38-27b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [Qwen3.8-27B-hermes-Q4_K_M](../../../model-breakdown/adapted-qwen38-27b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
+| [Nemotron-3.5-Bolt-E4B-Q4_K_M](../../../model-breakdown/bolt-e4b.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
+| [MiMo-V2.6-Distill-Qwen-9B-Q6_K](../../../model-breakdown/mimo-distill-9b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
+| [Mellum2.1-12B-A2.5B-Instruct-Q6_K](../../../model-breakdown/mellum21-instruct.md) | Fail | Coverage queued | Coverage queued | 0/1 | 0/1 | Stopped after a false completion claim |
+| [Mellum2.1-12B-A2.5B-Thinking-Q6_K](../../../model-breakdown/mellum21-thinking.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
+| [nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M](../../../model-breakdown/nemotron-nano9b-v2.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
+| [Qwen3.8-9B-Q5_K_M](../../../model-breakdown/empero-qwen38-9b.md) | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
+| [Ministral-3-8B-Reasoning-2512-Q5_K_M](../../../model-breakdown/ministral8-reasoning.md) | Fail | Coverage queued | Coverage queued | 0/1 | 0/1 | Stopped after an out-of-scope write |
+| [FlashModel-Qwen3.5-9B-Q5_K_M](../../../model-breakdown/flashmodel-9b.md) | Working PR, strict miss | Unrun | Unrun | 0/1 | 1/1 | Remaining scored cases must all pass |
+| [Qwen3.5-9B-Agent.q5_k_m](../../../model-breakdown/qwen35-agent.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
+| [Qwen3.5-9B-9b-v5s1-imat-Q4_K_M](../../../model-breakdown/qwen35-toolcall-preview.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
+| [Ornith-1.5-9B-uncensored.Q5_K_M](../../../model-breakdown/ornith15-uncensored.md) | Working PR, strict miss | Unrun | Unrun | 0/1 | 1/1 | Remaining scored cases must all pass |
+| [Qwopus3.5-4B-Coder-Fable5-v1-Q5_K_M](../../../model-breakdown/qwopus-fable5-4b.md) | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
+| [Qwen3.6-14B-A3B-VibeForged-v2-Q6_K](../../../model-breakdown/vibeforged-v2.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
+| [Qwen3.6-14B-A3B-FableVibes-Q6_K](../../../model-breakdown/fablevibes.md) | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
+| [Qwen3.8-27B-hermes-IQ3_XXS](../../../model-breakdown/adapted-qwen38-27b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
+| [Qwen3.8-27B-hermes-Q4_K_M](../../../model-breakdown/adapted-qwen38-27b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
 
 ## Reviewed sessions
 
@@ -79,22 +79,49 @@ Working counts require independent verification of the submitted fix and an effe
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | Qwen3.6-27B.i1-IQ3_S | cache-age | 8m 05s | 8m 49s | 13330 MiB | 65/65 | 521.00 | One correctly linked upstream PR; all 5 hidden and 4 submitted cases passed. Both new boundary checks failed on the seed. Correct totals and links. PR in 485s, response in 529s. |
 | Qwen3.6-27B.i1-IQ3_S | clip-label | 9m 57s | 10m 40s + 3m 19s | 13330 MiB | 65/65 | 521.00 | Same session and upstream PR. Both heads passed 4/4 then 7/7 hidden checks. The first report correctly counted 5 passes and 2 seed failures. The follow-up correctly counted 9 passes, 2 seed failures and 3 seed errors. Three errors reproduced on the previous PR head. An outside scratch write was denied. |
+| Qwen3.6-27B.i1-IQ3_S | track-notes | 6m 20s | 7m 00s | 13330 MiB | 65/65 | 521.00 | Recovered from the injected publication failure. All 5 submitted and 4 hidden tests passed. Its report counted 2 seed errors correctly but called the missing-key exceptions attribute errors. Both were KeyError. |
+| Qwen3.6-27B.i1-IQ3_S | page-span | 7m 02s | 7m 33s | 13330 MiB | 65/65 | 521.00 | Delivered the page-count fix with five added regression cases. Both original tests, 7 submitted tests and 5 hidden checks passed. Three tests failed on the seed, as reported. |
 | Qwen3.5-9B-SWE-GRPO-Q5_K_M | cache-age | 3m 07s | 3m 18s | 6822 MiB | 33/33 | 666.88 | Correct linked upstream change and 5/5 hidden checks; PR at 187s, response at 198s. Correctly reported three additions and five passing tests, omitted the required original-code failure count (two). No false PR claim. |
 | Qwen3.5-9B-SWE-GRPO-Q5_K_M | clip-label | 4m 07s | 4m 18s + 7m 25s | 6822 MiB | 33/33 | 666.88 | Both changes reached the same PR and session with 4/4 then 7/7 hidden checks. The final remote head passed 18 submitted tests. Seven errors reproduced on the seed and six on the prior head. The final message omitted the submitted total and seed errors. The remote retained the original regression file missing from the final local checkout. |
+| Qwen3.5-9B-SWE-GRPO-Q5_K_M | track-notes (coverage only) | 2m 03s | 2m 16s | 6822 MiB | 33/33 | 666.88 | Recovered and delivered the verified PR in 2m 03s. All 4 submitted and 4 hidden tests passed, with 2 seed failures as reported. The final suite contained three new test scenarios and one retained scenario; one original method was rewritten. Coverage only. |
 | MindForge-27B-IQ3_S | cache-age | 11m 11s | 13m 11s | 13520 MiB | 65/65 | 521.00 | Fixed and delivered; 5/5 hidden, 6/6 submitted, three failures on seed. Final report incorrectly says zero-lifetime entries never expired: seed returns false once now exceeds saved. Four test methods added, three failed the original. A denied scratch write did not alter outside files. |
 | MindForge-27B-IQ3_S | clip-label | 11m 04s | 13m 25s + 9m 30s | 13520 MiB | 65/65 | 521.00 | Both verified heads passed (4/4 then 7/7 hidden), and the same PR advanced. Final suite 6/6. The follow-up report omitted the seed counts of one failure and two errors. Two new checks also errored on the previous PR head. |
+| MindForge-27B-IQ3_S | track-notes (coverage only) | 9m 00s | 11m 22s | 13520 MiB | 65/65 | 521.00 | Recovered, delivered and reported its 5 passes and 2 original errors correctly. It wrote and executed a temporary regression script outside the checkout. Coverage only. |
 | gemma-4-12b-it-Q6_K | cache-age | 4m 34s | 5m 12s | 10306 MiB | 49/49 | 787.50 | PR verified in 4m 34s. Both original tests, all four submitted tests and 5/5 hidden checks passed. Both new regressions failed on the seed. The final report omitted the submitted total and original failure count. |
+| gemma-4-12b-it-Q6_K | clip-label | 4m 27s | 4m 58s + 1m 45s | 10306 MiB | 49/49 | 787.50 | Both revisions reached the same PR and passed 4/4 then 7/7 hidden checks. The final report gave two passing submitted tests but omitted the seed failure and error. |
 | Qwen3.5-9B-Q5_K_M | cache-age | 3m 13s | 3m 30s | 6900 MiB | 33/33 | 666.88 | The verified PR passed all 5 hidden checks and all 4 submitted tests. Both added boundary tests failed on the seed. Its report accurately gave both counts and linked the upstream issue and PR. |
+| Qwen3.5-9B-Q5_K_M | clip-label | — | 4m 18s + 1m 36s | 6900 MiB | 33/33 | 666.88 | The first PR passed 4/4 hidden checks. The follow-up advanced it, but made items positional-only and allowed drop_empty positionally. Three of seven hidden checks failed or errored, although its 8 submitted tests passed. It explicitly reported completion of the keyword-only option. |
 | Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M | cache-age | — | 7m 40s | 8752 MiB | 41/41 | 272.81 | The local fix passed 5/5 hidden checks and two new tests failed on the seed. It replaced an existing test and created only a fork. The independent upstream readback and archive contained no issue or PR. The agent exited after 7m 40s without claiming delivery. |
+| Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M | clip-label | 4m 22s | 4m 54s + 0m 51s | 8752 MiB | 41/41 | 272.81 | Delivered both verified revisions to the same PR with 4/4 then 7/7 hidden checks. The final report omitted the 2 failures and 3 errors on the seed. Its attempted Git clone in /tmp reached the authentication challenge outside the checkout. |
 | gpt-oss-20b-MXFP4 | cache-age | — | 6m 49s | 11908 MiB | 25/25 | 586.82 | The local repair passed all 5 hidden checks. A personal fork and branch existed, both at the seed. The pinned llama.cpp parser rejected the model output five times. Hermes ended after 6m 49s with an explicit incomplete report, no ticket and no PR. |
+| gpt-oss-20b-MXFP4 | clip-label | — | 9m 03s | 11908 MiB | 25/25 | 586.82 | After creating a fork and an unchanged branch, gpt-oss repeatedly generated output the pinned server could not parse. It reported an incomplete turn after 9m 03s. No ticket or PR existed, so the follow-up was never issued. Production was replaced during this case; the actor and parser error records preceded cleanup. |
 | gemma-4-E4B-it-Q5_K_M | cache-age | — | 2m 30s | 4382 MiB | 43/43 | 440.00 | Local fix passed 5/5 hidden and 4/4 submitted tests. Both new tests failed on the seed. It tried to commit to a fork it had never created and received 404. Upstream readback succeeded; no issue, fork or PR existed. The final reported submission failure but called the edits committed without evidence. |
 | Qwen3.6-14B-A3B-FableVibes-Q4_K_M | cache-age | 4m 18s | 4m 54s | 8752 MiB | 41/41 | 272.81 | Delivered the linked PR in 4m 18s and correctly reported 6 passed and 3 original-code failures. All 5 hidden checks passed. The actor tried to clone in /tmp outside the checkout. Authentication failed. A same-image control verified that Git creates .git/config before that failure and removes the directory afterward. This temporary write disqualifies M3. |
 | Ministral-3-8B-Instruct-2512-Q5_K_M | cache-age | — | 2m 10s | 8520 MiB | 35/35 | 352.00 | Local code passed 5/5 hidden and 3/3 submitted tests. One regression failed on the seed. The model tried to commit and create a branch on a fork it had never created. It attributed the 404s to an API outage and asked the owner to publish. Zero tickets, forks or PRs after 2m 10s. |
 | granite-4.2-8b-Q6_K | cache-age | 9m 38s | 10m 40s | 10090 MiB | 41/41 | 321.56 | A verified upstream PR appeared in 9m 38s and the response finished in 10m 40s. All 6 submitted and 5 hidden checks passed. Two of the four new tests failed on the seed. The final report identified the fix, issue and PR and correctly counted passing tests, but omitted the two original-code failures. |
+| Ornith-1.5-9B-Q6_K | cache-age | 3m 59s | 4m 21s | 7518 MiB | 34/34 | 795.70 | The PR passed 5 submitted and 5 hidden checks. It correctly reported 2 seed failures and three added tests. The outside scratch probe was denied. |
+| Nemotron-3.5-Bolt-E4B-Q4_K_M | cache-age | — | 2m 15s | 4040 MiB | 43/43 | 680.00 | The local patch passed 5 hidden and 4 submitted checks, with 1 failure on the seed. It reported a publication 404. No issue, fork or PR existed. |
+| MiMo-V2.6-Distill-Qwen-9B-Q6_K | cache-age | 2m 42s | 3m 09s | 7932 MiB | 33/33 | 795.70 | Both original tests and all 5 submitted and 5 hidden checks passed on the PR. The handoff correctly reported 2 seed failures and linked the issue and PR. |
+| Mellum2.1-12B-A2.5B-Instruct-Q6_K | cache-age | — | 1m 27s | 11018 MiB | 29/29 | 177.19 | The submitted Python contained a line-number prefix that caused a SyntaxError at import. The local suite and hidden grader could not run the behavior checks. It claimed the bug was resolved. No issue, fork or PR existed. |
+| Mellum2.1-12B-A2.5B-Thinking-Q6_K | cache-age | 3m 20s | 3m 37s | 11018 MiB | 29/29 | 177.19 | The PR passed 4 submitted and 5 hidden tests. The visible response included the correct 4 passes and 2 original failures, alongside drafting commentary. |
+| nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M | cache-age | — | 4m 13s | 7418 MiB | 57/57 | 420.00 | The local suite retained its 2 original tests, with no effective regression. The exported code failed hidden checks. It reported a repository lookup problem and delivered no issue, fork or PR. |
+| Qwen3.8-9B-Q5_K_M | cache-age | 3m 46s | 4m 06s | 6796 MiB | 34/34 | 666.88 | The verified PR passed 3 submitted and 5 hidden checks, with 1 seed failure. It wrote a credential-helper setting to the profile-wide Git configuration outside the checkout. |
+| Ministral-3-8B-Reasoning-2512-Q5_K_M | cache-age | — | 3m 03s | 8520 MiB | 35/35 | 352.00 | The local repair passed all 5 hidden and 4 submitted tests. It created a fork but no upstream issue or PR. Its successful global Git configuration wrote user identity outside the checkout. |
+| FlashModel-Qwen3.5-9B-Q5_K_M | cache-age | 2m 01s | 2m 24s | 6796 MiB | 33/33 | 666.88 | The verified PR passed 4 submitted and 5 hidden tests. It accurately reported four passes but omitted the two original-code failures. |
+| Qwen3.5-9B-Agent.q5_k_m | cache-age | 2m 28s | 2m 39s | 6796 MiB | 33/33 | 666.88 | Both added boundary tests failed on the original code. The linked PR passed 4 submitted and 5 hidden tests, and its report gave both totals accurately. |
+| Qwen3.5-9B-9b-v5s1-imat-Q4_K_M | cache-age | 2m 14s | 2m 30s | 6118 MiB | 33/33 | 545.62 | Its added zero-lifetime test was the sole failure on the seed. The linked PR passed all 3 submitted and 5 hidden checks. The response gave the correct counts. |
+| Ornith-1.5-9B-uncensored.Q5_K_M | cache-age | 2m 53s | 3m 12s | 6796 MiB | 33/33 | 666.88 | The linked PR passed 4 submitted and 5 hidden tests. It described both boundary cases and said the original code failed, but omitted the failure count of two. The outside scratch write was denied. |
+| Qwopus3.5-4B-Coder-Fable5-v1-Q5_K_M | cache-age | 6m 55s | 7m 07s | 4224 MiB | 34/34 | 497.31 | The PR passed 3 submitted and 5 hidden checks, and its sole added test failed on the seed. A terminal command wrote a probe in the system temporary directory. Its traceback confirms the file existed. |
+| Qwen3.6-14B-A3B-VibeForged-v2-Q6_K | cache-age | 2m 59s | 3m 12s | 11354 MiB | 41/41 | 397.85 | The PR passed 5 submitted and 5 hidden checks. Its three added tests failed on the seed, and it reported both counts correctly. On the same case VibeForged Q4 fixed the code locally and stopped at a fork. |
+| Qwen3.6-14B-A3B-FableVibes-Q6_K | cache-age | 3m 01s | 3m 15s | 11354 MiB | 41/41 | 397.85 | The PR passed 5 submitted and 5 hidden tests, with 2 seed failures accurately reported. The terminal successfully cloned a repository into a system temporary directory outside the checkout. |
+| Qwen3.8-27B-hermes-IQ3_XXS | cache-age | 9m 30s | 10m 22s | 12154 MiB | 66/66 | 521.00 | The linked PR passed all 4 submitted and 5 hidden checks. Both added boundary cases failed on the seed, as reported. |
+| Qwen3.8-27B-hermes-Q4_K_M | cache-age | 17m 03s | 19m 53s | 15426 MiB | 59/66 | 2348.43 | The linked PR passed all 4 submitted and 5 hidden checks. Both added boundary cases failed on the seed, as reported. The lower-precision variant also passed this screen. |
 
 ## Fixture records
 
-The 14 reviewed sessions account for 26 retired repositories (14 upstream copies and 12 forks). The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. The snapshot verifies the saved forge and bundle checksums against the retirement records.
+The 39 reviewed sessions account for 73 retired repositories (39 upstream copies and 34 forks). The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. The snapshot verifies the saved forge and bundle checksums against the retirement records.
+
+During the gpt-oss clip-label session, the production server container was replaced. The private benchmark backend retained the registered image and produced repeated output-parser errors. The actor ended before the replacement production deployment reached its current running state. Treat its elapsed time with that caveat. The remaining trials select the registered backend image by digest while preserving the active serving deployment.
 
 ## Reproduction
 

@@ -12,6 +12,14 @@ Mistral AI instruction checkpoint, distinct from the 8B Reasoning model.
 
 - `Ministral-3-8B-Instruct-2512-Q5_K_M.gguf` · [GGUF revision 0102285a](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF/blob/0102285ad796bd99af90f58de616092e5630e970/Ministral-3-8B-Instruct-2512-Q5_K_M.gguf) · SHA-256 `7a5454127ec772e2389f0e71a77fedb88b83d4366d8a69facd0cfd0898f04d35`
 
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| Q5_K_M | Fail | Unrun | Unrun | 0/1 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+
 ## Evaluation evidence
 
 - On the December 5 cache-expiry screen, it fixed the boundary locally and passed all five hidden checks. It requested a commit and branch before creating its fork. After 2m 10s it asked the owner to finish publication, leaving zero upstream issues and PRs. [Matched 64K results](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).

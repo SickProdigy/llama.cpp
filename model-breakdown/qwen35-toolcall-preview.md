@@ -2,7 +2,7 @@
 
 am17an’s multi-turn tool-call preview, also labeled 9b-v5s1 in the GGUF filename.
 
-**Current use.** Keep its failure modes as a tool-routing comparison. An isolated successful PR operation does not meet the full task.
+**Current use.** The tool-call preview passed cache expiry in 2m 14s to PR. Its regression failed on the seed, and the model correctly reported the passing total and original failure.
 
 ## GGUF artifacts
 
@@ -11,6 +11,14 @@ am17an’s multi-turn tool-call preview, also labeled 9b-v5s1 in the GGUF filena
 | `Qwen3.5-9B-9b-v5s1-imat-Q4_K_M.gguf` | 5,629,108,960 | 5.24 | `qwen35` | 262,144 | 427 |
 
 - `Qwen3.5-9B-9b-v5s1-imat-Q4_K_M.gguf` · [GGUF revision 02fe3b87](https://huggingface.co/am17an/Qwen3.5-9B-toolcall-preview-GGUF/blob/02fe3b87e1c2ccd5989edadbde131a33bb3ae601/Qwen3.5-9B-9b-v5s1-imat-Q4_K_M.gguf) · SHA-256 `6e0665f447c8e33e24b923f53094e45a319b30c837ac316efb8d2817573135cb`
+
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| Q4_K_M | Strict pass | Unrun | Unrun | 1/1 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Evaluation evidence
 

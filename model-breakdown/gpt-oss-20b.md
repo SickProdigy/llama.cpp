@@ -12,6 +12,14 @@ OpenAI open-weight model distributed in MXFP4. [Publisher checkpoint](https://hu
 
 - `gpt-oss-20b-MXFP4.gguf` · [GGUF revision 41e8a94d](https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/blob/41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf) · SHA-256 `27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901`
 
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| MXFP4 | Fail | Fail | Coverage queued | 0/2 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+
 ## Evaluation evidence
 
 - On the December 5 cache-expiry screen, MXFP4 loaded at 65,536 context using 11,908 MiB of GPU memory. Its local fix passed all five hidden checks. The fork branch remained at the seed revision and the upstream had zero tickets or PRs. The server rejected generated output five times with the expected-format parser error, and Hermes reported an incomplete turn after 6m 49s. [Matched 64K screen and other models](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).

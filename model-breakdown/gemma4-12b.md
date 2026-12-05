@@ -2,7 +2,7 @@
 
 Google DeepMind instruction model. The earlier QAT Q4_0 and the retained Q6_K are distinct artifacts. [Publisher checkpoint](https://huggingface.co/google/gemma-4-12b-it).
 
-**Current use.** Keep Q6 in the 64K coding comparison. It delivered a working PR on the first common task. The follow-up and recovery cases will test how well it handles a multi-step request.
+**Current use.** Q6 delivered cache expiry and both revisions of the clip-label change. Its reports omitted original-code failure counts on both tasks. Keep it for supervised contributions.
 
 ## GGUF artifacts
 
@@ -11,6 +11,14 @@ Google DeepMind instruction model. The earlier QAT Q4_0 and the retained Q6_K ar
 | `gemma-4-12b-it-Q6_K.gguf` | 9,786,021,280 | 9.11 | `gemma4` | 262,144 | 667 |
 
 Local SHA-256 `e1602ddc224c159584eb4c7d6a6c8d682fc6afb2efb8f76c10bfd63ba71436a2` matches [Unsloth revision 3249fa54](https://huggingface.co/unsloth/gemma-4-12b-it-GGUF/blob/3249fa54d5efa384afc552cc6700ad091efd5c39/gemma-4-12b-it-Q6_K.gguf). The July 17 template update changed the GGUF under the same filename. Use the pinned copy to reproduce the historical result.
+
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| Q6_K | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Evaluation evidence
 

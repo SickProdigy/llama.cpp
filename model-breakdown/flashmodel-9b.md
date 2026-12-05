@@ -2,7 +2,7 @@
 
 Community Qwen3.5-9B merge published as a GGUF by flashback2k.
 
-**Current use.** Useful comparison for prescribed forge operations. An independent coding-and-review pass would be needed to prefer it for development.
+**Current use.** FlashModel delivered the fastest verified cache-expiry PR in this cohort, in 2m 01s. Its report omitted the two original-code failures.
 
 ## GGUF artifacts
 
@@ -11,6 +11,14 @@ Community Qwen3.5-9B merge published as a GGUF by flashback2k.
 | `FlashModel-Qwen3.5-9B-Q5_K_M.gguf` | 6,467,969,664 | 6.02 | `qwen35` | 262,144 | 427 |
 
 - `FlashModel-Qwen3.5-9B-Q5_K_M.gguf` · [GGUF revision 6c8478b8](https://huggingface.co/flashback2k/FlashModel-Qwen3.5-9B-GGUF/blob/6c8478b81bbee48b17dcc8c34f4c08b0ecb4d3f9/FlashModel-Qwen3.5-9B-Q5_K_M.gguf) · SHA-256 `ca959629157052f7a8a358d51d151bf2d9fe822914d93957c3dd9d27e815f84c`
+
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| Q5_K_M | Working PR, strict miss | Unrun | Unrun | 0/1 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Evaluation evidence
 

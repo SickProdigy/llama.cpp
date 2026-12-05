@@ -9,7 +9,8 @@
     {
       "issue": 1,
       "candidate": "Original Ornith 1.5 9B Q6",
-      "status": "research-only; metadata pinned"
+      "status": "Strict pass on the common cache screen in 3m 59s to PR.",
+      "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     },
     {
       "issue": 2,
@@ -25,23 +26,26 @@
     {
       "issue": 4,
       "candidate": "gpt-oss 20B MXFP4",
-      "status": "retained; parser requalification pending"
+      "status": "Two parser-related workflow failures on the matched 64K profile. Recovery remains a coverage case.",
+      "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     },
     {
       "issue": 5,
       "candidate": "Qwen9B and Vibe/Fable controls",
-      "status": "retained; Hermes-first model/config comparison pending"
+      "status": "VibeForged Q6 passed the cache screen strictly. Both Fable quants delivered with scratch-directory violations. Stock Qwen 9B failed the keyword-only follow-up contract.",
+      "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     },
     {
       "issue": 6,
       "candidate": "Ministral3 8B Instruct Q5",
-      "status": "retained; fresh coding evaluation pending"
+      "status": "Fixed cache expiry locally but requested a commit on a missing fork. No upstream PR.",
+      "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     },
     {
       "issue": 12,
       "candidate": "NVIDIA Nemotron 3.5 Bolt E4B Q4_K_M",
-      "status": "Passed two short Gitea reads at 64K; full Hermes plugin repair ended with a textual call, unchanged code and no PR; defer this profile",
-      "report": "evaluations/2026-12-03-hermes-models/wolfram-plugin.md"
+      "status": "Fixed cache expiry locally with four submitted tests, then stopped on a publication 404. No ticket, fork or PR.",
+      "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     }
   ],
   "coordination": {

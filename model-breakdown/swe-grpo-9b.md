@@ -12,9 +12,17 @@ mliu444 post-trained the official Qwen3.5-9B checkpoint. SickProdigy converted t
 
 - `Qwen3.5-9B-SWE-GRPO-Q5_K_M.gguf` · [GGUF revision 0fbc2a44](https://huggingface.co/sickprodigy/Qwen3.5-9B-SWE-GRPO-GGUF/blob/0fbc2a44877db1728b93c40016cd97a276e03547/Qwen3.5-9B-SWE-GRPO-Q5_K_M.gguf) · SHA-256 `9bd64e9fc599dbbc6f6961460ecc802709b7ff8e8e6f91c8e807b2f2d90445a1`
 
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| Q5_K_M | Working PR, strict miss | Working PR, strict miss | Strict pass (coverage only) | 0/2 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+
 ## Evaluation evidence
 
-- December 5, the model opened the clip-label PR in 4m 07s and advanced it in the same session. Both remote revisions passed the hidden checks (4/4, then 7/7). The final remote suite passed all 18 tests. Six of the new checks errored on the previous PR head. Its handoff omitted both the test total and the seven errors on the seed. Combined with cache expiry, that gives 2/2 working deliveries and 0/2 strict passes. The recovery case remains queued for coverage. [Matched 64K comparison](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+- December 5, the model opened the clip-label PR in 4m 07s and advanced it in the same session. Both remote revisions passed the hidden checks (4/4, then 7/7). The final remote suite passed all 18 tests. Six of the new checks errored on the previous PR head. Its handoff omitted both the test total and the seven errors on the seed. Combined with cache expiry, that gives 2/2 working deliveries and 0/2 strict passes. It subsequently recovered from the injected publication failure in a coverage-only run. [Matched 64K comparison](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 - The earlier profile scored 2/4 strict and 2/4 functional. One follow-up reached a second PR and one patch mishandled an empty value. [Matched 64K repeatability matrix](../evaluations/2026-12-03-hermes-models/repeatability-64k.md).
 - The revised handoff updated the same PR on a fresh task in 4m 18s across both requests. [Same-PR handoff after the profile change](../evaluations/2026-12-03-hermes-models/same-pr-continuation.md).

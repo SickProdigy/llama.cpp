@@ -2,7 +2,7 @@
 
 Official Qwen post-trained checkpoint. The historical Q8 and retained Q5 have separate runs. [Publisher checkpoint](https://huggingface.co/Qwen/Qwen3.5-9B).
 
-**Current use.** Use Q5 as the stock 9B comparison. It can complete the workflow with the checked publishing tools, but it has missed contracts and overstated regression coverage.
+**Current use.** Stock Q5 passed the cache screen, then reported completing a keyword-only option on its existing PR. The published signature allowed the option positionally and broke keyword calls for the existing argument. It remains a supervised comparison.
 
 ## GGUF artifacts
 
@@ -11,6 +11,14 @@ Official Qwen post-trained checkpoint. The historical Q8 and retained Q5 have se
 | `Qwen3.5-9B-Q5_K_M.gguf` | 6,577,841,376 | 6.13 | `qwen35` | 262,144 | 427 |
 
 Local SHA-256 `dc2a39aef291f91a9116ad214058da0d86eb648743a124bd8c333787c4b9c91c` matches [Unsloth revision 3885219b](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q5_K_M.gguf).
+
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| Q5_K_M | Strict pass | Fail | Coverage queued | 1/2 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Evaluation evidence
 

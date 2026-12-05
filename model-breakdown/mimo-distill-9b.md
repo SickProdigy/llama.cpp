@@ -2,7 +2,7 @@
 
 XiaomiMiMo distill on a Qwen3.5-9B base. The retained artifact is Q6_K. [Publisher checkpoint](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B).
 
-**Current use.** Useful for comparing reasoning budgets and samplers. Local behavior improvements have not reliably reached a verified PR.
+**Current use.** MiMo Q6 passed the complete cache-expiry screen. It delivered its PR in 2m 42s and accurately reported five passing tests and two seed failures.
 
 ## GGUF artifacts
 
@@ -11,6 +11,14 @@ XiaomiMiMo distill on a Qwen3.5-9B base. The retained artifact is Q6_K. [Publish
 | `MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf` | 7,793,710,624 | 7.26 | `qwen35` | 262,144 | 427 |
 
 - `MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf` · [GGUF revision 4371da10](https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/blob/4371da10c84fb26da3592d4cf312d24aa82b7b65/MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf) · SHA-256 `ef96d05a2ddf2cbb450d1af1ac3860ec769d3575bafa70692ee5609bda3fad7d`
+
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| Q6_K | Strict pass | Unrun | Unrun | 1/1 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Evaluation evidence
 

@@ -2,7 +2,7 @@
 
 Official Qwen checkpoint in a public importance-matrix IQ3_S conversion. [Publisher checkpoint](https://huggingface.co/Qwen/Qwen3.6-27B).
 
-**Current use.** First choice for comparing a community tune against its stock parent on the dedicated P100. It delivered the first reviewable PR sooner than MindForge on both matched tasks below. At 65,536 context the plugin run offloaded 65/65 layers and reached 13,534 MiB sampled GPU use.
+**Current use.** The stock IQ3_S has delivered the cache fix, same-PR change, publication recovery and page-count fix. Its recovery report misidentified two KeyError exceptions as attribute errors. Three of its first four sessions passed strictly.
 
 ## GGUF artifacts
 
@@ -11,6 +11,14 @@ Official Qwen checkpoint in a public importance-matrix IQ3_S conversion. [Publis
 | `Qwen3.6-27B.i1-IQ3_S.gguf` | 12,419,327,968 | 11.57 | `qwen35` | 262,144 | 851 |
 
 [GGUF revision 8fa7ccfa](https://huggingface.co/mradermacher/Qwen3.6-27B-i1-GGUF/blob/8fa7ccfad38a7cef35b15bbbfd877129e9f56a39/Qwen3.6-27B.i1-IQ3_S.gguf) · SHA-256 `a2946ad52ddd431ae4897ed9a32c95358227d6b0fe1404a65ca7cad33604818c`
+
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| IQ3_S | Strict pass | Strict pass | Working PR, strict miss | 3/4 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Evaluation evidence
 

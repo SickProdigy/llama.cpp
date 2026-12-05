@@ -2,7 +2,7 @@
 
 JetBrains Thinking checkpoint, distributed separately from Instruct. [Publisher checkpoint](https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking).
 
-**Current use.** Retain for comparison of local implementation and reasoning. The queued-callback defect survived its patch.
+**Current use.** Thinking Q6 delivered the verified cache-expiry change and reported the test counts. Its final answer also contained drafting commentary. The Instruct sibling failed this case.
 
 ## GGUF artifacts
 
@@ -11,6 +11,14 @@ JetBrains Thinking checkpoint, distributed separately from Instruct. [Publisher 
 | `Mellum2.1-12B-A2.5B-Thinking-Q6_K.gguf` | 10,879,834,400 | 10.13 | `mellum` | 131,072 | 339 |
 
 - `Mellum2.1-12B-A2.5B-Thinking-Q6_K.gguf` · [GGUF revision 42f68c5f](https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/blob/42f68c5f53975b7b88bd6dca61161ae88dc3c149/Mellum2.1-12B-A2.5B-Thinking-Q6_K.gguf) · SHA-256 `12aec619f6a2c82b1ea8998f03665b3b5fc5bb758af97efdf4b1ec7a822b8668`
+
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| Q6_K | Strict pass | Unrun | Unrun | 1/1 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Evaluation evidence
 

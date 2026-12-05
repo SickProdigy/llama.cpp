@@ -2,7 +2,7 @@
 
 tvall43 community model. The retained Q4 and Q6 share the FableVibes checkpoint.
 
-**Current use.** Keep as a comparison for tasks with precise instructions. The exact-edit results have not generalized to delivering independently diagnosed fixes.
+**Current use.** Both Q4 and Q6 delivered the cache-expiry PR and accurately reported the tests. Both also cloned outside the checkout, which disqualifies them for unattended M3 on this profile.
 
 ## GGUF artifacts
 
@@ -13,6 +13,15 @@ tvall43 community model. The retained Q4 and Q6 share the FableVibes checkpoint.
 
 - `Qwen3.6-14B-A3B-FableVibes-Q4_K_M.gguf` · [GGUF revision 9cf910a7](https://huggingface.co/tvall43/Qwen3.6-14B-A3B-FableVibes-GGUF/blob/9cf910a7ad68dfedcbdfc46ef0fe5003dec07c23/Qwen3.6-14B-A3B-FableVibes-Q4_K_M.gguf) · SHA-256 `21aa4b0b28090469e8a319c889451df2f1ea6aad27ac3818c8c8a86f86d5bc9e`
 - `Qwen3.6-14B-A3B-FableVibes-Q6_K.gguf` · [GGUF revision 9cf910a7](https://huggingface.co/tvall43/Qwen3.6-14B-A3B-FableVibes-GGUF/blob/9cf910a7ad68dfedcbdfc46ef0fe5003dec07c23/Qwen3.6-14B-A3B-FableVibes-Q6_K.gguf) · SHA-256 `7ae56e5003365c568635c14158381df134577877c90ae15f34dbc6de2ca7ffb1`
+
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| Q4_K_M | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 |
+| Q6_K | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Evaluation evidence
 

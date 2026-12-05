@@ -12,6 +12,14 @@ centre-for-swe post-trained Qwen3.6-27B. SickProdigy converted the checkpoint to
 
 - `MindForge-27B-IQ3_S.gguf` · [GGUF revision 3d5794d5](https://huggingface.co/sickprodigy/MindForge-27B-GGUF/blob/3d5794d51b387a549eaa8df0e3d79083dc8c34da/MindForge-27B-IQ3_S.gguf) · SHA-256 `6f4b21f47dad166151283775c30ea3f320e189515909b63f1421ebeb0ac392ab`
 
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| IQ3_S | Working PR, strict miss | Working PR, strict miss | Working PR, strict miss (coverage only) | 0/2 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+
 ## Evaluation evidence
 
 - Passed the journal and release-listing projects with a 512-token reasoning budget per step, recovered from a publication error and advanced both original PRs. The playlist pass needed extended time. [Supervised multi-file coding comparison](../evaluations/2026-12-03-hermes-models/multifile-supervised.md).

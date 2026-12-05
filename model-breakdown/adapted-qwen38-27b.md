@@ -2,7 +2,7 @@
 
 Community Hermes-adapted checkpoint. Several public quantizations were tested with distinct GPU placements.
 
-**Current use.** Retain Q4 where a slower supervised run is acceptable and IQ3_XXS for GPU-fit comparisons. Correctness varied across tasks and quants.
+**Current use.** Both quants passed cache expiry strictly on the same 64K setup. IQ3_XXS reached its PR in 9m 30s, Q4_K_M in 17m 03s. One task supports a timing comparison; the follow-ups measure broader reliability.
 
 ## GGUF artifacts
 
@@ -13,6 +13,15 @@ Community Hermes-adapted checkpoint. Several public quantizations were tested wi
 
 - `Qwen3.8-27B-hermes-IQ3_XXS.gguf` · [GGUF revision 10fdf357](https://huggingface.co/netprojects/Qwen3.8-27B-hermes-adapted-GGUF/blob/10fdf357f14825c61ad7eb42a932e1f1e4390e8f/Qwen3.8-27B-hermes-IQ3_XXS.gguf) · SHA-256 `390a54c26ed8fc42a558f073e5745b7c0c1922086bbcc07e2e6357a7b527c345`
 - `Qwen3.8-27B-hermes-Q4_K_M.gguf` · [GGUF revision 10fdf357](https://huggingface.co/netprojects/Qwen3.8-27B-hermes-adapted-GGUF/blob/10fdf357f14825c61ad7eb42a932e1f1e4390e8f/Qwen3.8-27B-hermes-Q4_K_M.gguf) · SHA-256 `6512bb1c2595575fc0aed39b7d72a6aaf71084b1164b5d3749f87a6c2a3d3bf3`
+
+## Matched 64K coding results
+
+| Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
+| --- | --- | --- | --- | ---: |
+| IQ3_XXS | Strict pass | Unrun | Unrun | 1/1 |
+| Q4_K_M | Strict pass | Unrun | Unrun | 1/1 |
+
+[Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Evaluation evidence
 

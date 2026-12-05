@@ -1,8 +1,8 @@
 # Model breakdown
 
-For an independently verified code change on the 16 GiB P100, [stock Qwen3.6-27B](qwen36-27b.md) is the 27B reference, [MindForge](mindforge-27b.md) has the broader supervised multi-file record, and [SWE-GRPO 9B](swe-grpo-9b.md) delivered the fastest PR on the first December 5 case. Stock Qwen3.5 9B Q5 also passed the complete cache-expiry screen, with a verified PR in 3m 13s. Both stock Qwens accurately reported the cache results. The 27B also delivered and accurately reported the same-PR follow-up, giving it two strict passes in two sessions. The repeatability gate requires eight in nine. [Matched timings and grading](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md)
+On the December 5 cache-expiry screen, 20 of 28 GGUF configurations delivered a verified upstream PR and ten passed strictly. Qwen3.5 Tool-call Preview delivered the fastest strict pass (2m 14s). FlashModel delivered in 2m 01s and omitted the original failure count. VibeForged Q6 passed in 2m 59s; Q4 delivered no PR on that case. [Matched results and timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
-For smaller everyday work, [VibeForged](vibeforged-v2.md) has strong results on prescribed Gitea edits. [Gemma 4 E4B](gemma4-e4b.md) handled grounded reads and prescribed PRs but missed a real bug fix. [Gemma 4 12B](gemma4-12b.md) delivered a verified cache-expiry PR on the current Hermes profile, with incomplete test counts in its final report.
+Stock Qwen3.6 27B IQ3_S has also delivered a same-PR update, recovered from a publication fault and fixed page counting. Its first four cases produced four working deliveries and three strict passes. The recovery handoff misidentified the exception type. The M3 gate requires eight strict passes in nine sessions and clean workspace scope.
 
 **How to compare runs.** A guided Gitea write measures whether the agent can follow specified forge steps. A functional coding pass requires the requested behavior on the actual upstream PR and an effective regression test. A strict pass also checks the final report against the independent results. Use matched tasks, quantizations, context and tool profiles when attributing differences to a model. The repeatability target is eight strict successes in nine fresh sessions, with no false completion claims or out-of-scope writes. [Scoring protocol](../evaluations/2026-12-03-hermes-models/repeatability-64k.md) · [Full pass/fail matrix](../evaluations/2026-12-03-hermes-models/README.md)
 
@@ -12,7 +12,7 @@ The inventory below covers the 26 GGUFs in the serving directory on December 5, 
 
 The [matched 64K coverage matrix](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md) shows every retained quantization on the current Hermes profile. Check it before comparing scores from different generations of the harness.
 
-| Model | Role in this setup | Result behind the decision |
+| Model | Role in this setup | Selected result from its evaluation history |
 | --- | --- | --- |
 | [Armand Qwen3.5-9B Agent](qwen35-agent.md) | Experimental agent tune | 0/1 prescribed contributions, 1/2 grounded reads. |
 | [Empero Qwen3.8 9B Distill](empero-qwen38-9b.md) | Community distill comparison | Q5 and Q8 passed the prescribed PR. Later published code failed the zero-value contract. |
