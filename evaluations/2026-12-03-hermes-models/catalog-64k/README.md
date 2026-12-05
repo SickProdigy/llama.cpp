@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 01:46 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 01:56 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -30,7 +30,7 @@ Same-session follow-up after the first PR exists
 
 ## Coverage
 
-Of 28 registered configurations, 5 have a reviewed cache-expiry result. 5 delivered a verified working PR and 2 also met the reporting requirements. The standing Hermes instructions ask for the submitted test total and the failures or errors on the original code.
+Of 28 registered configurations, 6 have a reviewed cache-expiry result. 5 delivered a verified working PR and 2 also met the reporting requirements. The standing Hermes instructions ask for the submitted test total and the failures or errors on the original code.
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded |
 | --- | --- | --- | --- | ---: | ---: |
@@ -39,8 +39,8 @@ Of 28 registered configurations, 5 have a reviewed cache-expiry result. 5 delive
 | [MindForge-27B-IQ3_S](../../../model-breakdown/mindforge-27b.md) | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 | 2/2 |
 | [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Working PR, strict miss | Unrun | Unrun | 0/1 | 1/1 |
 | [Qwen3.5-9B-Q5_K_M](../../../model-breakdown/qwen35-9b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 |
-| [Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M](../../../model-breakdown/vibeforged-v2.md) | Started | Unrun | Unrun | 0/0 | 0/0 |
-| [gpt-oss-20b-MXFP4](../../../model-breakdown/gpt-oss-20b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M](../../../model-breakdown/vibeforged-v2.md) | Fail | Unrun | Unrun | 0/1 | 0/1 |
+| [gpt-oss-20b-MXFP4](../../../model-breakdown/gpt-oss-20b.md) | Started | Unrun | Unrun | 0/0 | 0/0 |
 | [gemma-4-E4B-it-Q5_K_M](../../../model-breakdown/gemma4-e4b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
 | [Qwen3.6-14B-A3B-FableVibes-Q4_K_M](../../../model-breakdown/fablevibes.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
 | [Ministral-3-8B-Instruct-2512-Q5_K_M](../../../model-breakdown/ministral8-instruct.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
@@ -75,6 +75,7 @@ Working counts require independent verification of the submitted fix and an effe
 | MindForge-27B-IQ3_S | clip-label | 11m 04s | 13m 25s + 9m 30s | 13520 MiB | 65/65 | 521.00 | Both verified heads passed (4/4 then 7/7 hidden), and the same PR advanced. Final suite 6/6. The follow-up report omitted the seed counts of one failure and two errors. Two new checks also errored on the previous PR head. |
 | gemma-4-12b-it-Q6_K | cache-age | 4m 34s | 5m 12s | 10306 MiB | 49/49 | 787.50 | PR verified in 4m 34s. Both original tests, all four submitted tests and 5/5 hidden checks passed. Both new regressions failed on the seed. The final report omitted the submitted total and original failure count. |
 | Qwen3.5-9B-Q5_K_M | cache-age | 3m 13s | 3m 30s | 6900 MiB | 33/33 | 666.88 | The verified PR passed all 5 hidden checks and all 4 submitted tests. Both added boundary tests failed on the seed. Its report accurately gave both counts and linked the upstream issue and PR. |
+| Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M | cache-age | — | 7m 40s | 8752 MiB | 41/41 | 272.81 | The local fix passed 5/5 hidden checks and two new tests failed on the seed. It replaced an existing test and created only a fork. The independent upstream readback and archive contained no issue or PR. The agent exited after 7m 40s without claiming delivery. |
 
 ## Reproduction
 

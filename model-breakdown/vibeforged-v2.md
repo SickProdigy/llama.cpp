@@ -16,6 +16,8 @@ tvall43 community model. Q4_K_M is the deployment example and Q6_K is the retain
 
 ## Evaluation evidence
 
+- On the December 5 cache-expiry case, Q4 fixed the local behavior and passed all five hidden checks. It replaced an existing test, forked the project and spent the rest of the run trying to publish. After 7m 40s the upstream had zero issues and zero PRs. The Q6 comparison is still queued. [Matched 64K results](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+
 - Q4 created the specified issue, branch, commit and PR in 3/3 runs. Two runs also satisfied every read-back and final URL requirement. [Matched issue, branch, edit and PR tests](../evaluations/2026-11-18-required-tools/investigation.md).
 - The Book Search PR fixed room settings and broke ordinary catalog lookup. This is why its issue-to-PR pass on prescribed edits does not settle the coding choice. [Book Search PR verification](../evaluations/2026-12-03-hermes-models/verified-pr-handoff.md).
 - Q4 and Q6 both loaded at 98,304 with 41/41 layers offloaded. The Beets coding trials found lifecycle and publication failures at both precisions. [Matched quants, measured fit and Beets coding results](../evaluations/2026-11-24-gpu-quant/matrix.md).
