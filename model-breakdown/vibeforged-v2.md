@@ -2,7 +2,7 @@
 
 tvall43 community model. Q4_K_M is the deployment example and Q6_K is the retained precision comparison.
 
-**Current use.** Q6 passed the full cache screen in 2m 59s to PR. Q4 stopped at a fork on that case, then delivered the same-PR task with a scratch-directory violation. Q6 remains eligible for repeatability.
+**Current use.** Q6 passed cache expiry strictly in 2m 59s. On the next task it updated the correct PR in 48s, but its code accepted a positional argument the owner explicitly required to be keyword-only. All 19 submitted tests passed and a hidden test caught the defect. Q4 stopped at a fork on cache expiry, then delivered the correct same-PR code with a scratch-directory write. Both quants have a recovery test queued for comparison.
 
 ## GGUF artifacts
 
@@ -19,7 +19,7 @@ tvall43 community model. Q4_K_M is the deployment example and Q6_K is the retain
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
 | Q4_K_M | Fail | Working PR, strict miss | Coverage queued | 0/2 |
-| Q6_K | Strict pass | Started | Unrun | 1/1 |
+| Q6_K | Strict pass | Fail | Coverage queued | 1/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

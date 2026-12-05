@@ -32,7 +32,7 @@
     {
       "issue": 5,
       "candidate": "Qwen9B and Vibe/Fable controls",
-      "status": "VibeForged Q6 passed the cache screen strictly. Both Fable quants delivered with scratch-directory violations. Stock Qwen 9B failed the keyword-only follow-up contract.",
+      "status": "VibeForged Q6 passed cache expiry and updated the same PR in 48s, but accepted the keyword-only option positionally. VibeForged Q4 delivered both revisions with a scratch-directory write. Both Fable quants delivered cache expiry with scratch-directory violations. Stock Qwen 9B also failed the keyword-only contract.",
       "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     },
     {
