@@ -14,6 +14,8 @@ OpenAI open-weight model distributed in MXFP4. [Publisher checkpoint](https://hu
 
 ## Evaluation evidence
 
+- On the December 5 cache-expiry screen, MXFP4 loaded at 65,536 context using 11,908 MiB of GPU memory. Its local fix passed all five hidden checks. The fork branch remained at the seed revision and the upstream had zero tickets or PRs. The server rejected generated output five times with the expected-format parser error, and Hermes reported an incomplete turn after 6m 49s. [Matched 64K screen and other models](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+
 - At 98,304 the patched backend loaded 25/25 GPU layers and used 12,220 MiB at readiness. The structured tool round trip and all four local inventory checks passed. [Parser, loaded context and local coding checks](../evaluations/2026-12-03-hermes-models/gptoss-parser.md).
 - It fixed release ordering locally and created a personal fork and branch. The run timed out with no new regression or published change. [Matched release-order repairs](../evaluations/2026-12-03-hermes-models/release-retest.md).
 - An earlier prescribed contribution and all read-backs passed. [Public-model read and write comparison](../evaluations/2026-11-19-public-models/matrix.md).
