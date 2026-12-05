@@ -2,7 +2,7 @@
 
 Google DeepMind instruction model. NVIDIA used this checkpoint as the parent of its separate Bolt tune. [Publisher checkpoint](https://huggingface.co/google/gemma-4-E4B-it).
 
-**Current use.** Retain as a small tool-use comparison. Its strongest results came when the requested edit was specified.
+**Current use.** On the matched 64K profile, E4B passed the local hidden checks on all three initial requests and opened zero upstream PRs. For track notes it delivered the correct local change, received two 404s before creating a fork and accurately disclosed the missing PR. The 12B Q6 sibling delivered all three tasks and omitted the original failure counts.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ Google DeepMind instruction model. NVIDIA used this checkpoint as the parent of 
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Fail | Fail | Started | 0/2 |
+| Q5_K_M | Fail | Fail | Fail (coverage only) | 0/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

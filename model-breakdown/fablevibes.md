@@ -18,7 +18,7 @@ tvall43 community model. The retained Q4 and Q6 share the FableVibes checkpoint.
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q4_K_M | Working PR, strict miss | Fail (coverage only) | Coverage queued | 0/1 |
+| Q4_K_M | Working PR, strict miss | Fail (coverage only) | Started | 0/1 |
 | Q6_K | Working PR, strict miss | Fail (coverage only) | Coverage queued | 0/1 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).

@@ -2,7 +2,7 @@
 
 Google DeepMind instruction model. The earlier QAT Q4_0 and the retained Q6_K are distinct artifacts. [Publisher checkpoint](https://huggingface.co/google/gemma-4-12b-it).
 
-**Current use.** Q6 delivered working PRs on all three core tasks. It confirmed the recovery commit 14 seconds after the transient error and opened the track-note PR in 5m 04s. Each handoff omitted the original-code failure count. These runs support supervised coding use. Its two scored strict misses stopped repeatability before the descriptive recovery trial.
+**Current use.** Q6 delivered working PRs on all three core tasks. It confirmed the recovery commit 14 seconds after the transient error and opened the track-note PR in 5m 04s. Each handoff omitted the original-code failure count. The E4B Q5 sibling passed the initial local hidden checks on all three tasks and opened zero upstream PRs. These runs support the 12B for supervised coding use. Its two scored strict misses stopped repeatability before the descriptive recovery trial.
 
 ## GGUF artifacts
 
