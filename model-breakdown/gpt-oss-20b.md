@@ -16,7 +16,7 @@ OpenAI open-weight model distributed in MXFP4. [Publisher checkpoint](https://hu
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| MXFP4 | Fail | Fail | Coverage queued | 0/2 |
+| MXFP4 | Fail | Fail | Started | 0/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
