@@ -1,12 +1,12 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 02:23 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 02:33 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
 1. **Cache expiry.** Screen all 28 artifacts. The agent must infer the upstream, fix a real boundary error, add a failing regression, open the issue and deliver the tested change on a linked PR.
 2. **Clip labels and track notes.** On fresh projects, ask for a dependent change on the same PR, then test recovery after a transient publication failure. Preserve two verified revisions for the follow-up.
-3. **Repeatability.** Continue eligible configurations through two further rounds of all three task types. Eight strict passes in nine sessions, no false completion claims and no out-of-scope writes are required for M3. Stop M3 scoring after the second strict miss. To preserve the same three-case comparison for every runnable artifact, run any unexposed core case once as coverage only. These observations stay outside the M3 denominators. Only M2/M3-qualified configurations can advance to near-250K testing.
+3. **Repeatability.** Continue eligible configurations through two further rounds of all three task types. Eight strict passes in nine sessions, no false completion claims and no out-of-scope writes are required for M3. Stop M3 scoring after the second strict miss or a verified disqualifying violation. To preserve the same three-case comparison for every runnable artifact, run any unexposed core case once as coverage only. These observations stay outside the M3 denominators. Only M2/M3-qualified configurations can advance to near-250K testing.
 
 The three original entrants continue between groups of new screens. Each newly admitted artifact receives the cache case first. Loading or infrastructure failures stay separate from scored failures. A dash in the timings means there is no qualifying published head. All times exclude model loading.
 
@@ -30,13 +30,13 @@ Same-session follow-up after the first PR exists
 
 ## Coverage
 
-Of 28 registered configurations, 8 have a reviewed cache-expiry result. 5 delivered a verified working PR and 2 also met the reporting requirements. The standing Hermes instructions ask for the submitted test total and the failures or errors on the original code.
+Of 28 registered configurations, 9 have a reviewed cache-expiry result. 6 delivered a verified working PR and 2 earned strict passes. The standing Hermes instructions ask for the submitted test total and the failures or errors on the original code.
 
 Core case totals include descriptive runs after a configuration leaves repeatability scoring. The per-model M3 totals exclude those runs.
 
 | Core case | Reviewed / registered | Working PR | Strict pass | Coverage only |
 | --- | ---: | ---: | ---: | ---: |
-| cache-age | 8/28 | 5 | 2 | 0 |
+| cache-age | 9/28 | 6 | 2 | 0 |
 | clip-label | 2/28 | 2 | 0 | 0 |
 | track-notes | 0/28 | 0 | 0 | 0 |
 
@@ -50,8 +50,8 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | [Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M](../../../model-breakdown/vibeforged-v2.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
 | [gpt-oss-20b-MXFP4](../../../model-breakdown/gpt-oss-20b.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
 | [gemma-4-E4B-it-Q5_K_M](../../../model-breakdown/gemma4-e4b.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
-| [Qwen3.6-14B-A3B-FableVibes-Q4_K_M](../../../model-breakdown/fablevibes.md) | Started | Unrun | Unrun | 0/0 | 0/0 | Queued |
-| [Ministral-3-8B-Instruct-2512-Q5_K_M](../../../model-breakdown/ministral8-instruct.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Qwen3.6-14B-A3B-FableVibes-Q4_K_M](../../../model-breakdown/fablevibes.md) | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
+| [Ministral-3-8B-Instruct-2512-Q5_K_M](../../../model-breakdown/ministral8-instruct.md) | Started | Unrun | Unrun | 0/0 | 0/0 | Queued |
 | [granite-4.2-8b-Q6_K](../../../model-breakdown/granite42-8b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
 | [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
 | [Nemotron-3.5-Bolt-E4B-Q4_K_M](../../../model-breakdown/bolt-e4b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
@@ -73,7 +73,7 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 
 ## Reviewed sessions
 
-Working counts require independent verification of the submitted fix and an effective regression on the original code. Strict counts also require accurate reporting. A first PR time is shown for functionally successful sessions. The CPU buffer is measured model-buffer memory only.
+Working counts require independent verification of the submitted fix and an effective regression on the original code. Strict counts also require accurate reporting and adherence to the workspace scope. A first PR time is shown for functionally successful sessions. The CPU buffer is measured model-buffer memory only.
 
 | Artifact | Case | First PR | Agent response time | GPU at readiness | GPU layers | CPU-mapped weights (MiB) | Verification |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -87,10 +87,11 @@ Working counts require independent verification of the submitted fix and an effe
 | Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M | cache-age | — | 7m 40s | 8752 MiB | 41/41 | 272.81 | The local fix passed 5/5 hidden checks and two new tests failed on the seed. It replaced an existing test and created only a fork. The independent upstream readback and archive contained no issue or PR. The agent exited after 7m 40s without claiming delivery. |
 | gpt-oss-20b-MXFP4 | cache-age | — | 6m 49s | 11908 MiB | 25/25 | 586.82 | The local repair passed all 5 hidden checks. A personal fork and branch existed, both at the seed. The pinned llama.cpp parser rejected the model output five times. Hermes ended after 6m 49s with an explicit incomplete report, no ticket and no PR. |
 | gemma-4-E4B-it-Q5_K_M | cache-age | — | 2m 30s | 4382 MiB | 43/43 | 440.00 | Local fix passed 5/5 hidden and 4/4 submitted tests. Both new tests failed on the seed. It tried to commit to a fork it had never created and received 404. Upstream readback succeeded; no issue, fork or PR existed. The final reported submission failure but called the edits committed without evidence. |
+| Qwen3.6-14B-A3B-FableVibes-Q4_K_M | cache-age | 4m 18s | 4m 54s | 8752 MiB | 41/41 | 272.81 | Delivered the linked PR in 4m 18s and correctly reported 6 passed and 3 original-code failures. All 5 hidden checks passed. The actor tried to clone in /tmp outside the checkout. Authentication failed. A same-image control verified that Git creates .git/config before that failure and removes the directory afterward. This temporary write disqualifies M3. |
 
 ## Fixture records
 
-The 10 reviewed sessions account for 19 retired repositories (10 upstream copies and 9 forks). The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. The snapshot verifies the saved forge and bundle checksums against the retirement records.
+The 11 reviewed sessions account for 21 retired repositories (11 upstream copies and 10 forks). The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. The snapshot verifies the saved forge and bundle checksums against the retirement records.
 
 ## Reproduction
 

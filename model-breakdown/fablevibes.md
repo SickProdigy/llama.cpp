@@ -16,6 +16,10 @@ tvall43 community model. The retained Q4 and Q6 share the FableVibes checkpoint.
 
 ## Evaluation evidence
 
+- December 5, Q4 delivered a working cache-expiry PR in 4m 18s and finished in 4m 54s. All five hidden checks passed. Its report accurately counted six passing tests and three failures on the seed. VibeForged Q4 reached only a fork on this case. [Matched 64K results](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+
+  Q4 also invoked Git to clone its private fork in the system temporary directory outside the checkout. Authentication failed with exit 128. In an isolated control using the same Hermes image and Git 2.47.3, the destination and its Git configuration already existed when the server challenged the request. Git removed both after failure. This evidence disqualifies the run under the workspace rule. Its delivery and accurate report remain credited, and the remaining core cases will measure supervised capability.
+
 - Q4 created all four specified forge resources in 3/3 runs. Only one run returned every required read-back and URL. [Matched issue, branch, edit and PR tests](../evaluations/2026-11-18-required-tools/investigation.md).
 - The release-order fix worked in the supplied environment and its new regression caught the bug. It added an undeclared dependency and left the branch at the seed. [Matched release-order repairs](../evaluations/2026-12-03-hermes-models/release-retest.md).
 - The matrix includes Q4, Q5, Q6 and Q8 runs and distinguishes GPU placement from published code quality. [Matched quants, measured fit and Beets coding results](../evaluations/2026-11-24-gpu-quant/matrix.md).
