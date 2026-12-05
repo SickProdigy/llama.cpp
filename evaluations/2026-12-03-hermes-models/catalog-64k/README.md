@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 21:02 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 21:29 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -104,6 +104,16 @@ Each listed configuration delivered the cache fix, the initial clip-label fix an
 | [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | 0/3 | 17m 26s | 1 |
 | [MindForge-27B-IQ3_S](../../../model-breakdown/mindforge-27b.md) | 0/3 | 47m 28s | 1 |
 
+## Context used on the core tasks
+
+Each session had a 65,536-token slot. For each task, the table takes the largest single prompt logged in each reviewed session. The follow-up shares the original session. These measurements describe the prompts these tasks actually exercised. The near-250K trial requires a separate qualifying run.
+
+| Task | Measured sessions | Median peak prompt | Largest prompt |
+| --- | ---: | ---: | ---: |
+| cache-age | 28 | 19,248.5 | 35,199 |
+| clip-label | 28 | 29,476.5 | 44,203 |
+| track-notes | 20 | 19,543 | 46,370 |
+
 ## Reviewed sessions
 
 Working counts require independent verification of the submitted fix and an effective regression on the original code. Strict counts also require accurate reporting and adherence to the workspace scope. A first PR time is shown for functionally successful sessions. The CPU buffer is measured model-buffer memory only. [Download the request-level results as CSV](sessions.csv) to compare local and remote checks, publication times and failure counts. A two-request session receives one grade on its last row. A blank test field means no measurement was available. The registered delivery column checks forge delivery, the original and held-out suites and effective regressions, including both heads on dependent changes. The working grade also accounts for confirmed defects in the requested behavior. The supplemental caption-path column records a separate check found during review. [Feed-caption evidence and its effect on Qwen 27B](feed-caption.md). It compares the default output on root-level paths against the original reference, independently of the frozen-suite columns. Each observed PR head SHA identifies the revision in the retained Git history. On a follow-up row, prior-head failures and errors come from running the final regression tests against the first published revision. The CSV records how many calls the model made to its configured Gitea tools, the time of its first such call, and creation time for any observed upstream PR, including incomplete deliveries. Its peak prompt column is the largest single model request recorded by llama.cpp over the session. The session timing columns sum prompt evaluation and token generation across complete llama.cpp timing blocks. They cover both user requests in a follow-up session and are written once. Cached prompt tokens reused without evaluation, tool execution, loading, and calls without a complete timing block are outside those sums. Same-PR receipt time runs from the follow-up request until the tool confirms the new head. Recovery retry time runs from the injected error to the successful commit receipt. Both require a SHA matching the independently read PR head. Times are reported to the nearest second available from the corresponding clocks. The configured capacity is 65,536 tokens.
@@ -203,6 +213,10 @@ The retained runtime records corroborate the registered model, 65,536-token slot
 The final isolated Gitea skill directory matched the reference tree in 81 of 81 reviewed sessions. The reference covers 13 files, including the five Gitea skill definitions and their supporting files. Its SHA-256 is `2b6eb577460d6c8829cdd641fc5c66ab150819d8cd12e12702e9bf8122d0b609`. The CSV records a final tree digest for each session, independently of the startup skill check.
 
 During the gpt-oss clip-label session, the production server container was replaced. The private benchmark backend retained the registered image and produced repeated output-parser errors. The actor ended before the replacement production deployment reached its current running state. Treat its elapsed time with that caveat. The remaining trials select the registered backend image by digest while preserving the active serving deployment.
+
+## Interrupted attempts
+
+The SSD crossed the registered 100 GiB reserve 2m 16s into Armand Q5’s track-notes request. The guard stopped Hermes after its commit retry and before an upstream PR appeared. The fork and upstream were archived, restore-checked and retired. This partial attempt is excluded from all scoring, timing comparisons and CSV totals. The registered replacement uses a fresh private upstream and isolated profile with the same prompt, seed, model and runtime settings.
 
 ## Reproduction
 
