@@ -2,7 +2,7 @@
 
 NVIDIA further post-trained Google’s Gemma 4 E4B Instruct. This is separate from NVIDIA Nemotron Nano 9B v2. [Publisher checkpoint](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB).
 
-**Current use.** Bolt passed the local hidden checks on both cache expiry and clip labels. Neither reached an upstream PR. On clip labels it tried to create a branch before creating its fork, received 404 twice and stopped after 1m 27s. Its 0/2 result ends repeatability scoring. Publication recovery remains queued for coverage.
+**Current use.** Bolt fixed cache expiry and the initial clip-label bug locally. Neither reached an upstream PR. On the 64K track-note task, its final answer was an unevaluated filename search. No tool ran and the checkout stayed at the seed. The three core sessions produced zero working contributions.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ NVIDIA further post-trained Google’s Gemma 4 E4B Instruct. This is separate fr
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q4_K_M | Fail | Fail | Started | 0/2 |
+| Q4_K_M | Fail | Fail | Fail (coverage only) | 0/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

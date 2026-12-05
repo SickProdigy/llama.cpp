@@ -44,7 +44,7 @@
     {
       "issue": 12,
       "candidate": "NVIDIA Nemotron 3.5 Bolt E4B Q4_K_M",
-      "status": "Both local fixes passed the hidden checks. Neither reached an upstream PR. On clip labels it tried to branch before creating its fork. Repeatability stopped at 0/2. Recovery remains for coverage.",
+      "status": "Zero working PRs on three core tasks. The first two initial requests passed local hidden checks. On track notes the actor returned a search call as text and used no tools. Three of four hidden checks still failed on the seed checkout.",
       "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     }
   ],

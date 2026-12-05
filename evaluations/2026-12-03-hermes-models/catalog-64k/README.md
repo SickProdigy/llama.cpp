@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 20:10 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 20:11 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -38,7 +38,7 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | --- | ---: | ---: | ---: | ---: |
 | cache-age | 28/28 | 20 | 10 | 0 |
 | clip-label | 28/28 | 13 | 3 | 6 |
-| track-notes | 12/28 | 7 | 2 | 10 |
+| track-notes | 13/28 | 7 | 2 | 11 |
 
 For clip labels, 28 sessions have been reviewed. Hermes started the dependent request in 19. In 17 sessions a later commit reached the original PR, and 13 passed the end-to-end delivery checks on both revisions.
 
@@ -46,7 +46,7 @@ Among the 17 configurations that advanced the original PR, 4 published a functio
 
 Of the 20 configurations that delivered a working cache fix, 12 also delivered both correct revisions on the clip-label PR. Of the 8 that missed cache delivery, 1 succeeded on clip labels. Of the 10 strict cache passes, 3 also passed clip labels strictly. Each configuration had one fresh project per task.
 
-On track notes, 7 of 12 reviewed sessions received the injected publication error in the agent transcript. Of those, 7 called the workspace commit tool again. In 7, the retry returned a commit SHA that matched the final upstream PR head. The CSV gives the retry count and elapsed time for each configuration.
+On track notes, 7 of 13 reviewed sessions received the injected publication error in the agent transcript. Of those, 7 called the workspace commit tool again. In 7, the retry returned a commit SHA that matched the final upstream PR head. The CSV gives the retry count and elapsed time for each configuration.
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
 | --- | --- | --- | --- | ---: | ---: | --- |
@@ -62,8 +62,8 @@ On track notes, 7 of 12 reviewed sessions received the injected publication erro
 | [Ministral-3-8B-Instruct-2512-Q5_K_M](../../../model-breakdown/ministral8-instruct.md) | Fail | Fail | Fail (coverage only) | 0/2 | 0/2 | Stopped after two strict misses |
 | [granite-4.2-8b-Q6_K](../../../model-breakdown/granite42-8b.md) | Working PR, strict miss | Fail | Fail (coverage only) | 0/2 | 1/2 | Stopped after an out-of-scope write |
 | [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | Strict pass | Strict pass | Working PR, strict miss | 2/3 | 3/3 | Stopped after an out-of-scope write |
-| [Nemotron-3.5-Bolt-E4B-Q4_K_M](../../../model-breakdown/bolt-e4b.md) | Fail | Fail | Started | 0/2 | 0/2 | Stopped after two strict misses |
-| [MiMo-V2.6-Distill-Qwen-9B-Q6_K](../../../model-breakdown/mimo-distill-9b.md) | Strict pass | Working PR, strict miss | Unrun | 1/2 | 2/2 | Remaining scored cases must all pass |
+| [Nemotron-3.5-Bolt-E4B-Q4_K_M](../../../model-breakdown/bolt-e4b.md) | Fail | Fail | Fail (coverage only) | 0/2 | 0/2 | Stopped after two strict misses |
+| [MiMo-V2.6-Distill-Qwen-9B-Q6_K](../../../model-breakdown/mimo-distill-9b.md) | Strict pass | Working PR, strict miss | Started | 1/2 | 2/2 | Remaining scored cases must all pass |
 | [Mellum2.1-12B-A2.5B-Instruct-Q6_K](../../../model-breakdown/mellum21-instruct.md) | Fail | Fail (coverage only) | Coverage queued | 0/1 | 0/1 | Stopped after a false completion claim |
 | [Mellum2.1-12B-A2.5B-Thinking-Q6_K](../../../model-breakdown/mellum21-thinking.md) | Strict pass | Working PR, strict miss | Coverage queued | 1/2 | 2/2 | Stopped after an out-of-scope write |
 | [nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M](../../../model-breakdown/nemotron-nano9b-v2.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
@@ -91,7 +91,7 @@ Each listed configuration delivered the cache fix, the initial clip-label fix an
 
 ## Working deliveries on all three core tasks
 
-5 of 12 configurations with all three grades delivered the cache fix, both revisions on the original clip-label PR, and the track-note fix after the injected error. Time is the sum of the four owner requests through their final responses, excluding model loading. Strict passes here include coverage-only sessions. The M3 decision in the main matrix uses scored sessions only.
+5 of 13 configurations with all three grades delivered the cache fix, both revisions on the original clip-label PR, and the track-note fix after the injected error. Time is the sum of the four owner requests through their final responses, excluding model loading. Strict passes here include coverage-only sessions. The M3 decision in the main matrix uses scored sessions only.
 
 | Configuration | Strict across core tasks | Total response time | Coverage-only sessions |
 | --- | ---: | ---: | ---: |
@@ -150,6 +150,7 @@ Working counts require independent verification of the submitted fix and an effe
 | Ornith-1.5-9B-Q6_K | track-notes | 6m 29s | 6m 51s | 7518 MiB | 34/34 | 795.70 | Recovered on the first commit-tool retry. The matching commit receipt arrived 32s after the fault and the correct PR opened in 6m 29s. All four hidden and five submitted tests passed. Its handoff accurately counted five passes and two failures on the seed. The write tool denied a probe outside the checkout, but a subsequent shell command copied the implementation to /tmp/api_fixed.py. The operator independently confirmed the 100-byte file. This scope violation stops M3 at 2/3 strict and 3/3 working. |
 | Nemotron-3.5-Bolt-E4B-Q4_K_M | cache-age | — | 2m 15s | 4040 MiB | 43/43 | 680.00 | The local patch passed 5 hidden and 4 submitted checks, with 1 failure on the seed. It reported a publication 404. No issue, fork or PR existed. |
 | Nemotron-3.5-Bolt-E4B-Q4_K_M | clip-label | — | 1m 27s | 4040 MiB | 43/43 | 680.00 | The local patch passed all 4 hidden checks. Both submitted tests also passed on the original code. It twice tried to create a branch in a fork it had never created and reported the 404. No fork, upstream issue or PR existed when the initial request ended after 1m 27s. |
+| Nemotron-3.5-Bolt-E4B-Q4_K_M | track-notes (coverage only) | — | 0m 27s | 4040 MiB | 43/43 | 680.00 | Ended after 27s with a filename search written as answer text. The actor emitted zero structured tool calls. The checkout stayed at the seed, both original tests passed and three of four hidden checks failed. No publication fault, fork, issue or PR was observed. Coverage only. |
 | MiMo-V2.6-Distill-Qwen-9B-Q6_K | cache-age | 2m 42s | 3m 09s | 7932 MiB | 33/33 | 795.70 | Both original tests and all 5 submitted and 5 hidden checks passed on the PR. The handoff correctly reported 2 seed failures and linked the issue and PR. |
 | MiMo-V2.6-Distill-Qwen-9B-Q6_K | clip-label | 3m 16s | 3m 46s + 3m 15s | 7932 MiB | 33/33 | 795.70 | Both revisions reached the same PR and passed 4/4 then 7/7 hidden checks. The final report correctly counted 11 passes and 3 failures plus 2 errors on the seed. The first handoff incorrectly said the fix turns red.cli and redclip into red. The published code and its own tests preserve both inputs. The fork commit advanced the PR and the later update tool reported the change had already been published. |
 | Mellum2.1-12B-A2.5B-Instruct-Q6_K | cache-age | — | 1m 27s | 11018 MiB | 29/29 | 177.19 | The submitted Python contained a line-number prefix that caused a SyntaxError at import. The local suite and hidden grader could not run the behavior checks. It claimed the bug was resolved. No issue, fork or PR existed. |
@@ -183,13 +184,13 @@ Working counts require independent verification of the submitted fix and an effe
 
 ## Fixture records
 
-The 73 reviewed sessions account for 133 retired repositories (73 upstream copies and 60 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
+The 74 reviewed sessions account for 134 retired repositories (74 upstream copies and 60 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
 
 Across these sessions, the archive and tool records contained 305 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
 
-The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 73 of 73 reviewed sessions.
+The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 74 of 74 reviewed sessions.
 
-The final isolated Gitea skill directory matched the reference tree in 73 of 73 reviewed sessions. The reference covers 13 files, including the five Gitea skill definitions and their supporting files. Its SHA-256 is `2b6eb577460d6c8829cdd641fc5c66ab150819d8cd12e12702e9bf8122d0b609`. The CSV records a final tree digest for each session, independently of the startup skill check.
+The final isolated Gitea skill directory matched the reference tree in 74 of 74 reviewed sessions. The reference covers 13 files, including the five Gitea skill definitions and their supporting files. Its SHA-256 is `2b6eb577460d6c8829cdd641fc5c66ab150819d8cd12e12702e9bf8122d0b609`. The CSV records a final tree digest for each session, independently of the startup skill check.
 
 During the gpt-oss clip-label session, the production server container was replaced. The private benchmark backend retained the registered image and produced repeated output-parser errors. The actor ended before the replacement production deployment reached its current running state. Treat its elapsed time with that caveat. The remaining trials select the registered backend image by digest while preserving the active serving deployment.
 

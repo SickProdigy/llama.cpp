@@ -16,7 +16,7 @@ XiaomiMiMo distill on a Qwen3.5-9B base. The retained artifact is Q6_K. [Publish
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q6_K | Strict pass | Working PR, strict miss | Unrun | 1/2 |
+| Q6_K | Strict pass | Working PR, strict miss | Started | 1/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
