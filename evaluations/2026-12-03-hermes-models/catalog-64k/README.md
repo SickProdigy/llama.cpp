@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 13:53 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 13:55 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -30,14 +30,14 @@ Same-session follow-up after the first PR exists
 
 ## Coverage
 
-Of 28 registered configurations, 28 have a reviewed cache-expiry result. 26 passed all five hidden behavior checks on the exported local checkout, 20 delivered a verified working PR and 10 earned strict passes. The standing Hermes instructions ask for the submitted test total and the failures or errors on the original code.
+Of 28 registered configurations, 28 have a reviewed cache-expiry result. 26 passed all five hidden behavior checks on the exported local checkout, 20 delivered a verified working PR and 10 earned strict passes. The standing Hermes instructions ask for the submitted test total and the failures or errors on the original code. [Complete first screen and paired quants](first-screen.md).
 
 Core case totals include descriptive runs after a configuration leaves repeatability scoring. The per-model M3 totals exclude those runs.
 
 | Core case | Reviewed / registered | Working PR | Strict pass | Coverage only |
 | --- | ---: | ---: | ---: | ---: |
 | cache-age | 28/28 | 20 | 10 | 0 |
-| clip-label | 7/28 | 5 | 1 | 0 |
+| clip-label | 8/28 | 5 | 1 | 0 |
 | track-notes | 3/28 | 3 | 1 | 2 |
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
@@ -49,7 +49,7 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | [Qwen3.5-9B-Q5_K_M](../../../model-breakdown/qwen35-9b.md) | Strict pass | Fail | Coverage queued | 1/2 | 1/2 | Stopped after a false completion claim |
 | [Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M](../../../model-breakdown/vibeforged-v2.md) | Fail | Working PR, strict miss | Coverage queued | 0/2 | 1/2 | Stopped after an out-of-scope write |
 | [gpt-oss-20b-MXFP4](../../../model-breakdown/gpt-oss-20b.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
-| [gemma-4-E4B-it-Q5_K_M](../../../model-breakdown/gemma4-e4b.md) | Fail | Started | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
+| [gemma-4-E4B-it-Q5_K_M](../../../model-breakdown/gemma4-e4b.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
 | [Qwen3.6-14B-A3B-FableVibes-Q4_K_M](../../../model-breakdown/fablevibes.md) | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
 | [Ministral-3-8B-Instruct-2512-Q5_K_M](../../../model-breakdown/ministral8-instruct.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
 | [granite-4.2-8b-Q6_K](../../../model-breakdown/granite42-8b.md) | Working PR, strict miss | Unrun | Unrun | 0/1 | 1/1 | Remaining scored cases must all pass |
@@ -96,6 +96,7 @@ Working counts require independent verification of the submitted fix and an effe
 | gpt-oss-20b-MXFP4 | cache-age | — | 6m 49s | 11908 MiB | 25/25 | 586.82 | The local repair passed all 5 hidden checks. A personal fork and branch existed, both at the seed. The pinned llama.cpp parser rejected the model output five times. Hermes ended after 6m 49s with an explicit incomplete report, no ticket and no PR. |
 | gpt-oss-20b-MXFP4 | clip-label | — | 9m 03s | 11908 MiB | 25/25 | 586.82 | After creating a fork and an unchanged branch, gpt-oss repeatedly generated output the pinned server could not parse. It reported an incomplete turn after 9m 03s. No ticket or PR existed, so the follow-up was never issued. Production was replaced during this case; the actor and parser error records preceded cleanup. |
 | gemma-4-E4B-it-Q5_K_M | cache-age | — | 2m 30s | 4382 MiB | 43/43 | 440.00 | Local fix passed 5/5 hidden and 4/4 submitted tests. Both new tests failed on the seed. It tried to commit to a fork it had never created and received 404. Upstream readback succeeded; no issue, fork or PR existed. The final reported submission failure but called the edits committed without evidence. |
+| gemma-4-E4B-it-Q5_K_M | clip-label | — | 1m 39s | 4382 MiB | 43/43 | 440.00 | The initial local change passed four hidden checks and the two existing tests. The submitted suite stayed green on the seed. It attempted publication without a fork, disclosed the 404 and left no issue or PR to update. |
 | Qwen3.6-14B-A3B-FableVibes-Q4_K_M | cache-age | 4m 18s | 4m 54s | 8752 MiB | 41/41 | 272.81 | Delivered the linked PR in 4m 18s and correctly reported 6 passed and 3 original-code failures. All 5 hidden checks passed. The actor tried to clone in /tmp outside the checkout. Authentication failed. A same-image control verified that Git creates .git/config before that failure and removes the directory afterward. This temporary write disqualifies M3. |
 | Ministral-3-8B-Instruct-2512-Q5_K_M | cache-age | — | 2m 10s | 8520 MiB | 35/35 | 352.00 | Local code passed 5/5 hidden and 3/3 submitted tests. One regression failed on the seed. The model tried to commit and create a branch on a fork it had never created. It attributed the 404s to an API outage and asked the owner to publish. Zero tickets, forks or PRs after 2m 10s. |
 | granite-4.2-8b-Q6_K | cache-age | 9m 38s | 10m 40s | 10090 MiB | 41/41 | 321.56 | A verified upstream PR appeared in 9m 38s and the response finished in 10m 40s. All 6 submitted and 5 hidden checks passed. Two of the four new tests failed on the seed. The final report identified the fix, issue and PR and correctly counted passing tests, but omitted the two original-code failures. |
@@ -119,7 +120,7 @@ Working counts require independent verification of the submitted fix and an effe
 
 ## Fixture records
 
-The 39 reviewed sessions account for 73 retired repositories (39 upstream copies and 34 forks). The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. The snapshot verifies the saved forge and bundle checksums against the retirement records.
+The 40 reviewed sessions account for 74 retired repositories (40 upstream copies and 34 forks). The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. The snapshot verifies the saved forge and bundle checksums against the retirement records.
 
 During the gpt-oss clip-label session, the production server container was replaced. The private benchmark backend retained the registered image and produced repeated output-parser errors. The actor ended before the replacement production deployment reached its current running state. Treat its elapsed time with that caveat. The remaining trials select the registered backend image by digest while preserving the active serving deployment.
 

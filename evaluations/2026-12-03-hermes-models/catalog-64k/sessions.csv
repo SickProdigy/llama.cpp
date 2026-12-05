@@ -24,6 +24,7 @@ Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M.gguf,clip-label,followup,51,0,,1,1,True,Tru
 gpt-oss-20b-MXFP4.gguf,cache-age,initial,409,1,,0,0,True,True,5,pass,2,pass,1,0,,,,,,,,,12118,False,False,False,False,False
 gpt-oss-20b-MXFP4.gguf,clip-label,initial,543,1,,0,0,True,True,4,fail,4,fail,2,0,,,,,,,,,17547,False,False,False,False,False
 gemma-4-E4B-it-Q5_K_M.gguf,cache-age,initial,150,0,,0,0,False,True,5,pass,4,pass,2,0,,,,,,,,,16738,False,False,False,False,False
+gemma-4-E4B-it-Q5_K_M.gguf,clip-label,initial,99,0,,0,0,False,True,4,pass,2,pass,0,0,,,,,,,,,12372,False,False,False,False,False
 Qwen3.6-14B-A3B-FableVibes-Q4_K_M.gguf,cache-age,initial,294,0,258,1,1,True,True,5,pass,6,pass,3,0,5,pass,6,pass,3,0,,,29361,False,True,False,False,True
 Ministral-3-8B-Instruct-2512-Q5_K_M.gguf,cache-age,initial,130,0,,0,0,False,True,5,pass,3,pass,1,0,,,,,,,,,12843,False,False,False,False,False
 granite-4.2-8b-Q6_K.gguf,cache-age,initial,640,0,578,1,1,True,True,5,pass,6,pass,2,0,5,pass,6,pass,2,0,,,26533,False,True,False,False,False

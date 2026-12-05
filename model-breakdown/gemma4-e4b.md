@@ -16,7 +16,7 @@ Google DeepMind instruction model. NVIDIA used this checkpoint as the parent of 
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Fail | Started | Unrun | 0/1 |
+| Q5_K_M | Fail | Fail | Coverage queued | 0/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

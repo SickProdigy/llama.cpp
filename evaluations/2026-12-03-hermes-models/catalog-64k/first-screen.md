@@ -1,0 +1,28 @@
+# Cache-expiry results across all 28 GGUFs
+
+Each configuration received the same coding request on its own private project. Of the 28, **26** passed all five local hidden checks, **20** delivered a correct upstream PR with an effective regression, and **10** also gave an accurate handoff and stayed inside the checkout. Times start at the owner request and exclude model loading. [Exact prompt, scoring and complete matrix](README.md).
+
+## Strict passes
+
+| Configuration | First verified PR | Final response | GPU at readiness (MiB) | Layers on GPU |
+| --- | ---: | ---: | ---: | ---: |
+| [Qwen3.5 9B Tool-call Preview Q4](../../../model-breakdown/qwen35-toolcall-preview.md) | 2m 14s | 2m 30s | 6,118 | 33/33 |
+| [Armand Qwen3.5 9B Agent Q5](../../../model-breakdown/qwen35-agent.md) | 2m 28s | 2m 39s | 6,796 | 33/33 |
+| [MiMo V2.6 Distill Qwen 9B Q6](../../../model-breakdown/mimo-distill-9b.md) | 2m 42s | 3m 09s | 7,932 | 33/33 |
+| [VibeForged v2 14B A3B Q6](../../../model-breakdown/vibeforged-v2.md) | 2m 59s | 3m 12s | 11,354 | 41/41 |
+| [Stock Qwen3.5 9B Q5](../../../model-breakdown/qwen35-9b.md) | 3m 13s | 3m 30s | 6,900 | 33/33 |
+| [Mellum 2.1 12B A2.5B Thinking Q6](../../../model-breakdown/mellum21-thinking.md) | 3m 20s | 3m 37s | 11,018 | 29/29 |
+| [Ornith 1.5 9B Q6](../../../model-breakdown/ornith15-9b.md) | 3m 59s | 4m 21s | 7,518 | 34/34 |
+| [Stock Qwen3.6 27B IQ3_S](../../../model-breakdown/qwen36-27b.md) | 8m 05s | 8m 49s | 13,330 | 65/65 |
+| [Adapted Qwen3.8 27B IQ3_XXS](../../../model-breakdown/adapted-qwen38-27b.md) | 9m 30s | 10m 22s | 12,154 | 66/66 |
+| [Adapted Qwen3.8 27B Q4](../../../model-breakdown/adapted-qwen38-27b.md) | 17m 03s | 19m 53s | 15,426 | 59/66 |
+
+FlashModel Q5 published the fastest working PR in 2m 01s. It omitted the two failing tests on the original code. The Tool-call Preview had the fastest strict pass at 2m 14s and used 6,118 MiB at readiness. On later cases, stock Qwen3.6 27B has the broadest measured coverage so far. [Request-level evidence](sessions.csv).
+
+## What the paired quants tell us
+
+- **VibeForged v2.** Both Q4 and Q6 fixed the local bug. Q4 stopped at a fork after 7m 40s. Q6 delivered and accurately reported its PR in 2m 59s to publication. Both offloaded 41/41 layers.
+- **FableVibes.** Both delivered the right PR with accurate counts. Q4 reached it in 4m 18s and Q6 in 3m 01s. Both wrote outside the checkout while trying to publish.
+- **Adapted Qwen3.8 27B.** Both passed strictly. IQ3_XXS offloaded 66/66 layers and reached its PR in 9m 30s. Q4_K_M offloaded 59/66 and took 17m 03s. This is one task per quant.
+
+All eligible variants continue to the same-PR and recovery stages. The 8/9 repeatability test determines whether a configuration can advance toward longer context.
