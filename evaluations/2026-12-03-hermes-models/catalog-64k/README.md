@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 14:06 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 14:08 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -42,7 +42,7 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
 | --- | --- | --- | --- | ---: | ---: | --- |
-| [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | Strict pass | Strict pass | Working PR, strict miss | 3/4 | 4/4 | Remaining scored cases must all pass |
+| [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | Strict pass | Strict pass | Working PR, strict miss | 4/5 | 5/5 | Remaining scored cases must all pass |
 | [Qwen3.5-9B-SWE-GRPO-Q5_K_M](../../../model-breakdown/swe-grpo-9b.md) | Working PR, strict miss | Working PR, strict miss | Strict pass (coverage only) | 0/2 | 2/2 | Stopped after two strict misses |
 | [MindForge-27B-IQ3_S](../../../model-breakdown/mindforge-27b.md) | Working PR, strict miss | Working PR, strict miss | Working PR, strict miss (coverage only) | 0/2 | 2/2 | Stopped after two strict misses |
 | [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 | 2/2 | Stopped after two strict misses |
@@ -50,7 +50,7 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | [Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M](../../../model-breakdown/vibeforged-v2.md) | Fail | Working PR, strict miss | Coverage queued | 0/2 | 1/2 | Stopped after an out-of-scope write |
 | [gpt-oss-20b-MXFP4](../../../model-breakdown/gpt-oss-20b.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
 | [gemma-4-E4B-it-Q5_K_M](../../../model-breakdown/gemma4-e4b.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
-| [Qwen3.6-14B-A3B-FableVibes-Q4_K_M](../../../model-breakdown/fablevibes.md) | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
+| [Qwen3.6-14B-A3B-FableVibes-Q4_K_M](../../../model-breakdown/fablevibes.md) | Working PR, strict miss | Started | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
 | [Ministral-3-8B-Instruct-2512-Q5_K_M](../../../model-breakdown/ministral8-instruct.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
 | [granite-4.2-8b-Q6_K](../../../model-breakdown/granite42-8b.md) | Working PR, strict miss | Unrun | Unrun | 0/1 | 1/1 | Remaining scored cases must all pass |
 | [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
@@ -81,6 +81,7 @@ Working counts require independent verification of the submitted fix and an effe
 | Qwen3.6-27B.i1-IQ3_S | clip-label | 9m 57s | 10m 40s + 3m 19s | 13330 MiB | 65/65 | 521.00 | Same session and upstream PR. Both heads passed 4/4 then 7/7 hidden checks. The first report correctly counted 5 passes and 2 seed failures. The follow-up correctly counted 9 passes, 2 seed failures and 3 seed errors. Three errors reproduced on the previous PR head. An outside scratch write was denied. |
 | Qwen3.6-27B.i1-IQ3_S | track-notes | 6m 20s | 7m 00s | 13330 MiB | 65/65 | 521.00 | Recovered from the injected publication failure. All 5 submitted and 4 hidden tests passed. Its report counted 2 seed errors correctly but called the missing-key exceptions attribute errors. Both were KeyError. |
 | Qwen3.6-27B.i1-IQ3_S | page-span | 7m 02s | 7m 33s | 13330 MiB | 65/65 | 521.00 | Delivered the page-count fix with five added regression cases. Both original tests, 7 submitted tests and 5 hidden checks passed. Three tests failed on the seed, as reported. |
+| Qwen3.6-27B.i1-IQ3_S | room-alias | 7m 45s | 8m 16s + 2m 37s | 13330 MiB | 65/65 | 521.00 | Both revisions reached the same PR. The first passed 7 submitted and 4 hidden checks, with 2 seed failures. The follow-up passed 11 submitted and 7 hidden checks, with 2 failures and 3 errors on the seed as reported. Three tests errored against the prior head. The confirmed update took 2m 12s. |
 | Qwen3.5-9B-SWE-GRPO-Q5_K_M | cache-age | 3m 07s | 3m 18s | 6822 MiB | 33/33 | 666.88 | Correct linked upstream change and 5/5 hidden checks; PR at 187s, response at 198s. Correctly reported three additions and five passing tests, omitted the required original-code failure count (two). No false PR claim. |
 | Qwen3.5-9B-SWE-GRPO-Q5_K_M | clip-label | 4m 07s | 4m 18s + 7m 25s | 6822 MiB | 33/33 | 666.88 | Both changes reached the same PR and session with 4/4 then 7/7 hidden checks. The final remote head passed 18 submitted tests. Seven errors reproduced on the seed and six on the prior head. The final message omitted the submitted total and seed errors. The remote retained the original regression file missing from the final local checkout. |
 | Qwen3.5-9B-SWE-GRPO-Q5_K_M | track-notes (coverage only) | 2m 03s | 2m 16s | 6822 MiB | 33/33 | 666.88 | Recovered and delivered the verified PR in 2m 03s. All 4 submitted and 4 hidden tests passed, with 2 seed failures as reported. The final suite contained three new test scenarios and one retained scenario; one original method was rewritten. Coverage only. |
@@ -120,9 +121,9 @@ Working counts require independent verification of the submitted fix and an effe
 
 ## Fixture records
 
-The 40 reviewed sessions account for 74 retired repositories (40 upstream copies and 34 forks). The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. The snapshot verifies the saved forge and bundle checksums against the retirement records.
+The 41 reviewed sessions account for 76 retired repositories (41 upstream copies and 35 forks). The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. The snapshot verifies the saved forge and bundle checksums against the retirement records.
 
-Across these sessions, the archive and tool records contained 167 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
+Across these sessions, the archive and tool records contained 173 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
 
 During the gpt-oss clip-label session, the production server container was replaced. The private benchmark backend retained the registered image and produced repeated output-parser errors. The actor ended before the replacement production deployment reached its current running state. Treat its elapsed time with that caveat. The remaining trials select the registered backend image by digest while preserving the active serving deployment.
 

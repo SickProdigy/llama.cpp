@@ -2,7 +2,7 @@
 
 Official Qwen checkpoint in a public importance-matrix IQ3_S conversion. [Publisher checkpoint](https://huggingface.co/Qwen/Qwen3.6-27B).
 
-**Current use.** The stock IQ3_S has delivered the cache fix, same-PR change, publication recovery and page-count fix. Its recovery report misidentified two KeyError exceptions as attribute errors. Three of its first four sessions passed strictly.
+**Current use.** The stock IQ3_S delivered five working PRs in five fresh sessions, including two dependent updates on the original PR. Four passed strictly. Its recovery report misidentified two KeyError exceptions as attribute errors. It needs four more strict passes to reach 8/9.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ Official Qwen checkpoint in a public importance-matrix IQ3_S conversion. [Publis
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| IQ3_S | Strict pass | Strict pass | Working PR, strict miss | 3/4 |
+| IQ3_S | Strict pass | Strict pass | Working PR, strict miss | 4/5 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
