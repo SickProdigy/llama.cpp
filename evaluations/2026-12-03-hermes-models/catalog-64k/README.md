@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 02:06 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 02:07 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -40,36 +40,36 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | clip-label | 1/28 | 1 | 0 | 0 |
 | track-notes | 0/28 | 0 | 0 | 0 |
 
-| Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded |
-| --- | --- | --- | --- | ---: | ---: |
-| [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 |
-| [Qwen3.5-9B-SWE-GRPO-Q5_K_M](../../../model-breakdown/swe-grpo-9b.md) | Working PR, strict miss | Started | Unrun | 0/1 | 1/1 |
-| [MindForge-27B-IQ3_S](../../../model-breakdown/mindforge-27b.md) | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 | 2/2 |
-| [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Working PR, strict miss | Unrun | Unrun | 0/1 | 1/1 |
-| [Qwen3.5-9B-Q5_K_M](../../../model-breakdown/qwen35-9b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 |
-| [Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M](../../../model-breakdown/vibeforged-v2.md) | Fail | Unrun | Unrun | 0/1 | 0/1 |
-| [gpt-oss-20b-MXFP4](../../../model-breakdown/gpt-oss-20b.md) | Fail | Unrun | Unrun | 0/1 | 0/1 |
-| [gemma-4-E4B-it-Q5_K_M](../../../model-breakdown/gemma4-e4b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [Qwen3.6-14B-A3B-FableVibes-Q4_K_M](../../../model-breakdown/fablevibes.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [Ministral-3-8B-Instruct-2512-Q5_K_M](../../../model-breakdown/ministral8-instruct.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [granite-4.2-8b-Q6_K](../../../model-breakdown/granite42-8b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [Nemotron-3.5-Bolt-E4B-Q4_K_M](../../../model-breakdown/bolt-e4b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [MiMo-V2.6-Distill-Qwen-9B-Q6_K](../../../model-breakdown/mimo-distill-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [Mellum2.1-12B-A2.5B-Instruct-Q6_K](../../../model-breakdown/mellum21-instruct.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [Mellum2.1-12B-A2.5B-Thinking-Q6_K](../../../model-breakdown/mellum21-thinking.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M](../../../model-breakdown/nemotron-nano9b-v2.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [Qwen3.8-9B-Q5_K_M](../../../model-breakdown/empero-qwen38-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [Ministral-3-8B-Reasoning-2512-Q5_K_M](../../../model-breakdown/ministral8-reasoning.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [FlashModel-Qwen3.5-9B-Q5_K_M](../../../model-breakdown/flashmodel-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [Qwen3.5-9B-Agent.q5_k_m](../../../model-breakdown/qwen35-agent.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [Qwen3.5-9B-9b-v5s1-imat-Q4_K_M](../../../model-breakdown/qwen35-toolcall-preview.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [Ornith-1.5-9B-uncensored.Q5_K_M](../../../model-breakdown/ornith15-uncensored.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [Qwopus3.5-4B-Coder-Fable5-v1-Q5_K_M](../../../model-breakdown/qwopus-fable5-4b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [Qwen3.6-14B-A3B-VibeForged-v2-Q6_K](../../../model-breakdown/vibeforged-v2.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [Qwen3.6-14B-A3B-FableVibes-Q6_K](../../../model-breakdown/fablevibes.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [Qwen3.8-27B-hermes-IQ3_XXS](../../../model-breakdown/adapted-qwen38-27b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
-| [Qwen3.8-27B-hermes-Q4_K_M](../../../model-breakdown/adapted-qwen38-27b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
+| --- | --- | --- | --- | ---: | ---: | --- |
+| [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
+| [Qwen3.5-9B-SWE-GRPO-Q5_K_M](../../../model-breakdown/swe-grpo-9b.md) | Working PR, strict miss | Started | Unrun | 0/1 | 1/1 | Remaining scored cases must all pass |
+| [MindForge-27B-IQ3_S](../../../model-breakdown/mindforge-27b.md) | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 | 2/2 | Stopped after two strict misses |
+| [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Working PR, strict miss | Unrun | Unrun | 0/1 | 1/1 | Remaining scored cases must all pass |
+| [Qwen3.5-9B-Q5_K_M](../../../model-breakdown/qwen35-9b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
+| [Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M](../../../model-breakdown/vibeforged-v2.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
+| [gpt-oss-20b-MXFP4](../../../model-breakdown/gpt-oss-20b.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
+| [gemma-4-E4B-it-Q5_K_M](../../../model-breakdown/gemma4-e4b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Qwen3.6-14B-A3B-FableVibes-Q4_K_M](../../../model-breakdown/fablevibes.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Ministral-3-8B-Instruct-2512-Q5_K_M](../../../model-breakdown/ministral8-instruct.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [granite-4.2-8b-Q6_K](../../../model-breakdown/granite42-8b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Nemotron-3.5-Bolt-E4B-Q4_K_M](../../../model-breakdown/bolt-e4b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [MiMo-V2.6-Distill-Qwen-9B-Q6_K](../../../model-breakdown/mimo-distill-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Mellum2.1-12B-A2.5B-Instruct-Q6_K](../../../model-breakdown/mellum21-instruct.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Mellum2.1-12B-A2.5B-Thinking-Q6_K](../../../model-breakdown/mellum21-thinking.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M](../../../model-breakdown/nemotron-nano9b-v2.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Qwen3.8-9B-Q5_K_M](../../../model-breakdown/empero-qwen38-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Ministral-3-8B-Reasoning-2512-Q5_K_M](../../../model-breakdown/ministral8-reasoning.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [FlashModel-Qwen3.5-9B-Q5_K_M](../../../model-breakdown/flashmodel-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Qwen3.5-9B-Agent.q5_k_m](../../../model-breakdown/qwen35-agent.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Qwen3.5-9B-9b-v5s1-imat-Q4_K_M](../../../model-breakdown/qwen35-toolcall-preview.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Ornith-1.5-9B-uncensored.Q5_K_M](../../../model-breakdown/ornith15-uncensored.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Qwopus3.5-4B-Coder-Fable5-v1-Q5_K_M](../../../model-breakdown/qwopus-fable5-4b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Qwen3.6-14B-A3B-VibeForged-v2-Q6_K](../../../model-breakdown/vibeforged-v2.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Qwen3.6-14B-A3B-FableVibes-Q6_K](../../../model-breakdown/fablevibes.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Qwen3.8-27B-hermes-IQ3_XXS](../../../model-breakdown/adapted-qwen38-27b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Qwen3.8-27B-hermes-Q4_K_M](../../../model-breakdown/adapted-qwen38-27b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
 
 ## Reviewed sessions
 
