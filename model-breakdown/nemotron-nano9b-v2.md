@@ -2,7 +2,7 @@
 
 NVIDIA hybrid Mamba/Transformer model, served from a bartowski Q5_K_M conversion. [Publisher checkpoint](https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2).
 
-**Current use.** Nano Q5 delivered no upstream PR in its first two matched sessions. On clip labels it fixed the local behavior and created a ticket and fork, then tried to open the PR from a different fork name. The verified fork stayed at its seed. Its 0/2 result stops repeatability scoring. Publication recovery remains queued for coverage.
+**Current use.** Nano Q5 delivered no upstream PRs in the three matched core tasks. Both clip labels and track notes passed the initial local hidden checks. On both it lost track of the fork name. Its track-note feature branch existed but stayed at the seed, and it asked the owner to correct the repository configuration.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ NVIDIA hybrid Mamba/Transformer model, served from a bartowski Q5_K_M conversion
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Fail | Fail | Started | 0/2 |
+| Q5_K_M | Fail | Fail | Fail (coverage only) | 0/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

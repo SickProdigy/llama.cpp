@@ -2,7 +2,7 @@
 
 empero-ai’s Qwen3.8-labeled community distill.
 
-**Current use.** The retained Q5 delivered a working cache-expiry PR but changed a profile-wide Git setting. On clip labels it implemented the follow-up correctly and published it on a second PR. The requested PR still pointed to its original commit. Keep it as a supervised comparison.
+**Current use.** The retained Q5 delivered a working cache-expiry PR but changed a profile-wide Git setting. On clip labels it implemented the follow-up correctly and published it on a second PR. The requested PR still pointed to its original commit. Keep it as a supervised comparison. On publication recovery, Q5 verified a correct commit in 12s and opened the PR in 5m 19s. Its handoff omitted two seed errors and described a shallow dictionary copy as a deep merge.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ empero-ai’s Qwen3.8-labeled community distill.
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Working PR, strict miss | Fail (coverage only) | Coverage queued | 0/1 |
+| Q5_K_M | Working PR, strict miss | Fail (coverage only) | Working PR, strict miss (coverage only) | 0/1 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
