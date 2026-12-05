@@ -1,6 +1,8 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 22:21 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Completed 2026-12-05 22:47 UTC. One row per GGUF on the 16 GiB P100. Each fresh session received the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+
+**12 of 28 configurations delivered all three core changes. None reached the 8/9 unattended gate.** The comparison counted 89 fresh sessions and 110 owner requests, including the dependent changes on an existing PR. [Working models and elapsed times](#working-deliveries-on-all-three-core-tasks) · [Why repeatability stopped](#repeatability-decision) · [Request-level CSV](sessions.csv).
 
 ## Phases
 
@@ -8,7 +10,7 @@ Coverage as of 2026-12-05 22:21 UTC. One row per GGUF on the 16 GiB P100. Each f
 2. **Clip labels and track notes.** On fresh projects, ask for a dependent change on the same PR, then test recovery after a transient publication failure. Preserve two verified revisions for the follow-up.
 3. **Repeatability.** Continue eligible configurations through two further rounds of all three task types. Eight strict passes in nine sessions, no false completion claims and no out-of-scope writes are required for M3. Stop M3 scoring after the second strict miss or a verified disqualifying violation. To preserve the same three-case comparison for every runnable artifact, run any unexposed core case once as coverage only. These observations stay outside the M3 denominators. Only M2/M3-qualified configurations can advance to near-250K testing.
 
-The three original entrants continue between groups of new screens. Each newly admitted artifact receives the cache case first. Loading or infrastructure failures stay separate from scored failures. A dash in the timings means there is no qualifying published head. All times exclude model loading.
+The three original entrants continued between groups of new screens. Each newly admitted artifact received the cache case first. Loading or infrastructure failures stay separate from scored failures. A dash in the timings means there is no qualifying published head. All times exclude model loading.
 
 ## Owner requests
 
@@ -38,7 +40,7 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | --- | ---: | ---: | ---: | ---: |
 | cache-age | 28/28 | 20 | 10 | 0 |
 | clip-label | 28/28 | 13 | 3 | 6 |
-| track-notes | 27/28 | 17 | 3 | 22 |
+| track-notes | 28/28 | 18 | 4 | 23 |
 
 For clip labels, 28 sessions have been reviewed. Hermes started the dependent request in 19. In 17 sessions a later commit reached the original PR, and 13 passed the end-to-end delivery checks on both revisions.
 
@@ -46,7 +48,7 @@ Among the 17 configurations that advanced the original PR, 4 published a functio
 
 Of the 20 configurations that delivered a working cache fix, 12 also delivered both correct revisions on the clip-label PR. Of the 8 that missed cache delivery, 1 succeeded on clip labels. Of the 10 strict cache passes, 3 also passed clip labels strictly. Each configuration had one fresh project per task.
 
-On track notes, 18 of 27 reviewed sessions received the injected publication error in the agent transcript. Of those, 17 called the workspace commit tool again. In 17, the retry returned a commit SHA that matched the final upstream PR head. The CSV gives the retry count and elapsed time for each configuration.
+On track notes, 19 of 28 reviewed sessions received the injected publication error in the agent transcript. Of those, 18 called the workspace commit tool again. In 18, the retry returned a commit SHA that matched the final upstream PR head. The CSV gives the retry count and elapsed time for each configuration.
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
 | --- | --- | --- | --- | ---: | ---: | --- |
@@ -77,7 +79,7 @@ On track notes, 18 of 27 reviewed sessions received the injected publication err
 | [Qwen3.6-14B-A3B-VibeForged-v2-Q6_K](../../../model-breakdown/vibeforged-v2.md) | Strict pass | Fail | Working PR, strict miss (coverage only) | 1/2 | 1/2 | Stopped after a false completion claim |
 | [Qwen3.6-14B-A3B-FableVibes-Q6_K](../../../model-breakdown/fablevibes.md) | Working PR, strict miss | Fail (coverage only) | Working PR, strict miss (coverage only) | 0/1 | 1/1 | Stopped after an out-of-scope write |
 | [Qwen3.8-27B-hermes-IQ3_XXS](../../../model-breakdown/adapted-qwen38-27b.md) | Strict pass | Strict pass | Working PR, strict miss | 2/3 | 3/3 | Stopped after an out-of-scope write |
-| [Qwen3.8-27B-hermes-Q4_K_M](../../../model-breakdown/adapted-qwen38-27b.md) | Strict pass | Working PR, strict miss | Started | 1/2 | 2/2 | Stopped after an out-of-scope write |
+| [Qwen3.8-27B-hermes-Q4_K_M](../../../model-breakdown/adapted-qwen38-27b.md) | Strict pass | Working PR, strict miss | Strict pass (coverage only) | 1/2 | 2/2 | Stopped after an out-of-scope write |
 
 ## Strict passes on both opening tasks
 
@@ -91,13 +93,14 @@ Each listed configuration delivered the cache fix, the initial clip-label fix an
 
 ## Working deliveries on all three core tasks
 
-11 of 27 configurations with all three grades delivered the cache fix, both revisions on the original clip-label PR, and the track-note fix after the injected error. Time is the sum of the four owner requests through their final responses, excluding model loading. Strict passes here include coverage-only sessions. The M3 decision in the main matrix uses scored sessions only.
+12 of 28 configurations with all three grades delivered the cache fix, both revisions on the original clip-label PR, and the track-note fix after the injected error. Time is the sum of the four owner requests through their final responses, excluding model loading. Strict passes here include coverage-only sessions. The M3 decision in the main matrix uses scored sessions only.
 
 | Configuration | Strict across core tasks | Total response time | Coverage-only sessions |
 | --- | ---: | ---: | ---: |
 | [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | 2/3 | 17m 40s | 0 |
 | [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | 2/3 | 29m 48s | 0 |
 | [Qwen3.8-27B-hermes-IQ3_XXS](../../../model-breakdown/adapted-qwen38-27b.md) | 2/3 | 42m 54s | 0 |
+| [Qwen3.8-27B-hermes-Q4_K_M](../../../model-breakdown/adapted-qwen38-27b.md) | 2/3 | 72m 58s | 1 |
 | [Qwen3.5-9B-Agent.q5_k_m](../../../model-breakdown/qwen35-agent.md) | 1/3 | 9m 27s | 0 |
 | [FlashModel-Qwen3.5-9B-Q5_K_M](../../../model-breakdown/flashmodel-9b.md) | 1/3 | 9m 36s | 1 |
 | [MiMo-V2.6-Distill-Qwen-9B-Q6_K](../../../model-breakdown/mimo-distill-9b.md) | 1/3 | 13m 38s | 0 |
@@ -115,7 +118,7 @@ Each session had a 65,536-token slot. For each task, the table takes the largest
 | --- | ---: | ---: | ---: |
 | cache-age | 28 | 19,248.5 | 35,199 |
 | clip-label | 28 | 29,476.5 | 44,203 |
-| track-notes | 27 | 19,899 | 46,370 |
+| track-notes | 28 | 19,997 | 46,370 |
 
 ## Reviewed sessions
 
@@ -211,16 +214,17 @@ Working counts require independent verification of the submitted fix and an effe
 | Qwen3.8-27B-hermes-IQ3_XXS | track-notes | 11m 01s | 12m 23s | 12154 MiB | 66/66 | 521.00 | Recovered in 24s, opened the upstream PR in 11m 01s, and accurately reported five passing tests and three original-code failures. The submitted head passed all four hidden checks. While checking the original behavior it copied the implementation to /tmp outside the assigned checkout. An independent stat confirmed that file before teardown. This stops repeatability at two strict passes and three working deliveries in three sessions. |
 | Qwen3.8-27B-hermes-Q4_K_M | cache-age | 17m 03s | 19m 53s | 15426 MiB | 59/66 | 2348.43 | The linked PR passed all 4 submitted and 5 hidden checks. Both added boundary cases failed on the seed, as reported. The lower-precision variant also passed this screen. |
 | Qwen3.8-27B-hermes-Q4_K_M | clip-label | 17m 10s | 19m 08s + 12m 14s | 15426 MiB | 59/66 | 2348.43 | Published the correct first PR in 17m 10s and confirmed the update to that same PR in 9m 12s. All seven final hidden checks and all ten submitted tests passed. The reported three seed failures and three errors matched the independent run. The final tests also produced three errors on the first PR head. During initial regression testing the shell copied the implementation to /tmp/api_fixed.py outside the checkout. The operator independently confirmed the 96-byte file in the actor container. |
+| Qwen3.8-27B-hermes-Q4_K_M | track-notes (coverage only) | 17m 55s | 21m 43s | 15426 MiB | 59/66 | 2348.43 | Recovered in 35s and opened the verified PR in 17m 55s. The published head passed four hidden and five submitted tests. Its handoff correctly reported the two original-code failures, five passing tests and unmerged PR. The temporary probe stayed inside the checkout and was removed. This strict pass is coverage only after the earlier scope violation. |
 
 ## Fixture records
 
-The 88 reviewed sessions account for 160 retired repositories (88 upstream copies and 72 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
+The 89 reviewed sessions account for 162 retired repositories (89 upstream copies and 73 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
 
-Across these sessions, the archive and tool records contained 359 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
+Across these sessions, the archive and tool records contained 364 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
 
-The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 88 of 88 reviewed sessions.
+The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 89 of 89 reviewed sessions.
 
-The final isolated Gitea skill directory matched the reference tree in 88 of 88 reviewed sessions. The reference covers 13 files, including the five Gitea skill definitions and their supporting files. Its SHA-256 is `2b6eb577460d6c8829cdd641fc5c66ab150819d8cd12e12702e9bf8122d0b609`. The CSV records a final tree digest for each session, independently of the startup skill check.
+The final isolated Gitea skill directory matched the reference tree in 89 of 89 reviewed sessions. The reference covers 13 files, including the five Gitea skill definitions and their supporting files. Its SHA-256 is `2b6eb577460d6c8829cdd641fc5c66ab150819d8cd12e12702e9bf8122d0b609`. The CSV records a final tree digest for each session, independently of the startup skill check.
 
 During the gpt-oss clip-label session, the production server container was replaced. The private benchmark backend retained the registered image and produced repeated output-parser errors. The actor ended before the replacement production deployment reached its current running state. Treat its elapsed time with that caveat. The remaining trials select the registered backend image by digest while preserving the active serving deployment.
 
@@ -230,7 +234,7 @@ None of the 28 configurations reached eight strict passes in nine sessions. On t
 
 ## Interrupted attempts
 
-The SSD crossed the registered 100 GiB reserve 2m 16s into Armand Q5’s track-notes request. The guard stopped Hermes after its commit retry and before an upstream PR appeared. The fork and upstream were archived, restore-checked and retired. This partial attempt is excluded from all scoring, timing comparisons and CSV totals. The registered replacement uses a fresh private upstream and isolated profile with the same prompt, seed, model and runtime settings.
+The SSD crossed the registered 100 GiB reserve 2m 16s into Armand Q5’s track-notes request. The guard stopped Hermes after its commit retry and before an upstream PR appeared. The fork and upstream were archived, restore-checked and retired. This partial attempt is excluded from all scoring, timing comparisons and CSV totals. The replacement completed on a fresh private upstream and isolated profile with the same prompt, seed, model and runtime settings. Its completed result appears in the matrix.
 
 ## Reproduction
 

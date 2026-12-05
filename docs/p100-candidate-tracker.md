@@ -6,7 +6,7 @@ Updated December 5, 2026. Tracking issues live on the configured Gitea service u
 
 Hermes Agent is the primary harness. [Deferred alternatives](harness-alternatives.md) are tracked in Gitea #7/#8 and the existing SWE-Lego #2 route.
 
-The matched catalogue comparison is tracked in Gitea #13. All 28 retained GGUF configurations get the same three core cases when they can load. The results table records verified PRs, strict passes, elapsed times and runtime exclusions. [64K catalogue comparison](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+The December 5 matched comparison in Gitea #13 covered all 28 retained GGUF configurations at 64K. Twenty delivered the cache-expiry PR, 13 delivered both revisions on the same PR, and 18 delivered the recovery PR. Twelve delivered all three core tasks. No configuration reached the unattended 8/9 gate. The results include per-request timings, peak prompt sizes, scope violations and the reasons scoring stopped. [64K catalog comparison](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Current candidates
 
