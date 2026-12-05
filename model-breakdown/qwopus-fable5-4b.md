@@ -2,7 +2,7 @@
 
 Community Qwen-family coder merge. The Q5 GGUF is published by shuhulx.
 
-**Current use.** Keep as a small helper option. The measured P100 fit and routing result are useful when considering a spare GPU.
+**Current use.** The 4B Q5 delivered a working cache fix with a temporary file outside the checkout. On the same-PR task it stopped after thirteen filename searches. The source and tests were present, and both remained unchanged. It has yet to demonstrate independent follow-up delivery.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ Community Qwen-family coder merge. The Q5 GGUF is published by shuhulx.
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Working PR, strict miss | Started | Coverage queued | 0/1 |
+| Q5_K_M | Working PR, strict miss | Fail (coverage only) | Coverage queued | 0/1 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

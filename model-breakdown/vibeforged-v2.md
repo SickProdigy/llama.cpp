@@ -19,7 +19,7 @@ tvall43 community model. Q4_K_M is the deployment example and Q6_K is the retain
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
 | Q4_K_M | Fail | Working PR, strict miss | Coverage queued | 0/2 |
-| Q6_K | Strict pass | Unrun | Unrun | 1/1 |
+| Q6_K | Strict pass | Started | Unrun | 1/1 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
