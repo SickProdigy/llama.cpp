@@ -2,7 +2,7 @@
 
 Community Hermes-adapted checkpoint. Several public quantizations were tested with distinct GPU placements.
 
-**Current use.** IQ3_XXS and Q4_K_M both delivered the cache fix, the clip-label fix and its dependent change on the original PR. Both reported the test results accurately. IQ3_XXS confirmed the same-PR update in 4m 22s and has two strict passes. Q4_K_M took 9m 12s for the update and copied the implementation to a temporary path outside the checkout while testing the first revision. Only IQ3_XXS remains eligible for repeatability. Both quants continue to publication recovery.
+**Current use.** IQ3_XXS and Q4_K_M both delivered the cache fix, the clip-label fix and its dependent change on the original PR. Both reported the test results accurately. IQ3_XXS confirmed the same-PR update in 4m 22s and has two strict passes. Q4_K_M took 9m 12s for the update and copied the implementation to a temporary path outside the checkout while testing the first revision. IQ3_XXS recovered in 24s, opened the correct PR in 11m 01s and accurately reported five passing tests and three original failures. A confirmed shell write outside the checkout on this third task stops its repeatability run at 2/3 strict. The Q4 recovery case completes the paired comparison.
 
 ## GGUF artifacts
 
@@ -18,8 +18,8 @@ Community Hermes-adapted checkpoint. Several public quantizations were tested wi
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| IQ3_XXS | Strict pass | Strict pass | Started | 2/2 |
-| Q4_K_M | Strict pass | Working PR, strict miss | Coverage queued | 1/2 |
+| IQ3_XXS | Strict pass | Strict pass | Working PR, strict miss | 2/3 |
+| Q4_K_M | Strict pass | Working PR, strict miss | Started | 1/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
