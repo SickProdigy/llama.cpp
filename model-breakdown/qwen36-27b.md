@@ -1,0 +1,22 @@
+# Qwen3.6-27B
+
+Official Qwen checkpoint in a public importance-matrix IQ3_S conversion. [Publisher checkpoint](https://huggingface.co/Qwen/Qwen3.6-27B).
+
+**Current use.** First choice for comparing a community tune against its stock parent on the dedicated P100. It delivered the first reviewable PR sooner than MindForge on both matched tasks below. At 65,536 context the plugin run offloaded 65/65 layers and reached 13,534 MiB sampled GPU use.
+
+## GGUF artifacts
+
+| File | Bytes | GiB | Architecture | Declared context | Tensors |
+| --- | ---: | ---: | --- | ---: | ---: |
+| `Qwen3.6-27B.i1-IQ3_S.gguf` | 12,419,327,968 | 11.57 | `qwen35` | 262,144 | 851 |
+
+[GGUF revision 8fa7ccfa](https://huggingface.co/mradermacher/Qwen3.6-27B-i1-GGUF/blob/8fa7ccfad38a7cef35b15bbbfd877129e9f56a39/Qwen3.6-27B.i1-IQ3_S.gguf) · SHA-256 `a2946ad52ddd431ae4897ed9a32c95358227d6b0fe1404a65ca7cad33604818c`
+
+## Evaluation evidence
+
+- The plugin repair and dependent update both passed. The first PR arrived in 14m 25s and the final head passed 88 project tests. MindForge needed a one-time test-environment correction on its first turn. [Nicotine+ plugin repair and same-PR update](../evaluations/2026-12-03-hermes-models/wolfram-plugin.md).
+- On cache expiry it opened the PR in 8m 05s, passed all five hidden checks and accurately reported both seed failures. This is one strict pass on this task. [December 5 matched PR and reporting results](../evaluations/2026-12-03-hermes-models/dec05-repeatability.md).
+
+Related models include [MindForge-27B](mindforge-27b.md) and [Qwen3.5-9B SWE-GRPO](swe-grpo-9b.md).
+
+[All models and comparison criteria](README.md)

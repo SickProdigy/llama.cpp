@@ -1,5 +1,7 @@
 # P100 coding-agent candidate tracker
 
+The [model breakdown](../model-breakdown/README.md) connects each checkpoint and quantization to the evaluations behind its current role.
+
 Updated December 4, 2026. Tracking issues live on the configured Gitea service under `sickprodigy/llama.cpp`. The [P100 Hermes comparison](../evaluations/2026-12-03-hermes-models/README.md) records the ordinary coding task, and the [shipment contribution comparison](../evaluations/2026-12-03-hermes-models/scoped-contribution.md) records local correctness and Gitea readback.
 
 Hermes Agent is the primary harness. [Deferred alternatives](harness-alternatives.md) are tracked in Gitea #7/#8 and the existing SWE-Lego #2 route.

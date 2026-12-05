@@ -1,0 +1,23 @@
+# gpt-oss-20b
+
+OpenAI open-weight model distributed in MXFP4. [Publisher checkpoint](https://huggingface.co/openai/gpt-oss-20b).
+
+**Current use.** Keep as a parser and code-repair comparison. Confirm the tested patch is on the remote head before crediting a complete contribution.
+
+## GGUF artifacts
+
+| File | Bytes | GiB | Architecture | Declared context | Tensors |
+| --- | ---: | ---: | --- | ---: | ---: |
+| `gpt-oss-20b-MXFP4.gguf` | 12,109,566,624 | 11.28 | `gpt-oss` | 131,072 | 459 |
+
+- `gpt-oss-20b-MXFP4.gguf` · [GGUF revision 41e8a94d](https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/blob/41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf) · SHA-256 `27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901`
+
+## Evaluation evidence
+
+- At 98,304 the patched backend loaded 25/25 GPU layers and used 12,220 MiB at readiness. The structured tool round trip and all four local inventory checks passed. [Parser, loaded context and local coding checks](../evaluations/2026-12-03-hermes-models/gptoss-parser.md).
+- It fixed release ordering locally and created a personal fork and branch. The run timed out with no new regression or published change. [Matched release-order repairs](../evaluations/2026-12-03-hermes-models/release-retest.md).
+- An earlier prescribed contribution and all read-backs passed. [Public-model read and write comparison](../evaluations/2026-11-19-public-models/matrix.md).
+
+Related models include [Qwen3.5-9B](qwen35-9b.md) and [Qwen3.6 14B A3B FableVibes](fablevibes.md).
+
+[All models and comparison criteria](README.md)

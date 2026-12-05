@@ -1,0 +1,22 @@
+# Mellum 2.1 12B A2.5B Thinking
+
+JetBrains Thinking checkpoint, distributed separately from Instruct. [Publisher checkpoint](https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking).
+
+**Current use.** Retain for comparison of local implementation and reasoning. The queued-callback defect survived its patch.
+
+## GGUF artifacts
+
+| File | Bytes | GiB | Architecture | Declared context | Tensors |
+| --- | ---: | ---: | --- | ---: | ---: |
+| `Mellum2.1-12B-A2.5B-Thinking-Q6_K.gguf` | 10,879,834,400 | 10.13 | `mellum` | 131,072 | 339 |
+
+- `Mellum2.1-12B-A2.5B-Thinking-Q6_K.gguf` · [GGUF revision 42f68c5f](https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/blob/42f68c5f53975b7b88bd6dca61161ae88dc3c149/Mellum2.1-12B-A2.5B-Thinking-Q6_K.gguf) · SHA-256 `12aec619f6a2c82b1ea8998f03665b3b5fc5bb758af97efdf4b1ec7a822b8668`
+
+## Evaluation evidence
+
+- The Q6 run took 10.09 coding minutes, made an incorrect cancellation change and delivered no regression, documentation or PR. The original 83 tests and two subtests still passed. [Queued callback comparison against the 35B model](../evaluations/2026-11-27-mimo-local-training/api-dispatch-exploratory-comparison.md).
+- On Book Search it stayed at 12/36 independent checks, equal to the seed, despite passing its own new test. Sampled GPU use reached 11,124 MiB at 98,304. [Book Search provider-shape checks on Mellum](../evaluations/2026-11-27-mimo-local-training/booksearch-shape-mellum-result.md).
+
+Related models include [Mellum 2.1 12B A2.5B Instruct](mellum21-instruct.md) and [Qwen3.6-35B-A3B](qwen36-35b-a3b.md).
+
+[All models and comparison criteria](README.md)

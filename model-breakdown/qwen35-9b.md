@@ -1,0 +1,25 @@
+# Qwen3.5-9B
+
+Official Qwen post-trained checkpoint. The historical Q8 and retained Q5 have separate runs. [Publisher checkpoint](https://huggingface.co/Qwen/Qwen3.5-9B).
+
+**Current use.** Use Q5 as the stock 9B comparison. It can complete the workflow with the checked publishing tools, but it has missed contracts and overstated regression coverage.
+
+## GGUF artifacts
+
+| File | Bytes | GiB | Architecture | Declared context | Tensors |
+| --- | ---: | ---: | --- | ---: | ---: |
+| `Qwen3.5-9B-Q5_K_M.gguf` | 6,577,841,376 | 6.13 | `qwen35` | 262,144 | 427 |
+
+Local SHA-256 `dc2a39aef291f91a9116ad214058da0d86eb648743a124bd8c333787c4b9c91c` matches [Unsloth revision 3885219b](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q5_K_M.gguf).
+
+## Evaluation evidence
+
+- The Q5 inventory run loaded 33/33 GPU layers at 98,304 and used 7,348 MiB at readiness. The launcher stopped before exporting the workspace. The reconstructed patch passed four independent checks. [Inventory evidence and capture limitation](../evaluations/2026-12-03-hermes-models/qwen9-inventory.md).
+- Q5 delivered 3/4 functional successes with 2/4 strict passes. The catalog fix worked but its test-count claim was wrong. [Matched 64K repeatability matrix](../evaluations/2026-12-03-hermes-models/repeatability-64k.md).
+- After the handoff change, it updated the same PR and passed eight independent checks in 4m 10s over two requests. [Same-PR handoff after the profile change](../evaluations/2026-12-03-hermes-models/same-pr-continuation.md).
+- Passed playlist exchange, used the wrong public signature on journal, and left no PR on release listing. [Supervised multi-file coding comparison](../evaluations/2026-12-03-hermes-models/multifile-supervised.md).
+- The Q8 was removed as redundant. Earlier successful issue writes remain recorded in the historical matrix. [GGUF retirement decisions](../evaluations/2026-11-27-model-cleanup/README.md).
+
+Related models include [Qwen3.5-9B SWE-GRPO](swe-grpo-9b.md) and [Ministral 3 8B Instruct 2512](ministral8-instruct.md).
+
+[All models and comparison criteria](README.md)

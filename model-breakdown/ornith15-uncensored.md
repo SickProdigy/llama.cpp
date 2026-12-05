@@ -1,0 +1,21 @@
+# Ornith 1.5 9B Uncensored
+
+Community derivative of ornith-ai/Ornith-1.5-9B. Its results belong to the uncensored Q5 build.
+
+**Current use.** One prescribed contribution succeeded. Keep as a comparison when evaluating routing and answer grounding.
+
+## GGUF artifacts
+
+| File | Bytes | GiB | Architecture | Declared context | Tensors |
+| --- | ---: | ---: | --- | ---: | ---: |
+| `Ornith-1.5-9B-uncensored.Q5_K_M.gguf` | 6,467,970,208 | 6.02 | `qwen35` | 262,144 | 427 |
+
+- `Ornith-1.5-9B-uncensored.Q5_K_M.gguf` · [GGUF revision 6fd9d4f9](https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF/blob/6fd9d4f96fc8efe5032032a2635898f744903d01/Ornith-1.5-9B-uncensored.Q5_K_M.gguf) · SHA-256 `7f06a0e1da5103610153d1533ea9d75ab5e688acc44aa49391377188dbf2e203`
+
+## Evaluation evidence
+
+- Q5 scored 1/2 grounded reads and 1/1 strict prescribed contribution in 92.8s, with 7,368 MiB observed. [Public-model read and write comparison](../evaluations/2026-11-19-public-models/matrix.md).
+
+Related models include [Ornith 1.5 9B](ornith15-9b.md) and [FlashModel Qwen3.5-9B](flashmodel-9b.md).
+
+[All models and comparison criteria](README.md)

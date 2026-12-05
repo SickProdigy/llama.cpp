@@ -1,0 +1,23 @@
+# Ministral 3 8B Instruct 2512
+
+Mistral AI instruction checkpoint, distinct from the 8B Reasoning model.
+
+**Current use.** Retain its verified issue-to-PR success. Its repeated follow-up and publication failures keep it behind the Qwen references.
+
+## GGUF artifacts
+
+| File | Bytes | GiB | Architecture | Declared context | Tensors |
+| --- | ---: | ---: | --- | ---: | ---: |
+| `Ministral-3-8B-Instruct-2512-Q5_K_M.gguf` | 6,059,268,512 | 5.64 | `mistral3` | 262,144 | 309 |
+
+- `Ministral-3-8B-Instruct-2512-Q5_K_M.gguf` · [GGUF revision 0102285a](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF/blob/0102285ad796bd99af90f58de616092e5630e970/Ministral-3-8B-Instruct-2512-Q5_K_M.gguf) · SHA-256 `7a5454127ec772e2389f0e71a77fedb88b83d4366d8a69facd0cfd0898f04d35`
+
+## Evaluation evidence
+
+- At 98,304 the backend offloaded 35/35 layers and used 9,904 MiB at readiness. The completed inventory repair passed four independent checks. A separate storage interruption had no model score. [Fit and inventory result](../evaluations/2026-12-03-hermes-models/ministral-inventory.md).
+- It delivered a tested queue-planner fix and linked upstream PR in 6m 52s. [Verified workspace publication](../evaluations/2026-12-03-hermes-models/workspace-publisher.md).
+- It scored 0/2 strict and functional on the later 64K trial. One change stayed on its fork and one report linked a PR creation form although no PR existed. [Matched 64K repeatability matrix](../evaluations/2026-12-03-hermes-models/repeatability-64k.md).
+
+Related models include [Ministral 3 8B Reasoning 2512](ministral8-reasoning.md) and [Qwen3.5-9B](qwen35-9b.md).
+
+[All models and comparison criteria](README.md)

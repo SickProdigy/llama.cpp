@@ -17,6 +17,7 @@ MindForge 27B IQ3_S is the leading supervised multi-file coding candidate on the
 | `models/` | Ignored local GGUF model files |
 | `templates/` | Optional model-specific chat/tool templates |
 | [hermes-profile/](hermes-profile/README.md) | Optional Hermes guidance, plugins and compatibility changes |
+| [Model breakdown](model-breakdown/README.md) | One page per model with GGUF details, measured results, comparisons and selection rationale |
 | [MODEL-OPTIONS.md](MODEL-OPTIONS.md) | Model candidates and hardware/context considerations |
 | [evaluations/](evaluations/) | Dated experiments, methods and evidence |
 | [Model evaluation history](docs/model-evaluation-history.md) | The detailed comparison tables and former front-page chronology |

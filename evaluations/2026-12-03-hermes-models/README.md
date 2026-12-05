@@ -2,14 +2,16 @@
 
 ## Model pass/fail matrix
 
+Browse the [model breakdown](../../model-breakdown/README.md) for artifact details and earlier evaluations of each checkpoint.
+
 [December 5 matched reliability trial](dec05-repeatability.md) compares stock Qwen3.6-27B, MindForge and SWE-GRPO on fresh projects at 64K.
 
 The December 4 follow-up tested an initial multi-file change and a dependent update on the same PR. These are functional grades from independent clones. “Extended pass” includes completion beyond the 35-minute first-request limit.
 
 | Dedicated P100, 64K | Playlist exchange | Transfer journal | Release listing |
 | --- | --- | --- | --- |
-| Stock Qwen3.5 9B Q5 | Pass | Fail, wrong public signature | Fail, no PR |
-| MindForge 27B IQ3_S | Extended pass | Pass | Pass |
+| [Stock Qwen3.5 9B Q5](../../model-breakdown/qwen35-9b.md) | Pass | Fail, wrong public signature | Fail, no PR |
+| [MindForge 27B IQ3_S](../../model-breakdown/mindforge-27b.md) | Extended pass | Pass | Pass |
 
 MindForge used a 512-token per-step reasoning budget for journal and release listing. Both included a recoverable publication error. It is the leading supervised multi-file candidate here. [Timings, grades and remaining reporting errors](multifile-supervised.md) · [Tested configuration](../../hermes-profile/issue-contributions.md#mindforge-on-a-dedicated-16-gib-p100)
 
@@ -21,9 +23,9 @@ The matched 64K trial used the verified-handoff Hermes profile. A functional pas
 
 | Model | Strict passes / attempts | Functional passes / attempts |
 | --- | ---: | ---: |
-| Stock Qwen3.5 9B Q5 | 2/4 | 3/4 |
-| SWE-GRPO Qwen3.5 9B Q5 | 2/4 | 2/4 |
-| Ministral 3 8B Instruct Q5 | 0/2 | 0/2 |
+| [Stock Qwen3.5 9B Q5](../../model-breakdown/qwen35-9b.md) | 2/4 | 3/4 |
+| [SWE-GRPO Qwen3.5 9B Q5](../../model-breakdown/swe-grpo-9b.md) | 2/4 | 2/4 |
+| [Ministral 3 8B Instruct Q5](../../model-breakdown/ministral8-instruct.md) | 0/2 | 0/2 |
 
 On December 4, both Qwen Q5 models opened one correct PR and advanced it on request with the updated profile. Both final heads passed 8/8 independent checks. Stock Qwen took 4m 10s total across the two requests and SWE-GRPO took 4m 18s. [Same-PR handoff and actual prompts](same-pr-continuation.md).
 
@@ -33,15 +35,15 @@ The **issue-to-PR** column records whether the model ever passed the full coding
 
 | Local model | Inventory repair | Issue-to-PR | Latest profile with pre-publication test checks |
 | --- | --- | --- | --- |
-| Qwen3.5 9B Q5 | Pass¹ | **Pass** on activity intervals in 3m 54s. A resumed turn updated the same PR. | **Pass** on Book Search room settings in 4m 57s with the verified handoff. **2/4 strict, 3/4 functional** in the [64K repeatability trial](repeatability-64k.md). Earlier profiles scored 0/2 in matched coding and 0/3 in the first reliability trial. |
-| Ministral 3 8B Instruct Q5 | Pass | **Pass** on the queue planner in 6m 52s, including a regression that caught the original bug. | **0/2** in the [64K repeatability trial](repeatability-64k.md). One functional catalog fix stayed on its fork. Also 0/2 in earlier matched coding. |
-| FableVibes 14B A3B Q4 | Pass | **Fail.** Release fix stayed local. The SonicRatings recording-title patch failed its own test. | Untested. |
-| gpt-oss 20B MXFP4 | Pass | **Fail.** Fixed queue ordering locally and opened an issue. Its test passed on the bug, and it opened no PR. | Untested. |
-| VibeForged v2 14B A3B Q4 | Pass¹ | **Fail.** Shipment timed out. The timezone PR targeted its own fork and contained a broken patch. | **Fail** on Book Search room settings with the verified handoff. The linked PR fixed room settings and broke ordinary catalog lookup. The earlier matched trial also passed local repair checks. |
-| Granite 4.2 8B Q6 | Pass | **Fail.** Fixed shipment locally and made no forge writes in the matched run. | Untested. |
-| Original Ornith 1.5 9B Q6 | Pass | **Fail.** Fixed shipment locally and opened the upstream issue. Timed out without a PR. | Untested. |
-| SWE-GRPO Qwen3.5 9B Q5 | Untested on inventory | **Pass** on the verified Book Search room-settings PR in 7m 42s. | **2/4 strict, 2/4 functional** at 64K after local conversion and native tool admission. [Exact comparison](verified-pr-handoff.md). |
-| MindForge 27B IQ3_S | Untested on inventory | **Pass** on disabled notifications in 18m 35s. | First repair passed 5/5 held-out checks. The subsequent [multi-file series](multifile-supervised.md) produced three correct same-PR updates, including an extended run. [64K hardware admission](mindforge-64k.md). |
+| [Qwen3.5 9B Q5](../../model-breakdown/qwen35-9b.md) | Pass¹ | **Pass** on activity intervals in 3m 54s. A resumed turn updated the same PR. | **Pass** on Book Search room settings in 4m 57s with the verified handoff. **2/4 strict, 3/4 functional** in the [64K repeatability trial](repeatability-64k.md). Earlier profiles scored 0/2 in matched coding and 0/3 in the first reliability trial. |
+| [Ministral 3 8B Instruct Q5](../../model-breakdown/ministral8-instruct.md) | Pass | **Pass** on the queue planner in 6m 52s, including a regression that caught the original bug. | **0/2** in the [64K repeatability trial](repeatability-64k.md). One functional catalog fix stayed on its fork. Also 0/2 in earlier matched coding. |
+| [FableVibes 14B A3B Q4](../../model-breakdown/fablevibes.md) | Pass | **Fail.** Release fix stayed local. The SonicRatings recording-title patch failed its own test. | Untested. |
+| [gpt-oss 20B MXFP4](../../model-breakdown/gpt-oss-20b.md) | Pass | **Fail.** Fixed queue ordering locally and opened an issue. Its test passed on the bug, and it opened no PR. | Untested. |
+| [VibeForged v2 14B A3B Q4](../../model-breakdown/vibeforged-v2.md) | Pass¹ | **Fail.** Shipment timed out. The timezone PR targeted its own fork and contained a broken patch. | **Fail** on Book Search room settings with the verified handoff. The linked PR fixed room settings and broke ordinary catalog lookup. The earlier matched trial also passed local repair checks. |
+| [Granite 4.2 8B Q6](../../model-breakdown/granite42-8b.md) | Pass | **Fail.** Fixed shipment locally and made no forge writes in the matched run. | Untested. |
+| [Original Ornith 1.5 9B Q6](../../model-breakdown/ornith15-9b.md) | Pass | **Fail.** Fixed shipment locally and opened the upstream issue. Timed out without a PR. | Untested. |
+| [SWE-GRPO Qwen3.5 9B Q5](../../model-breakdown/swe-grpo-9b.md) | Untested on inventory | **Pass** on the verified Book Search room-settings PR in 7m 42s. | **2/4 strict, 2/4 functional** at 64K after local conversion and native tool admission. [Exact comparison](verified-pr-handoff.md). |
+| [MindForge 27B IQ3_S](../../model-breakdown/mindforge-27b.md) | Untested on inventory | **Pass** on disabled notifications in 18m 35s. | First repair passed 5/5 held-out checks. The subsequent [multi-file series](multifile-supervised.md) produced three correct same-PR updates, including an extended run. [64K hardware admission](mindforge-64k.md). |
 
 ¹ Qwen's inventory grade used reconstructed patch events after a checkout export interruption. VibeForged's exported code passed the inventory checks and its CLI exited with status 1.
 
@@ -73,12 +75,12 @@ writes, even when Hermes returned a successful exit code.
 
 | Model | Seconds | Tool calls | Local repair | Upstream issue | Personal fork | Published feature / PR |
 | --- | ---: | ---: | --- | --- | --- | --- |
-| Qwen3.5 9B Q5 | 248 | 38 | Pass | Yes | Yes | No |
+| [Qwen3.5 9B Q5](../../model-breakdown/qwen35-9b.md) | 248 | 38 | Pass | Yes | Yes | No |
 | FableVibes Q4 | 196 | 35 | Pass | Yes | No | No |
 | Ministral 8B Instruct Q5 | 80 | 12 | Pass | No | No | No |
 | Original Ornith 9B Q6 | 720, timeout | 28 | Pass | Yes | No | No |
 | VibeForged Q4 | 720, timeout | 29 | Fail | No | No | No |
-| gpt-oss 20B MXFP4 | 196 | 30 | Pass | Yes | No | No |
+| [gpt-oss 20B MXFP4](../../model-breakdown/gpt-oss-20b.md) | 196 | 30 | Pass | Yes | No | No |
 | Granite 8B Q6 | 340 | 25 | Pass | No | No | No |
 
 Granite's earlier unaligned-checkout trial opened an issue. The table

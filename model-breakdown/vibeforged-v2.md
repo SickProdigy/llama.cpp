@@ -1,0 +1,26 @@
+# Qwen3.6 14B A3B VibeForged v2
+
+tvall43 community model. Q4_K_M is the deployment example and Q6_K is the retained precision comparison.
+
+**Current use.** Keep Q4 for its useful routing and prescribed edits. A linked PR can still contain a broken patch, which limits unattended coding use.
+
+## GGUF artifacts
+
+| File | Bytes | GiB | Architecture | Declared context | Tensors |
+| --- | ---: | ---: | --- | ---: | ---: |
+| `Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M.gguf` | 8,465,553,472 | 7.88 | `qwen35moe` | 262,144 | 733 |
+| `Qwen3.6-14B-A3B-VibeForged-v2-Q6_K.gguf` | 11,325,370,432 | 10.55 | `qwen35moe` | 262,144 | 733 |
+
+- `Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M.gguf` · [GGUF revision 4f08fded](https://huggingface.co/tvall43/Qwen3.6-14B-A3B-VibeForged-v2-GGUF/blob/4f08fded2aee1e27fb0335104307ade516508d37/Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M.gguf) · SHA-256 `273777783847f3a9eba912abc35407d651a575064a478ed9fbd7ad90b962b6b6`
+- `Qwen3.6-14B-A3B-VibeForged-v2-Q6_K.gguf` · [GGUF revision 4f08fded](https://huggingface.co/tvall43/Qwen3.6-14B-A3B-VibeForged-v2-GGUF/blob/4f08fded2aee1e27fb0335104307ade516508d37/Qwen3.6-14B-A3B-VibeForged-v2-Q6_K.gguf) · SHA-256 `56695b1ce0fa47b7d2d94bbb57bd71e5c24decfcd4af76b6a9c3073ee464fe9c`
+
+## Evaluation evidence
+
+- Q4 created the specified issue, branch, commit and PR in 3/3 runs. Two runs also satisfied every read-back and final URL requirement. [Matched issue, branch, edit and PR tests](../evaluations/2026-11-18-required-tools/investigation.md).
+- The Book Search PR fixed room settings and broke ordinary catalog lookup. This is why its issue-to-PR pass on prescribed edits does not settle the coding choice. [Book Search PR verification](../evaluations/2026-12-03-hermes-models/verified-pr-handoff.md).
+- Q4 and Q6 both loaded at 98,304 with 41/41 layers offloaded. The Beets coding trials found lifecycle and publication failures at both precisions. [Matched quants, measured fit and Beets coding results](../evaluations/2026-11-24-gpu-quant/matrix.md).
+- Q4 selected Gitea on both short ticket-read probes. [Explicit and inferred Gitea routing](../evaluations/2026-12-03-hermes-models/bolt-gitea-routing.md).
+
+Related models include [Qwen3.6 14B A3B FableVibes](fablevibes.md) and [Qwen3.5-9B](qwen35-9b.md).
+
+[All models and comparison criteria](README.md)

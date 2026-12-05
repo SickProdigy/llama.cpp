@@ -1,0 +1,23 @@
+# Empero Qwen3.8 9B Distill
+
+empero-ai’s Qwen3.8-labeled community distill.
+
+**Current use.** Keep Q5. Higher precision added disk use without improving the measured primary workflow.
+
+## GGUF artifacts
+
+| File | Bytes | GiB | Architecture | Declared context | Tensors |
+| --- | ---: | ---: | --- | ---: | ---: |
+| `Qwen3.8-9B-Q5_K_M.gguf` | 6,642,543,936 | 6.19 | `qwen35` | 262,144 | 442 |
+
+- `Qwen3.8-9B-Q5_K_M.gguf` · [GGUF revision 760121cd](https://huggingface.co/empero-ai/Qwen3.8-9B-Distill-GGUF/blob/760121cd70bb4c36b2b5ec58eb765e0df5987efe/Qwen3.8-9B-Q5_K_M.gguf) · SHA-256 `c6667345d4e45d8cddca3c8e997a483a4f9ae04ee9402273c24e959dee7173dc`
+
+## Evaluation evidence
+
+- Q5 and Q8 each scored 1/2 grounded reads and 1/1 contributions with all read-backs and URLs. Contribution times were 84.4s and 96.5s. [Matched read, write and hardware matrix](../evaluations/2026-11-19-newer-models/matrix.md).
+- Later PRs passed model-authored tests but failed an independent check of the numeric-zero contract. [Published code and numeric-zero checks](../evaluations/2026-11-21-goal-investigation/development-notes.md).
+- The redundant Q8 artifact was retired. [GGUF retirement decisions](../evaluations/2026-11-27-model-cleanup/README.md).
+
+Related models include [Gemma 4 E4B Instruct](gemma4-e4b.md) and [Ministral 3 8B Reasoning 2512](ministral8-reasoning.md).
+
+[All models and comparison criteria](README.md)

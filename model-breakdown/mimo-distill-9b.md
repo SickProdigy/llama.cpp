@@ -1,0 +1,23 @@
+# MiMo V2.6 Distill Qwen 9B
+
+XiaomiMiMo distill on a Qwen3.5-9B base. The retained artifact is Q6_K. [Publisher checkpoint](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B).
+
+**Current use.** Useful for comparing reasoning budgets and samplers. Local behavior improvements have not reliably reached a verified PR.
+
+## GGUF artifacts
+
+| File | Bytes | GiB | Architecture | Declared context | Tensors |
+| --- | ---: | ---: | --- | ---: | ---: |
+| `MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf` | 7,793,710,624 | 7.26 | `qwen35` | 262,144 | 427 |
+
+- `MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf` · [GGUF revision 4371da10](https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF/blob/4371da10c84fb26da3592d4cf312d24aa82b7b65/MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf) · SHA-256 `ef96d05a2ddf2cbb450d1af1ac3860ec769d3575bafa70692ee5609bda3fad7d`
+
+## Evaluation evidence
+
+- On remote-trigger parsing, Q6 reached 26/29 behavior checks. No candidate finished the complete coding and forge workflow. A scope guard denied two valid searches. [Matched remote-trigger sampler comparison](../evaluations/2026-11-27-mimo-local-training/remote-trigger-sampler-comparison.md).
+- MiMo and Vibe each passed 4/28 pagination checks and published nothing. [Matched pagination coding results](../evaluations/2026-11-27-mimo-local-training/api-pagination-comparison.md).
+- The reasoning-budget follow-up compares settings and records where work stopped. [Bounded reasoning follow-up](../evaluations/2026-11-27-mimo-local-training/reasoning-budget-follow-up.md).
+
+Related models include [Qwen3.5-4B](qwen35-4b.md) and [Qwen3.6 14B A3B VibeForged v2](vibeforged-v2.md).
+
+[All models and comparison criteria](README.md)

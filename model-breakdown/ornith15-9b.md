@@ -1,0 +1,22 @@
+# Ornith 1.5 9B
+
+Original ornith-ai checkpoint. The uncensored Q5 has its own training lineage and page. [Publisher checkpoint](https://huggingface.co/ornith-ai/Ornith-1.5-9B).
+
+**Current use.** Q6 demonstrated a correct inventory repair. Its publication trial exposed confusion over which repository to modify.
+
+## GGUF artifacts
+
+| File | Bytes | GiB | Architecture | Declared context | Tensors |
+| --- | ---: | ---: | --- | ---: | ---: |
+| `Ornith-1.5-9B-Q6_K.gguf` | 7,558,901,696 | 7.04 | `qwen35` | 262,144 | 442 |
+
+- `Ornith-1.5-9B-Q6_K.gguf` · [GGUF revision abdd624b](https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF/blob/abdd624b12ebf020b767fff532ff44fe552b28c3/Ornith-1.5-9B-Q6_K.gguf) · SHA-256 `b6f76e74f86245b3caee014b797c10dca931c4dfdaabfb134eab655f81e4154a`
+
+## Evaluation evidence
+
+- At 98,304 the P100 offloaded 34/34 layers. The local repair passed four independent checks in 125s. [Original Ornith inventory repair and hardware](../evaluations/2026-12-03-hermes-models/ornith-inventory.md).
+- It opened the upstream issue but attempted writes against upstream and timed out without the requested PR. [Matched local repair and Gitea contribution](../evaluations/2026-12-03-hermes-models/scoped-contribution.md).
+
+Related models include [Ornith 1.5 9B Uncensored](ornith15-uncensored.md) and [Granite 4.2 8B](granite42-8b.md).
+
+[All models and comparison criteria](README.md)
