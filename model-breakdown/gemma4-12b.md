@@ -16,7 +16,7 @@ Local SHA-256 `e1602ddc224c159584eb4c7d6a6c8d682fc6afb2efb8f76c10bfd63ba71436a2`
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q6_K | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 |
+| Q6_K | Working PR, strict miss | Working PR, strict miss | Started | 0/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

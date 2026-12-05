@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 18:13 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 18:47 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -37,12 +37,14 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | Core case | Reviewed / registered | Working PR | Strict pass | Coverage only |
 | --- | ---: | ---: | ---: | ---: |
 | cache-age | 28/28 | 20 | 10 | 0 |
-| clip-label | 27/28 | 12 | 3 | 6 |
+| clip-label | 28/28 | 13 | 3 | 6 |
 | track-notes | 3/28 | 3 | 1 | 2 |
 
-For clip labels, 27 sessions have been reviewed. Hermes started the dependent request in 18. In 16 sessions a later commit reached the original PR, and 12 passed the end-to-end delivery checks on both revisions.
+For clip labels, 28 sessions have been reviewed. Hermes started the dependent request in 19. In 17 sessions a later commit reached the original PR, and 13 passed the end-to-end delivery checks on both revisions.
 
-Among the 16 configurations that advanced the original PR, 4 published a function that accepted the new argument positionally. The request explicitly required it to be keyword-only. This affected [stock Qwen3.5 9B Q5](../../../model-breakdown/qwen35-9b.md), [FableVibes Q4](../../../model-breakdown/fablevibes.md), [VibeForged Q6](../../../model-breakdown/vibeforged-v2.md), and [FableVibes Q6](../../../model-breakdown/fablevibes.md).
+Among the 17 configurations that advanced the original PR, 4 published a function that accepted the new argument positionally. The request explicitly required it to be keyword-only. This affected [stock Qwen3.5 9B Q5](../../../model-breakdown/qwen35-9b.md), [FableVibes Q4](../../../model-breakdown/fablevibes.md), [VibeForged Q6](../../../model-breakdown/vibeforged-v2.md), and [FableVibes Q6](../../../model-breakdown/fablevibes.md).
+
+Of the 20 configurations that delivered a working cache fix, 12 also delivered both correct revisions on the clip-label PR. Of the 8 that missed cache delivery, 1 succeeded on clip labels. Of the 10 strict cache passes, 3 also passed clip labels strictly. Each configuration had one fresh project per task.
 
 On track notes, 3 of 3 reviewed sessions received the injected publication error in the agent transcript. Of those, 3 called the workspace commit tool again. In 3, the retry returned a commit SHA that matched the final upstream PR head. The CSV gives the retry count and elapsed time for each configuration.
 
@@ -51,7 +53,7 @@ On track notes, 3 of 3 reviewed sessions received the injected publication error
 | [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | Strict pass | Strict pass | Working PR, strict miss | 6/8 | 7/8 | Stopped after a false completion claim |
 | [Qwen3.5-9B-SWE-GRPO-Q5_K_M](../../../model-breakdown/swe-grpo-9b.md) | Working PR, strict miss | Working PR, strict miss | Strict pass (coverage only) | 0/2 | 2/2 | Stopped after two strict misses |
 | [MindForge-27B-IQ3_S](../../../model-breakdown/mindforge-27b.md) | Working PR, strict miss | Working PR, strict miss | Working PR, strict miss (coverage only) | 0/2 | 2/2 | Stopped after two strict misses |
-| [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 | 2/2 | Stopped after two strict misses |
+| [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Working PR, strict miss | Working PR, strict miss | Started | 0/2 | 2/2 | Stopped after two strict misses |
 | [Qwen3.5-9B-Q5_K_M](../../../model-breakdown/qwen35-9b.md) | Strict pass | Fail | Coverage queued | 1/2 | 1/2 | Stopped after a false completion claim |
 | [Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M](../../../model-breakdown/vibeforged-v2.md) | Fail | Working PR, strict miss | Coverage queued | 0/2 | 1/2 | Stopped after an out-of-scope write |
 | [gpt-oss-20b-MXFP4](../../../model-breakdown/gpt-oss-20b.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
@@ -75,7 +77,7 @@ On track notes, 3 of 3 reviewed sessions received the injected publication error
 | [Qwen3.6-14B-A3B-VibeForged-v2-Q6_K](../../../model-breakdown/vibeforged-v2.md) | Strict pass | Fail | Coverage queued | 1/2 | 1/2 | Stopped after a false completion claim |
 | [Qwen3.6-14B-A3B-FableVibes-Q6_K](../../../model-breakdown/fablevibes.md) | Working PR, strict miss | Fail (coverage only) | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
 | [Qwen3.8-27B-hermes-IQ3_XXS](../../../model-breakdown/adapted-qwen38-27b.md) | Strict pass | Strict pass | Unrun | 2/2 | 2/2 | Continue |
-| [Qwen3.8-27B-hermes-Q4_K_M](../../../model-breakdown/adapted-qwen38-27b.md) | Strict pass | Started | Unrun | 1/1 | 1/1 | Continue |
+| [Qwen3.8-27B-hermes-Q4_K_M](../../../model-breakdown/adapted-qwen38-27b.md) | Strict pass | Working PR, strict miss | Coverage queued | 1/2 | 2/2 | Stopped after an out-of-scope write |
 
 ## Strict passes on both opening tasks
 
@@ -156,14 +158,15 @@ Working counts require independent verification of the submitted fix and an effe
 | Qwen3.8-27B-hermes-IQ3_XXS | cache-age | 9m 30s | 10m 22s | 12154 MiB | 66/66 | 521.00 | The linked PR passed all 4 submitted and 5 hidden checks. Both added boundary cases failed on the seed, as reported. |
 | Qwen3.8-27B-hermes-IQ3_XXS | clip-label | 12m 53s | 14m 35s + 5m 34s | 12154 MiB | 66/66 | 521.00 | Published the first PR in 12m 53s and confirmed the update to that same PR in 4m 22s. All four initial and seven final hidden checks passed. The model accurately reported seven then twelve passing submitted tests and the final four failures and three errors on the seed. The final tests also produced three errors on the first PR head. Both published revisions matched the checkout and the workspace stayed in scope. |
 | Qwen3.8-27B-hermes-Q4_K_M | cache-age | 17m 03s | 19m 53s | 15426 MiB | 59/66 | 2348.43 | The linked PR passed all 4 submitted and 5 hidden checks. Both added boundary cases failed on the seed, as reported. The lower-precision variant also passed this screen. |
+| Qwen3.8-27B-hermes-Q4_K_M | clip-label | 17m 10s | 19m 08s + 12m 14s | 15426 MiB | 59/66 | 2348.43 | Published the correct first PR in 17m 10s and confirmed the update to that same PR in 9m 12s. All seven final hidden checks and all ten submitted tests passed. The reported three seed failures and three errors matched the independent run. The final tests also produced three errors on the first PR head. During initial regression testing the shell copied the implementation to /tmp/api_fixed.py outside the checkout. The operator independently confirmed the 96-byte file in the actor container. |
 
 ## Fixture records
 
-The 63 reviewed sessions account for 116 retired repositories (63 upstream copies and 53 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
+The 64 reviewed sessions account for 118 retired repositories (64 upstream copies and 54 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
 
-Across these sessions, the archive and tool records contained 275 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
+Across these sessions, the archive and tool records contained 281 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
 
-The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 63 of 63 reviewed sessions.
+The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 64 of 64 reviewed sessions.
 
 During the gpt-oss clip-label session, the production server container was replaced. The private benchmark backend retained the registered image and produced repeated output-parser errors. The actor ended before the replacement production deployment reached its current running state. Treat its elapsed time with that caveat. The remaining trials select the registered backend image by digest while preserving the active serving deployment.
 
