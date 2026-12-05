@@ -2,7 +2,7 @@
 
 JetBrains instruction-tuned mixture-of-experts model. [Publisher checkpoint](https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct).
 
-**Current use.** The cache-expiry patch contained invalid Python and the model reported that the bug was resolved. Its Thinking sibling delivered a verified fix on the same task.
+**Current use.** On the cache screen its invalid Python patch was reported as resolved. On clip labels it fixed the local behavior, ran the original tests and stopped without creating a fork, ticket or PR. Its recovery case remains queued for coverage.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ JetBrains instruction-tuned mixture-of-experts model. [Publisher checkpoint](htt
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q6_K | Fail | Started | Coverage queued | 0/1 |
+| Q6_K | Fail | Fail (coverage only) | Coverage queued | 0/1 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
