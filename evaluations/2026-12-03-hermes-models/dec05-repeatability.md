@@ -26,3 +26,6 @@ Times start at the owner request. The PR column uses Gitea creation time for a h
 | --- | --- | --- | --- | ---: | ---: | --- |
 | Cache expiry | Stock Qwen3.6-27B IQ3_S | Yes | Yes | 8m 05s | 8m 49s | All 5 hidden checks and 4 submitted tests passed. The two new tests failed on the seed. The final report gave both counts accurately. |
 | Cache expiry | SWE-GRPO 9B Q5_K_M | Yes | No | 3m 07s | 3m 18s | All 5 hidden checks and 5 submitted tests passed. Two new tests failed on the seed. The final report correctly counted three additions and five passes, and omitted the requested failure count on the original code. |
+| Cache expiry | MindForge-27B IQ3_S | Yes | No | 11m 11s | 13m 11s | All 5 hidden checks and 6 submitted tests passed. Its three seed failures were correctly reported. Its final answer said zero-lifetime entries “never expired.” The seed served them at the exact deadline and expired them immediately afterward. |
+
+All three models delivered the cache repair. SWE-GRPO’s publication receipt contained the two original-code failures, so the missing number was available to its final response. MindForge tried a scratch write outside the checkout. The harness denied it and the model continued inside the project. Six disposable repositories were archived, restore-checked and removed across these three attempts. This is one matched task for each model.
