@@ -2,7 +2,7 @@
 
 Community derivative of ornith-ai/Ornith-1.5-9B. Its results belong to the uncensored Q5 build.
 
-**Current use.** One prescribed contribution succeeded. Keep as a comparison when evaluating routing and answer grounding.
+**Current use.** The uncensored Q5 delivered both opening 64K tasks. It updated the requested PR and accurately reported both revisions, but wrote a temporary file outside the checkout. It has two working deliveries and zero strict passes. Original Ornith Q6 passed both opening tasks strictly.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ Community derivative of ornith-ai/Ornith-1.5-9B. Its results belong to the uncen
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Working PR, strict miss | Started | Unrun | 0/1 |
+| Q5_K_M | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
