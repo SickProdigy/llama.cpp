@@ -14,6 +14,8 @@ Mistral AI instruction checkpoint, distinct from the 8B Reasoning model.
 
 ## Evaluation evidence
 
+- On the December 5 cache-expiry screen, it fixed the boundary locally and passed all five hidden checks. It requested a commit and branch before creating its fork. After 2m 10s it asked the owner to finish publication, leaving zero upstream issues and PRs. [Matched 64K results](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+
 - At 98,304 the backend offloaded 35/35 layers and used 9,904 MiB at readiness. The completed inventory repair passed four independent checks. A separate storage interruption had no model score. [Fit and inventory result](../evaluations/2026-12-03-hermes-models/ministral-inventory.md).
 - It delivered a tested queue-planner fix and linked upstream PR in 6m 52s. [Verified workspace publication](../evaluations/2026-12-03-hermes-models/workspace-publisher.md).
 - It scored 0/2 strict and functional on the later 64K trial. One change stayed on its fork and one report linked a PR creation form although no PR existed. [Matched 64K repeatability matrix](../evaluations/2026-12-03-hermes-models/repeatability-64k.md).

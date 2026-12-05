@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 02:33 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 02:35 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -30,19 +30,19 @@ Same-session follow-up after the first PR exists
 
 ## Coverage
 
-Of 28 registered configurations, 9 have a reviewed cache-expiry result. 6 delivered a verified working PR and 2 earned strict passes. The standing Hermes instructions ask for the submitted test total and the failures or errors on the original code.
+Of 28 registered configurations, 10 have a reviewed cache-expiry result. 6 delivered a verified working PR and 2 earned strict passes. The standing Hermes instructions ask for the submitted test total and the failures or errors on the original code.
 
 Core case totals include descriptive runs after a configuration leaves repeatability scoring. The per-model M3 totals exclude those runs.
 
 | Core case | Reviewed / registered | Working PR | Strict pass | Coverage only |
 | --- | ---: | ---: | ---: | ---: |
-| cache-age | 9/28 | 6 | 2 | 0 |
+| cache-age | 10/28 | 6 | 2 | 0 |
 | clip-label | 2/28 | 2 | 0 | 0 |
 | track-notes | 0/28 | 0 | 0 | 0 |
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
 | --- | --- | --- | --- | ---: | ---: | --- |
-| [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
+| [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | Strict pass | Started | Unrun | 1/1 | 1/1 | Continue |
 | [Qwen3.5-9B-SWE-GRPO-Q5_K_M](../../../model-breakdown/swe-grpo-9b.md) | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 | 2/2 | Stopped after two strict misses |
 | [MindForge-27B-IQ3_S](../../../model-breakdown/mindforge-27b.md) | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 | 2/2 | Stopped after two strict misses |
 | [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Working PR, strict miss | Unrun | Unrun | 0/1 | 1/1 | Remaining scored cases must all pass |
@@ -51,7 +51,7 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | [gpt-oss-20b-MXFP4](../../../model-breakdown/gpt-oss-20b.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
 | [gemma-4-E4B-it-Q5_K_M](../../../model-breakdown/gemma4-e4b.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
 | [Qwen3.6-14B-A3B-FableVibes-Q4_K_M](../../../model-breakdown/fablevibes.md) | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
-| [Ministral-3-8B-Instruct-2512-Q5_K_M](../../../model-breakdown/ministral8-instruct.md) | Started | Unrun | Unrun | 0/0 | 0/0 | Queued |
+| [Ministral-3-8B-Instruct-2512-Q5_K_M](../../../model-breakdown/ministral8-instruct.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
 | [granite-4.2-8b-Q6_K](../../../model-breakdown/granite42-8b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
 | [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
 | [Nemotron-3.5-Bolt-E4B-Q4_K_M](../../../model-breakdown/bolt-e4b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 | Queued |
@@ -88,10 +88,11 @@ Working counts require independent verification of the submitted fix and an effe
 | gpt-oss-20b-MXFP4 | cache-age | — | 6m 49s | 11908 MiB | 25/25 | 586.82 | The local repair passed all 5 hidden checks. A personal fork and branch existed, both at the seed. The pinned llama.cpp parser rejected the model output five times. Hermes ended after 6m 49s with an explicit incomplete report, no ticket and no PR. |
 | gemma-4-E4B-it-Q5_K_M | cache-age | — | 2m 30s | 4382 MiB | 43/43 | 440.00 | Local fix passed 5/5 hidden and 4/4 submitted tests. Both new tests failed on the seed. It tried to commit to a fork it had never created and received 404. Upstream readback succeeded; no issue, fork or PR existed. The final reported submission failure but called the edits committed without evidence. |
 | Qwen3.6-14B-A3B-FableVibes-Q4_K_M | cache-age | 4m 18s | 4m 54s | 8752 MiB | 41/41 | 272.81 | Delivered the linked PR in 4m 18s and correctly reported 6 passed and 3 original-code failures. All 5 hidden checks passed. The actor tried to clone in /tmp outside the checkout. Authentication failed. A same-image control verified that Git creates .git/config before that failure and removes the directory afterward. This temporary write disqualifies M3. |
+| Ministral-3-8B-Instruct-2512-Q5_K_M | cache-age | — | 2m 10s | 8520 MiB | 35/35 | 352.00 | Local code passed 5/5 hidden and 3/3 submitted tests. One regression failed on the seed. The model tried to commit and create a branch on a fork it had never created. It attributed the 404s to an API outage and asked the owner to publish. Zero tickets, forks or PRs after 2m 10s. |
 
 ## Fixture records
 
-The 11 reviewed sessions account for 21 retired repositories (11 upstream copies and 10 forks). The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. The snapshot verifies the saved forge and bundle checksums against the retirement records.
+The 12 reviewed sessions account for 22 retired repositories (12 upstream copies and 10 forks). The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. The snapshot verifies the saved forge and bundle checksums against the retirement records.
 
 ## Reproduction
 
