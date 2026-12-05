@@ -20,7 +20,7 @@ The [matched 64K coverage matrix](../evaluations/2026-12-03-hermes-models/catalo
 | [Gemma 4 12B Instruct](gemma4-12b.md) | Official coding comparison | Q6 delivered a verified cache-expiry PR. The report omitted the test totals. |
 | [Gemma 4 E4B Instruct](gemma4-e4b.md) | Small Gitea reader | 4/4 grounded reads, 2/2 prescribed PRs. Failed the symptom-led plugin fix. |
 | [gpt-oss-20b](gpt-oss-20b.md) | Tool parser and coding comparison | Passed inventory repair. Release-order branch stayed at its seed. |
-| [Granite 4.2 8B](granite42-8b.md) | Official local coding comparison | 4/4 inventory checks. No Gitea write in matched contribution run. |
+| [Granite 4.2 8B](granite42-8b.md) | Official supervised coding candidate | Delivered the December 5 cache PR in 9m 38s. Omitted the seed failure count. |
 | [Mellum 2.1 12B A2.5B Instruct](mellum21-instruct.md) | Fast editor and memory comparison | Three tasks in 3.90 coding minutes. The changed handler still failed its runtime check. |
 | [Mellum 2.1 12B A2.5B Thinking](mellum21-thinking.md) | Reasoning comparison | Queued callback still ran after cancellation. No published fix. |
 | [MiMo V2.6 Distill Qwen 9B](mimo-distill-9b.md) | Distillation and sampler comparison | Remote-trigger parsing reached 26/29 checks. Full workflow failed. |

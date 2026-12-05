@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "forge": "configured-gitea",
   "owner": "sickprodigy",
   "repo": "llama.cpp",
@@ -19,7 +19,8 @@
     {
       "issue": 3,
       "candidate": "Granite 4.2 8B Q6",
-      "status": "download verified; runtime pending"
+      "status": "64K cache screen: verified working PR, strict reporting miss; same-PR and recovery pending",
+      "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     },
     {
       "issue": 4,
