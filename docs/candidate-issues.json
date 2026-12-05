@@ -9,7 +9,7 @@
     {
       "issue": 1,
       "candidate": "Original Ornith 1.5 9B Q6",
-      "status": "Strict pass on the common cache screen in 3m 59s to PR.",
+      "status": "Two strict 64K passes. It delivered the clip-label fix in 4m 35s and confirmed a correct same-PR update in 1m 17s. Publication recovery is pending.",
       "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     },
     {
