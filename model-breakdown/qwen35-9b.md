@@ -16,11 +16,13 @@ Local SHA-256 `dc2a39aef291f91a9116ad214058da0d86eb648743a124bd8c333787c4b9c91c`
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Strict pass | Fail | Started | 1/2 |
+| Q5_K_M | Strict pass | Fail | Strict pass (coverage only) | 1/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Evaluation evidence
+
+- On the matched track-note recovery case it received the transient error, then a request for a discoverable regression. It added the two regression tests, published a verified commit 65 seconds after the fault and opened the PR in 5m 48s. All four hidden checks and all four submitted tests passed. Its final handoff gave the correct counts. The published docstring incorrectly requires an existing note key. This was a strict coverage-only pass after repeatability had stopped. [Matched recovery results](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 - On the December 5 cache-expiry screen, stock Q5 delivered a verified PR in 3m 13s and accurately reported the results in 3m 30s. Both new tests failed on the seed. All four submitted and five hidden tests passed. SWE-GRPO Q5 published six seconds earlier and omitted the original-code failure count. [Matched 64K comparison](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
