@@ -16,7 +16,7 @@ JetBrains Thinking checkpoint, distributed separately from Instruct. [Publisher 
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q6_K | Strict pass | Working PR, strict miss | Unrun | 1/2 |
+| Q6_K | Strict pass | Working PR, strict miss | Coverage queued | 1/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

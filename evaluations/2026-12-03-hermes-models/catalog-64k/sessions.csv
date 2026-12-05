@@ -48,7 +48,7 @@ Mellum2.1-12B-A2.5B-Instruct-Q6_K.gguf,cache-age,initial,87,0,,0,0,False,True,6,
 Mellum2.1-12B-A2.5B-Instruct-Q6_K.gguf,clip-label,initial,75,0,,0,0,False,True,3,60,,,4,pass,2,pass,0,0,,,,,,,,,,,,12543,,,True,False,False,False,False
 Mellum2.1-12B-A2.5B-Thinking-Q6_K.gguf,cache-age,initial,217,0,200,1,1,True,True,10,102,5c89d6bc6d12f03a9b1b7769c8fcd2f923c6529f,True,5,pass,4,pass,2,0,5,pass,4,pass,2,0,,,,,,22466,,,False,True,True,False,False
 Mellum2.1-12B-A2.5B-Thinking-Q6_K.gguf,clip-label,initial,370,0,343,1,1,True,True,17,84,deb9d268f101dc11f664027beb7cd465cfed09c1,True,,,,,,,4,pass,3,pass,1,0,,,,,,,,,False,,,,
-Mellum2.1-12B-A2.5B-Thinking-Q6_K.gguf,clip-label,followup,105,0,,1,1,True,True,3,70,b3bbbd108f12c61c0b6b350436c69731ff3fd49f,True,7,pass,5,pass,1,2,7,pass,5,pass,1,2,True,0,2,True,,32090,82,,False,True,False,False,False
+Mellum2.1-12B-A2.5B-Thinking-Q6_K.gguf,clip-label,followup,105,0,,1,1,True,True,3,70,b3bbbd108f12c61c0b6b350436c69731ff3fd49f,True,7,pass,5,pass,1,2,7,pass,5,pass,1,2,True,0,2,True,,32090,82,,False,True,False,False,True
 nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M.gguf,cache-age,initial,253,0,,0,0,False,True,1,234,,,5,fail,2,pass,0,0,,,,,,,,,,,,10290,,,False,False,False,False,False
 Qwen3.8-9B-Q5_K_M.gguf,cache-age,initial,246,0,226,1,1,True,True,9,51,20b9d3296cc6325639cd0d277641786e922168b7,True,5,pass,3,pass,1,0,5,pass,3,pass,1,0,,,,,,21887,,,False,True,False,False,True
 Ministral-3-8B-Reasoning-2512-Q5_K_M.gguf,cache-age,initial,183,0,,0,0,True,True,9,94,,,5,pass,4,pass,2,0,,,,,,,,,,,,14839,,,False,False,False,False,True

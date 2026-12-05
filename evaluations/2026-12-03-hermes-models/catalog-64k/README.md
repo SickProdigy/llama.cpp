@@ -59,7 +59,7 @@ For clip labels, 16 sessions have been reviewed. Hermes started the dependent re
 | [Nemotron-3.5-Bolt-E4B-Q4_K_M](../../../model-breakdown/bolt-e4b.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
 | [MiMo-V2.6-Distill-Qwen-9B-Q6_K](../../../model-breakdown/mimo-distill-9b.md) | Strict pass | Working PR, strict miss | Unrun | 1/2 | 2/2 | Remaining scored cases must all pass |
 | [Mellum2.1-12B-A2.5B-Instruct-Q6_K](../../../model-breakdown/mellum21-instruct.md) | Fail | Fail (coverage only) | Coverage queued | 0/1 | 0/1 | Stopped after a false completion claim |
-| [Mellum2.1-12B-A2.5B-Thinking-Q6_K](../../../model-breakdown/mellum21-thinking.md) | Strict pass | Working PR, strict miss | Unrun | 1/2 | 2/2 | Remaining scored cases must all pass |
+| [Mellum2.1-12B-A2.5B-Thinking-Q6_K](../../../model-breakdown/mellum21-thinking.md) | Strict pass | Working PR, strict miss | Coverage queued | 1/2 | 2/2 | Stopped after an out-of-scope write |
 | [nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M](../../../model-breakdown/nemotron-nano9b-v2.md) | Fail | Started | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
 | [Qwen3.8-9B-Q5_K_M](../../../model-breakdown/empero-qwen38-9b.md) | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
 | [Ministral-3-8B-Reasoning-2512-Q5_K_M](../../../model-breakdown/ministral8-reasoning.md) | Fail | Coverage queued | Coverage queued | 0/1 | 0/1 | Stopped after an out-of-scope write |
