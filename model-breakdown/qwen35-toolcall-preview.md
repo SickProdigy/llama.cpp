@@ -2,7 +2,7 @@
 
 am17an’s multi-turn tool-call preview, also labeled 9b-v5s1 in the GGUF filename.
 
-**Current use.** Q4 delivered the fastest strict cache-expiry PR in 2m 14s. On clip labels it fixed the bug locally but placed its regression tests outside the publisher’s accepted test directory. No upstream PR appeared in 8m 28s. A verified profile-wide Git setting change stops its repeatability run at 1/2 strict. Recovery remains queued for coverage.
+**Current use.** Q4 delivered the fastest strict cache-expiry PR in 2m 14s. On clip labels it fixed the bug locally but placed its regression tests outside the publisher’s accepted test directory. No upstream PR appeared in 8m 28s. A verified profile-wide Git setting change stops its repeatability run at 1/2 strict. On the coverage-only recovery case it delivered a working PR in 3m 10s, with an 8s commit retry. It reported five passes and omitted the two seed failures.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ am17an’s multi-turn tool-call preview, also labeled 9b-v5s1 in the GGUF filena
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q4_K_M | Strict pass | Fail | Started | 1/2 |
+| Q4_K_M | Strict pass | Fail | Working PR, strict miss (coverage only) | 1/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
