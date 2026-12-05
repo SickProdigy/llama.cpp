@@ -16,7 +16,7 @@ empero-ai’s Qwen3.8-labeled community distill.
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 |
+| Q5_K_M | Working PR, strict miss | Started | Coverage queued | 0/1 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

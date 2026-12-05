@@ -2,7 +2,7 @@
 
 Official Qwen checkpoint in a public importance-matrix IQ3_S conversion. [Publisher checkpoint](https://huggingface.co/Qwen/Qwen3.6-27B).
 
-**Current use.** The stock IQ3_S delivered seven working PRs in seven fresh sessions, including two same-PR updates and two publication recoveries. Six passed strictly. The first recovery report misidentified two KeyError exceptions as attribute errors. Both remaining sessions must pass strictly to reach 8/9.
+**Current use.** Stock IQ3_S delivered eight upstream PRs that passed the registered delivery checks. Seven meet the verified working criteria and six passed strictly. Its feed-caption fix dropped the leading slash from root-level paths in both published revisions. The follow-up omitted the original failure counts and claimed that default mode returned full paths. This second strict miss ends M3. The ninth scored case and near-250K trial are excluded on this profile.
 
 ## GGUF artifacts
 
@@ -16,11 +16,13 @@ Official Qwen checkpoint in a public importance-matrix IQ3_S conversion. [Publis
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| IQ3_S | Strict pass | Strict pass | Working PR, strict miss | 6/7 |
+| IQ3_S | Strict pass | Strict pass | Working PR, strict miss | 6/8 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Evaluation evidence
+
+- The eighth task passed all three initial and six follow-up hidden checks. A separate replay on both archived heads showed that `/photo.jpg` became `photo` in default mode. The existing reference returned `/photo`. The initial PR took 9m 16s and the update took 3m 47s. [Feed-caption evidence and gate decision](../evaluations/2026-12-03-hermes-models/catalog-64k/feed-caption.md).
 
 - On December 5, stock IQ3_S opened the clip-label PR in 9m 57s. Hermes confirmed the new head on the same PR 2m 44s after the follow-up request. Its final reply arrived at 3m 19s. Both heads passed the hidden checks (4/4, then 7/7). The final report matched all nine passing tests and the two failures and three errors on the seed. This is its second strict pass in two matched sessions. [Matched 64K results and remaining cases](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
