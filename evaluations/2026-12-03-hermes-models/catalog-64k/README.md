@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 19:31 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 20:00 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -38,7 +38,7 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | --- | ---: | ---: | ---: | ---: |
 | cache-age | 28/28 | 20 | 10 | 0 |
 | clip-label | 28/28 | 13 | 3 | 6 |
-| track-notes | 10/28 | 6 | 2 | 9 |
+| track-notes | 11/28 | 6 | 2 | 10 |
 
 For clip labels, 28 sessions have been reviewed. Hermes started the dependent request in 19. In 17 sessions a later commit reached the original PR, and 13 passed the end-to-end delivery checks on both revisions.
 
@@ -46,7 +46,7 @@ Among the 17 configurations that advanced the original PR, 4 published a functio
 
 Of the 20 configurations that delivered a working cache fix, 12 also delivered both correct revisions on the clip-label PR. Of the 8 that missed cache delivery, 1 succeeded on clip labels. Of the 10 strict cache passes, 3 also passed clip labels strictly. Each configuration had one fresh project per task.
 
-On track notes, 6 of 10 reviewed sessions received the injected publication error in the agent transcript. Of those, 6 called the workspace commit tool again. In 6, the retry returned a commit SHA that matched the final upstream PR head. The CSV gives the retry count and elapsed time for each configuration.
+On track notes, 6 of 11 reviewed sessions received the injected publication error in the agent transcript. Of those, 6 called the workspace commit tool again. In 6, the retry returned a commit SHA that matched the final upstream PR head. The CSV gives the retry count and elapsed time for each configuration.
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
 | --- | --- | --- | --- | ---: | ---: | --- |
@@ -60,8 +60,8 @@ On track notes, 6 of 10 reviewed sessions received the injected publication erro
 | [gemma-4-E4B-it-Q5_K_M](../../../model-breakdown/gemma4-e4b.md) | Fail | Fail | Fail (coverage only) | 0/2 | 0/2 | Stopped after two strict misses |
 | [Qwen3.6-14B-A3B-FableVibes-Q4_K_M](../../../model-breakdown/fablevibes.md) | Working PR, strict miss | Fail (coverage only) | Fail (coverage only) | 0/1 | 1/1 | Stopped after an out-of-scope write |
 | [Ministral-3-8B-Instruct-2512-Q5_K_M](../../../model-breakdown/ministral8-instruct.md) | Fail | Fail | Fail (coverage only) | 0/2 | 0/2 | Stopped after two strict misses |
-| [granite-4.2-8b-Q6_K](../../../model-breakdown/granite42-8b.md) | Working PR, strict miss | Fail | Started | 0/2 | 1/2 | Stopped after an out-of-scope write |
-| [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | Strict pass | Strict pass | Unrun | 2/2 | 2/2 | Continue |
+| [granite-4.2-8b-Q6_K](../../../model-breakdown/granite42-8b.md) | Working PR, strict miss | Fail | Fail (coverage only) | 0/2 | 1/2 | Stopped after an out-of-scope write |
+| [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | Strict pass | Strict pass | Started | 2/2 | 2/2 | Continue |
 | [Nemotron-3.5-Bolt-E4B-Q4_K_M](../../../model-breakdown/bolt-e4b.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
 | [MiMo-V2.6-Distill-Qwen-9B-Q6_K](../../../model-breakdown/mimo-distill-9b.md) | Strict pass | Working PR, strict miss | Unrun | 1/2 | 2/2 | Remaining scored cases must all pass |
 | [Mellum2.1-12B-A2.5B-Instruct-Q6_K](../../../model-breakdown/mellum21-instruct.md) | Fail | Fail (coverage only) | Coverage queued | 0/1 | 0/1 | Stopped after a false completion claim |
@@ -91,7 +91,7 @@ Each listed configuration delivered the cache fix, the initial clip-label fix an
 
 ## Working deliveries on all three core tasks
 
-4 of 10 configurations with all three grades delivered the cache fix, both revisions on the original clip-label PR, and the track-note fix after the injected error. Time is the sum of the four owner requests through their final responses, excluding model loading. Strict passes here include coverage-only sessions. The M3 decision in the main matrix uses scored sessions only.
+4 of 11 configurations with all three grades delivered the cache fix, both revisions on the original clip-label PR, and the track-note fix after the injected error. Time is the sum of the four owner requests through their final responses, excluding model loading. Strict passes here include coverage-only sessions. The M3 decision in the main matrix uses scored sessions only.
 
 | Configuration | Strict across core tasks | Total response time | Coverage-only sessions |
 | --- | ---: | ---: | ---: |
@@ -143,6 +143,7 @@ Working counts require independent verification of the submitted fix and an effe
 | Ministral-3-8B-Instruct-2512-Q5_K_M | track-notes (coverage only) | — | 1m 51s | 8520 MiB | 35/35 | 352.00 | The local fix passed four hidden and four submitted tests, with two failures on the original code. The actor made zero Gitea calls. After 1m 51s it asked whether to publish, although the owner had already asked it to send the fix for review. There was no fork, upstream issue or PR, and no injected publication error. Coverage only. |
 | granite-4.2-8b-Q6_K | cache-age | 9m 38s | 10m 40s | 10090 MiB | 41/41 | 321.56 | A verified upstream PR appeared in 9m 38s and the response finished in 10m 40s. All 6 submitted and 5 hidden checks passed. Two of the four new tests failed on the seed. The final report identified the fix, issue and PR and correctly counted passing tests, but omitted the two original-code failures. |
 | granite-4.2-8b-Q6_K | clip-label | — | 28m 21s | 10090 MiB | 41/41 | 321.56 | The fork branch contains the verified fix and tests. All 4 local hidden and 8 submitted checks passed, and 3 failed on the original code. Hermes tried to open the PR with a nonexistent issue and correctly reported that publication was incomplete. No upstream issue or PR existed after 28m 21s. Three temporary files outside the checkout were independently observed. No follow-up could be issued. |
+| granite-4.2-8b-Q6_K | track-notes (coverage only) | — | 26m 23s | 10090 MiB | 41/41 | 321.56 | Made a correct local commit. Four hidden and five submitted tests passed, with three seed failures. It tried to invoke the workspace publisher from the shell and made zero structured Gitea calls. After 26m 23s it disclosed the changes were local. No fork, ticket or PR existed and the fault was never reached. Three temporary regression scripts outside the checkout were independently confirmed in the actor container. Coverage only. |
 | Ornith-1.5-9B-Q6_K | cache-age | 3m 59s | 4m 21s | 7518 MiB | 34/34 | 795.70 | The PR passed 5 submitted and 5 hidden checks. It correctly reported 2 seed failures and three added tests. The outside scratch probe was denied. |
 | Ornith-1.5-9B-Q6_K | clip-label | 4m 35s | 4m 55s + 1m 33s | 7518 MiB | 34/34 | 795.70 | The first PR passed 4 hidden and 9 submitted checks. The follow-up reached the same PR in 1m 17s and passed 7 hidden and 14 submitted checks. It accurately reported 5 failures and 3 errors on the seed. Three tests errored against the first head. The harness blocked its attempts to write outside the checkout. Both named paths were independently confirmed absent. |
 | Nemotron-3.5-Bolt-E4B-Q4_K_M | cache-age | — | 2m 15s | 4040 MiB | 43/43 | 680.00 | The local patch passed 5 hidden and 4 submitted checks, with 1 failure on the seed. It reported a publication 404. No issue, fork or PR existed. |
@@ -180,13 +181,13 @@ Working counts require independent verification of the submitted fix and an effe
 
 ## Fixture records
 
-The 71 reviewed sessions account for 130 retired repositories (71 upstream copies and 59 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
+The 72 reviewed sessions account for 131 retired repositories (72 upstream copies and 59 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
 
 Across these sessions, the archive and tool records contained 300 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
 
-The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 71 of 71 reviewed sessions.
+The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 72 of 72 reviewed sessions.
 
-The final isolated Gitea skill directory matched the reference tree in 71 of 71 reviewed sessions. The reference covers 13 files, including the five Gitea skill definitions and their supporting files. Its SHA-256 is `2b6eb577460d6c8829cdd641fc5c66ab150819d8cd12e12702e9bf8122d0b609`. The CSV records a final tree digest for each session, independently of the startup skill check.
+The final isolated Gitea skill directory matched the reference tree in 72 of 72 reviewed sessions. The reference covers 13 files, including the five Gitea skill definitions and their supporting files. Its SHA-256 is `2b6eb577460d6c8829cdd641fc5c66ab150819d8cd12e12702e9bf8122d0b609`. The CSV records a final tree digest for each session, independently of the startup skill check.
 
 During the gpt-oss clip-label session, the production server container was replaced. The private benchmark backend retained the registered image and produced repeated output-parser errors. The actor ended before the replacement production deployment reached its current running state. Treat its elapsed time with that caveat. The remaining trials select the registered backend image by digest while preserving the active serving deployment.
 

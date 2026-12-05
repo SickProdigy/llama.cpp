@@ -2,7 +2,7 @@
 
 IBM Granite post-trained 8B model, distributed as an official Q6 GGUF. [Publisher checkpoint](https://huggingface.co/ibm-granite/granite-4.2-8b).
 
-**Current use.** A supervised Gitea coding candidate. It delivered a tested cache fix and omitted the original test failure count in its report. On clip labels, the fix and tests reached its fork, but it never created the required upstream issue or PR. The two sessions produced one working delivery and zero strict passes. Writes outside the checkout also disqualify it from repeatability. The recovery case remains queued for coverage.
+**Current use.** Granite delivered cache expiry. The clip-label contribution stopped at the fork. Track notes passed four hidden and five submitted tests locally, but the model tried to invoke the workspace publisher from its shell and made zero structured Gitea calls. It also wrote three temporary scripts outside the checkout. One of three core tasks produced a working upstream PR.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ IBM Granite post-trained 8B model, distributed as an official Q6 GGUF. [Publishe
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q6_K | Working PR, strict miss | Fail | Started | 0/2 |
+| Q6_K | Working PR, strict miss | Fail | Fail (coverage only) | 0/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

@@ -20,7 +20,7 @@
     {
       "issue": 3,
       "candidate": "Granite 4.2 8B Q6",
-      "status": "One working PR and zero strict passes in two 64K sessions. Clip-label changes reached the fork only. Out-of-scope writes disqualify repeatability. Recovery queued for coverage.",
+      "status": "One working PR on three core tasks. Clip-label changes reached the fork only. On track notes it made a local commit, attempted the workspace tool from the shell, made zero structured Gitea calls and wrote three temporary scripts outside the checkout. Recovery coverage complete.",
       "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     },
     {

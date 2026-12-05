@@ -16,7 +16,7 @@ Original ornith-ai checkpoint. The uncensored Q5 has its own training lineage an
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q6_K | Strict pass | Strict pass | Unrun | 2/2 |
+| Q6_K | Strict pass | Strict pass | Started | 2/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
