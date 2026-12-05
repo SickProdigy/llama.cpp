@@ -2,7 +2,7 @@
 
 JetBrains Thinking checkpoint, distributed separately from Instruct. [Publisher checkpoint](https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking).
 
-**Current use.** Thinking Q6 delivered both the cache fix and the dependent clip-label change. On the latter task it advanced the original PR in 1m 22s and passed all seven final hidden checks. Its handoff omitted the original-code failures and it wrote a Git author setting outside the checkout. Repeatability stops here. Publication recovery remains queued for coverage.
+**Current use.** Thinking Q6 delivered both the cache fix and the dependent clip-label change. On the latter task it advanced the original PR in 1m 22s and passed all seven final hidden checks. Its handoff omitted the original-code failures and it wrote a Git author setting outside the checkout. It recovered in a later coverage-only run, adding a missing regression after the transient error. Its PR opened in 3m 23s. It omitted test counts in the handoff. Thinking delivered all three core tasks and Instruct delivered none.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ JetBrains Thinking checkpoint, distributed separately from Instruct. [Publisher 
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q6_K | Strict pass | Working PR, strict miss | Coverage queued | 1/2 |
+| Q6_K | Strict pass | Working PR, strict miss | Working PR, strict miss (coverage only) | 1/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

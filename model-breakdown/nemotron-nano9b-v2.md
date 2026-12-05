@@ -16,7 +16,7 @@ NVIDIA hybrid Mamba/Transformer model, served from a bartowski Q5_K_M conversion
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Fail | Fail | Coverage queued | 0/2 |
+| Q5_K_M | Fail | Fail | Started | 0/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
