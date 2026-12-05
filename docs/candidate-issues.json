@@ -26,13 +26,13 @@
     {
       "issue": 4,
       "candidate": "gpt-oss 20B MXFP4",
-      "status": "Two parser-related workflow failures on the matched 64K profile. Recovery remains a coverage case.",
+      "status": "The first two core sessions failed with output-format errors. In recovery it delivered a working PR in 2m 31s without that error. Two retries, 23s to verified commit, correct dictionary behavior, incomplete test reporting. One working delivery across three core cases.",
       "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     },
     {
       "issue": 5,
       "candidate": "Qwen9B and Vibe/Fable controls",
-      "status": "VibeForged Q6 passed cache expiry and updated the same PR in 48s, but accepted the keyword-only option positionally. VibeForged Q4 delivered both revisions with a scratch-directory write. Both Fable quants delivered cache expiry with scratch-directory violations. On the same-PR task both missed the keyword-only contract. Fable Q6 also reversed the default. Stock Qwen 9B also missed the keyword-only contract.",
+      "status": "VibeForged Q6 passed cache expiry and updated the same PR in 48s, but accepted the keyword-only option positionally. VibeForged Q4 delivered both revisions with a scratch-directory write. Both Fable quants delivered cache expiry with scratch-directory violations. On the same-PR task both missed the keyword-only contract. Fable Q6 also reversed the default. Stock Qwen 9B missed the keyword-only contract and later earned a strict coverage-only recovery pass. VibeForged Q4 mutated its input and never reached fault injection.",
       "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     },
     {

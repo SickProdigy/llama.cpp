@@ -2,7 +2,7 @@
 
 OpenAI open-weight model distributed in MXFP4. [Publisher checkpoint](https://huggingface.co/openai/gpt-oss-20b).
 
-**Current use.** Keep as a parser and code-repair comparison. Confirm the tested patch is on the remote head before crediting a complete contribution.
+**Current use.** MXFP4 delivered its first working PR on the matched 64K profile during publication recovery. It confirmed the retry in 23 seconds and opened a PR in 2m 31s. Its handoff omitted the two submitted passes and one seed error. The cache and same-PR sessions recorded five and four output-format errors, respectively. The recovery backend logged zero of those errors. One working delivery across three cases supports supervised comparison.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ OpenAI open-weight model distributed in MXFP4. [Publisher checkpoint](https://hu
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| MXFP4 | Fail | Fail | Started | 0/2 |
+| MXFP4 | Fail | Fail | Working PR, strict miss (coverage only) | 0/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
