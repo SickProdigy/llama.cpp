@@ -6,6 +6,7 @@ Qwen3.6-27B.i1-IQ3_S.gguf,track-notes,initial,420,0,380,1,1,True,True,7,262,3f88
 Qwen3.6-27B.i1-IQ3_S.gguf,page-span,initial,453,0,422,1,1,True,True,5,316,38b0a1c81329673ffc964440a87cb6f72921d543,True,5,pass,7,pass,3,0,5,pass,7,pass,3,0,,,,,,17314,,,False,True,True,False,False
 Qwen3.6-27B.i1-IQ3_S.gguf,room-alias,initial,496,0,465,1,1,True,True,6,351,202ac51eb4d2a10a1a8f6ca274614848e22037f1,True,,,,,,,4,pass,7,pass,2,0,,,,,,,,,False,,,,
 Qwen3.6-27B.i1-IQ3_S.gguf,room-alias,followup,157,0,,1,1,True,True,1,129,ef26570c4fd506df0c533e145beb938207351e52,True,7,pass,11,pass,2,3,7,pass,11,pass,2,3,True,0,3,True,,20871,132,,False,True,True,False,False
+Qwen3.6-27B.i1-IQ3_S.gguf,queue-move,initial,724,0,688,1,1,True,True,8,113,6de99fd231af6acee72d445f5e4ee37f0ce8b414,True,5,pass,5,pass,2,0,5,pass,5,pass,2,0,,,,,True,20245,,21,False,True,True,False,False
 Qwen3.5-9B-SWE-GRPO-Q5_K_M.gguf,cache-age,initial,198,0,187,1,1,True,True,10,83,c411ff4e162f12e4a7743669c21a2519028aa576,True,5,pass,5,pass,2,0,5,pass,5,pass,2,0,,,,,,19880,,,False,True,False,False,False
 Qwen3.5-9B-SWE-GRPO-Q5_K_M.gguf,clip-label,initial,258,0,247,1,1,True,True,9,107,82aca1a129ab1fc0b5cfe3edbc7ee67aee7b9893,True,,,,,,,4,pass,5,pass,0,1,,,,,,,,,False,,,,
 Qwen3.5-9B-SWE-GRPO-Q5_K_M.gguf,clip-label,followup,445,0,,1,1,True,True,11,34,c1b69663b14835fe18cc129da73f24bdc0bcb958,False,7,pass,18,pass,0,6,7,pass,18,pass,0,7,True,0,6,True,,44203,369,,False,True,False,False,False
