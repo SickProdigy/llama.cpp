@@ -16,7 +16,7 @@ Mistral AI instruction checkpoint, distinct from the 8B Reasoning model.
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Fail | Fail | Coverage queued | 0/2 |
+| Q5_K_M | Fail | Fail | Started | 0/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
