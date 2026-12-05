@@ -1,6 +1,6 @@
 # Model breakdown
 
-For an independently verified code change on the 16 GiB P100, [stock Qwen3.6-27B](qwen36-27b.md) is the 27B reference, [MindForge](mindforge-27b.md) has the broader supervised multi-file record, and [SWE-GRPO 9B](swe-grpo-9b.md) delivered the fastest PR on the first December 5 case. All three fixed cache expiry. Only stock Qwen accurately reported the complete result. One matched task is too little to choose an unattended agent. [Matched timings and grading](../evaluations/2026-12-03-hermes-models/dec05-repeatability.md)
+For an independently verified code change on the 16 GiB P100, [stock Qwen3.6-27B](qwen36-27b.md) is the 27B reference, [MindForge](mindforge-27b.md) has the broader supervised multi-file record, and [SWE-GRPO 9B](swe-grpo-9b.md) delivered the fastest PR on the first December 5 case. Stock Qwen3.5 9B Q5 also passed the complete cache-expiry screen, with a verified PR in 3m 13s. Both stock Qwens accurately reported the results. One matched task is too little to choose an unattended agent. [Matched timings and grading](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md)
 
 For smaller everyday work, [VibeForged](vibeforged-v2.md) has strong results on prescribed Gitea edits. [Gemma 4 E4B](gemma4-e4b.md) handled grounded reads and prescribed PRs but missed a real bug fix. [Gemma 4 12B](gemma4-12b.md) delivered a verified cache-expiry PR on the current Hermes profile, with incomplete test counts in its final report.
 

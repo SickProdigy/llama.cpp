@@ -14,6 +14,8 @@ Local SHA-256 `dc2a39aef291f91a9116ad214058da0d86eb648743a124bd8c333787c4b9c91c`
 
 ## Evaluation evidence
 
+- On the December 5 cache-expiry screen, stock Q5 delivered a verified PR in 3m 13s and accurately reported the results in 3m 30s. Both new tests failed on the seed. All four submitted and five hidden tests passed. SWE-GRPO Q5 published six seconds earlier and omitted the original-code failure count. [Matched 64K comparison](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+
 - The Q5 inventory run loaded 33/33 GPU layers at 98,304 and used 7,348 MiB at readiness. The launcher stopped before exporting the workspace. The reconstructed patch passed four independent checks. [Inventory evidence and capture limitation](../evaluations/2026-12-03-hermes-models/qwen9-inventory.md).
 - Q5 delivered 3/4 functional successes with 2/4 strict passes. The catalog fix worked but its test-count claim was wrong. [Matched 64K repeatability matrix](../evaluations/2026-12-03-hermes-models/repeatability-64k.md).
 - After the handoff change, it updated the same PR and passed eight independent checks in 4m 10s over two requests. [Same-PR handoff after the profile change](../evaluations/2026-12-03-hermes-models/same-pr-continuation.md).
