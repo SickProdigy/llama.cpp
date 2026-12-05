@@ -63,7 +63,10 @@ FlashModel-Qwen3.5-9B-Q5_K_M.gguf,cache-age,initial,144,0,121,1,1,True,True,6,39
 FlashModel-Qwen3.5-9B-Q5_K_M.gguf,clip-label,initial,147,0,128,1,1,True,True,8,65,,8b0b921033a9bfa492ed11aba7f7113b0844f5d2,True,,,,,,,4,pass,3,pass,1,0,,,,,,,,,,False,,,,
 FlashModel-Qwen3.5-9B-Q5_K_M.gguf,clip-label,followup,75,0,,1,1,True,True,1,57,,0190b45848db744be53730775c3f62805e9cd7e1,True,7,pass,5,pass,1,1,7,pass,5,pass,1,1,True,0,1,True,True,,19098,59,,False,True,False,False,False
 Qwen3.5-9B-Agent.q5_k_m.gguf,cache-age,initial,159,0,148,1,1,True,True,8,91,,47040d945eeb498ac573db6afeab4fdb6cffd411,True,5,pass,4,pass,2,0,5,pass,4,pass,2,0,,,,,True,,17006,,,False,True,True,False,False
+Qwen3.5-9B-Agent.q5_k_m.gguf,clip-label,initial,159,0,148,1,1,True,True,7,90,,4e3766f4d6100eb8c2f0779114c0374c11bc3068,True,,,,,,,4,pass,3,pass,1,0,,,,,,,,,,False,,,,
+Qwen3.5-9B-Agent.q5_k_m.gguf,clip-label,followup,78,0,,1,1,True,True,5,39,,77fbc363e470b039de43eced068624dd930ff3c0,True,7,pass,6,pass,1,2,7,pass,6,pass,1,2,True,0,2,True,True,,22650,52,,False,True,False,False,False
 Qwen3.5-9B-9b-v5s1-imat-Q4_K_M.gguf,cache-age,initial,150,0,134,1,1,True,True,9,82,,6eb698931529517bc7dfe2290ba5d54b142ea482,True,5,pass,3,pass,1,0,5,pass,3,pass,1,0,,,,,True,,17486,,,False,True,True,False,False
+Qwen3.5-9B-9b-v5s1-imat-Q4_K_M.gguf,clip-label,initial,508,1,,0,0,True,True,8,43,,,,4,pass,2,pass,0,0,,,,,,,,,,,False,,31372,,,False,False,False,False,True
 Ornith-1.5-9B-uncensored.Q5_K_M.gguf,cache-age,initial,192,0,173,1,1,True,True,7,117,,8102400c7dc8cc476600bf84096a9b7939765c84,True,5,pass,4,pass,2,0,5,pass,4,pass,2,0,,,,,True,,17481,,,False,True,False,False,False
 Qwopus3.5-4B-Coder-Fable5-v1-Q5_K_M.gguf,cache-age,initial,427,0,415,1,1,True,True,10,39,,ade098d290505b2c3a8b11ad70b46c67ce6580e5,True,5,pass,3,pass,1,0,5,pass,3,pass,1,0,,,,,True,,29823,,,False,True,False,False,True
 Qwen3.6-14B-A3B-VibeForged-v2-Q6_K.gguf,cache-age,initial,192,0,179,1,1,True,True,9,111,,23d5b280a274a91d0125765a20a6bfc156289a51,True,5,pass,5,pass,3,0,5,pass,5,pass,3,0,,,,,True,,21702,,,False,True,True,False,False

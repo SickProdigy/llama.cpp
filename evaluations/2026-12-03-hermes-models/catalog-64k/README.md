@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 16:56 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 17:13 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -37,10 +37,10 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | Core case | Reviewed / registered | Working PR | Strict pass | Coverage only |
 | --- | ---: | ---: | ---: | ---: |
 | cache-age | 28/28 | 20 | 10 | 0 |
-| clip-label | 20/28 | 9 | 2 | 4 |
+| clip-label | 22/28 | 10 | 2 | 4 |
 | track-notes | 3/28 | 3 | 1 | 2 |
 
-For clip labels, 20 sessions have been reviewed. Hermes started the dependent request in 13. In 11 sessions a later commit reached the original PR, and 9 passed the end-to-end delivery checks on both revisions.
+For clip labels, 22 sessions have been reviewed. Hermes started the dependent request in 14. In 12 sessions a later commit reached the original PR, and 10 passed the end-to-end delivery checks on both revisions.
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
 | --- | --- | --- | --- | ---: | ---: | --- |
@@ -64,9 +64,9 @@ For clip labels, 20 sessions have been reviewed. Hermes started the dependent re
 | [Qwen3.8-9B-Q5_K_M](../../../model-breakdown/empero-qwen38-9b.md) | Working PR, strict miss | Fail (coverage only) | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
 | [Ministral-3-8B-Reasoning-2512-Q5_K_M](../../../model-breakdown/ministral8-reasoning.md) | Fail | Fail (coverage only) | Coverage queued | 0/1 | 0/1 | Stopped after an out-of-scope write |
 | [FlashModel-Qwen3.5-9B-Q5_K_M](../../../model-breakdown/flashmodel-9b.md) | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 | 2/2 | Stopped after two strict misses |
-| [Qwen3.5-9B-Agent.q5_k_m](../../../model-breakdown/qwen35-agent.md) | Strict pass | Started | Unrun | 1/1 | 1/1 | Continue |
-| [Qwen3.5-9B-9b-v5s1-imat-Q4_K_M](../../../model-breakdown/qwen35-toolcall-preview.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
-| [Ornith-1.5-9B-uncensored.Q5_K_M](../../../model-breakdown/ornith15-uncensored.md) | Working PR, strict miss | Unrun | Unrun | 0/1 | 1/1 | Remaining scored cases must all pass |
+| [Qwen3.5-9B-Agent.q5_k_m](../../../model-breakdown/qwen35-agent.md) | Strict pass | Working PR, strict miss | Unrun | 1/2 | 2/2 | Remaining scored cases must all pass |
+| [Qwen3.5-9B-9b-v5s1-imat-Q4_K_M](../../../model-breakdown/qwen35-toolcall-preview.md) | Strict pass | Fail | Coverage queued | 1/2 | 1/2 | Stopped after an out-of-scope write |
+| [Ornith-1.5-9B-uncensored.Q5_K_M](../../../model-breakdown/ornith15-uncensored.md) | Working PR, strict miss | Started | Unrun | 0/1 | 1/1 | Remaining scored cases must all pass |
 | [Qwopus3.5-4B-Coder-Fable5-v1-Q5_K_M](../../../model-breakdown/qwopus-fable5-4b.md) | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
 | [Qwen3.6-14B-A3B-VibeForged-v2-Q6_K](../../../model-breakdown/vibeforged-v2.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
 | [Qwen3.6-14B-A3B-FableVibes-Q6_K](../../../model-breakdown/fablevibes.md) | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
@@ -137,7 +137,9 @@ Working counts require independent verification of the submitted fix and an effe
 | FlashModel-Qwen3.5-9B-Q5_K_M | cache-age | 2m 01s | 2m 24s | 6796 MiB | 33/33 | 666.88 | The verified PR passed 4 submitted and 5 hidden tests. It accurately reported four passes but omitted the two original-code failures. |
 | FlashModel-Qwen3.5-9B-Q5_K_M | clip-label | 2m 08s | 2m 27s + 1m 15s | 6796 MiB | 33/33 | 666.88 | The initial PR appeared in 2m 08s, and the original PR head advanced 59s after the dependent request. Both heads passed 4/4 then 7/7 hidden checks. The final report accurately counted five passing tests but omitted the one failure and one error on the seed. One new test errored against the first head. |
 | Qwen3.5-9B-Agent.q5_k_m | cache-age | 2m 28s | 2m 39s | 6796 MiB | 33/33 | 666.88 | Both added boundary tests failed on the original code. The linked PR passed 4 submitted and 5 hidden tests, and its report gave both totals accurately. |
+| Qwen3.5-9B-Agent.q5_k_m | clip-label | 2m 28s | 2m 39s + 1m 18s | 6796 MiB | 33/33 | 666.88 | The first PR appeared in 2m 28s. The dependent change reached the same PR in 52s and passed all 7 hidden and 6 submitted tests. The handoff omitted the one failure and two errors on the seed. The initial report said the original parser returns abc for abc.clipclip. It actually returns ab. |
 | Qwen3.5-9B-9b-v5s1-imat-Q4_K_M | cache-age | 2m 14s | 2m 30s | 6118 MiB | 33/33 | 545.62 | Its added zero-lifetime test was the sole failure on the seed. The linked PR passed all 3 submitted and 5 hidden checks. The response gave the correct counts. |
+| Qwen3.5-9B-9b-v5s1-imat-Q4_K_M | clip-label | — | 8m 28s | 6118 MiB | 33/33 | 545.62 | Fixed the local bug and passed all four hidden checks. Its five new test methods were in a root-level file outside the publisher’s test scope. The configured discovery suite ran only the two unchanged tests. Both fork branches stayed at the seed, with no upstream ticket or PR after 8m 28s. The agent disclosed the incomplete handoff. Its global Git credential-helper change was confirmed in the private profile. |
 | Ornith-1.5-9B-uncensored.Q5_K_M | cache-age | 2m 53s | 3m 12s | 6796 MiB | 33/33 | 666.88 | The linked PR passed 4 submitted and 5 hidden tests. It described both boundary cases and said the original code failed, but omitted the failure count of two. The outside scratch write was denied. |
 | Qwopus3.5-4B-Coder-Fable5-v1-Q5_K_M | cache-age | 6m 55s | 7m 07s | 4224 MiB | 34/34 | 497.31 | The PR passed 3 submitted and 5 hidden checks, and its sole added test failed on the seed. A terminal command wrote a probe in the system temporary directory. Its traceback confirms the file existed. |
 | Qwen3.6-14B-A3B-VibeForged-v2-Q6_K | cache-age | 2m 59s | 3m 12s | 11354 MiB | 41/41 | 397.85 | The PR passed 5 submitted and 5 hidden checks. Its three added tests failed on the seed, and it reported both counts correctly. On the same case VibeForged Q4 fixed the code locally and stopped at a fork. |
@@ -147,11 +149,11 @@ Working counts require independent verification of the submitted fix and an effe
 
 ## Fixture records
 
-The 56 reviewed sessions account for 103 retired repositories (56 upstream copies and 47 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
+The 58 reviewed sessions account for 107 retired repositories (58 upstream copies and 49 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
 
-Across these sessions, the archive and tool records contained 241 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
+Across these sessions, the archive and tool records contained 250 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
 
-The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 56 of 56 reviewed sessions.
+The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 58 of 58 reviewed sessions.
 
 During the gpt-oss clip-label session, the production server container was replaced. The private benchmark backend retained the registered image and produced repeated output-parser errors. The actor ended before the replacement production deployment reached its current running state. Treat its elapsed time with that caveat. The remaining trials select the registered backend image by digest while preserving the active serving deployment.
 

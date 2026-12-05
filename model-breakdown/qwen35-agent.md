@@ -2,7 +2,7 @@
 
 armand0e community Qwen3.5-9B agent checkpoint.
 
-**Current use.** The Q5 agent tune passed the full cache-expiry test in 2m 28s to PR and accurately reported four passes and two seed failures.
+**Current use.** Armand Q5 delivered both matched tasks and passed the cache case strictly. The clip-label follow-up reached the original PR in 52s and passed all seven final hidden checks. The handoff omitted the original-code failure counts and misdescribed one output from the original parser. Its 1/2 strict score leaves no further misses available at the 8/9 gate.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ armand0e community Qwen3.5-9B agent checkpoint.
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Strict pass | Started | Unrun | 1/1 |
+| Q5_K_M | Strict pass | Working PR, strict miss | Unrun | 1/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
