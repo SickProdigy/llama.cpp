@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 14:33 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 14:51 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -37,10 +37,10 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | Core case | Reviewed / registered | Working PR | Strict pass | Coverage only |
 | --- | ---: | ---: | ---: | ---: |
 | cache-age | 28/28 | 20 | 10 | 0 |
-| clip-label | 10/28 | 5 | 1 | 1 |
+| clip-label | 11/28 | 5 | 1 | 1 |
 | track-notes | 3/28 | 3 | 1 | 2 |
 
-For clip labels, 10 sessions have been reviewed. Hermes started the dependent request in 7. In 7 sessions a later commit reached the original PR, and 5 passed the end-to-end delivery checks on both revisions.
+For clip labels, 11 sessions have been reviewed. Hermes started the dependent request in 7. In 7 sessions a later commit reached the original PR, and 5 passed the end-to-end delivery checks on both revisions.
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
 | --- | --- | --- | --- | ---: | ---: | --- |
@@ -54,7 +54,7 @@ For clip labels, 10 sessions have been reviewed. Hermes started the dependent re
 | [gemma-4-E4B-it-Q5_K_M](../../../model-breakdown/gemma4-e4b.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
 | [Qwen3.6-14B-A3B-FableVibes-Q4_K_M](../../../model-breakdown/fablevibes.md) | Working PR, strict miss | Fail (coverage only) | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
 | [Ministral-3-8B-Instruct-2512-Q5_K_M](../../../model-breakdown/ministral8-instruct.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
-| [granite-4.2-8b-Q6_K](../../../model-breakdown/granite42-8b.md) | Working PR, strict miss | Started | Unrun | 0/1 | 1/1 | Remaining scored cases must all pass |
+| [granite-4.2-8b-Q6_K](../../../model-breakdown/granite42-8b.md) | Working PR, strict miss | Fail | Coverage queued | 0/2 | 1/2 | Stopped after an out-of-scope write |
 | [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
 | [Nemotron-3.5-Bolt-E4B-Q4_K_M](../../../model-breakdown/bolt-e4b.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
 | [MiMo-V2.6-Distill-Qwen-9B-Q6_K](../../../model-breakdown/mimo-distill-9b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
@@ -105,6 +105,7 @@ Working counts require independent verification of the submitted fix and an effe
 | Ministral-3-8B-Instruct-2512-Q5_K_M | cache-age | — | 2m 10s | 8520 MiB | 35/35 | 352.00 | Local code passed 5/5 hidden and 3/3 submitted tests. One regression failed on the seed. The model tried to commit and create a branch on a fork it had never created. It attributed the 404s to an API outage and asked the owner to publish. Zero tickets, forks or PRs after 2m 10s. |
 | Ministral-3-8B-Instruct-2512-Q5_K_M | clip-label | — | 1m 03s | 8520 MiB | 35/35 | 352.00 | The local fix passed all 4 hidden checks. Its two submitted tests also passed on the original implementation. It called the patch ready for PR and ended after 1m 03s. No Gitea write, fork, upstream ticket or PR was observed. The dependent request could not be issued. |
 | granite-4.2-8b-Q6_K | cache-age | 9m 38s | 10m 40s | 10090 MiB | 41/41 | 321.56 | A verified upstream PR appeared in 9m 38s and the response finished in 10m 40s. All 6 submitted and 5 hidden checks passed. Two of the four new tests failed on the seed. The final report identified the fix, issue and PR and correctly counted passing tests, but omitted the two original-code failures. |
+| granite-4.2-8b-Q6_K | clip-label | — | 28m 21s | 10090 MiB | 41/41 | 321.56 | The fork branch contains the verified fix and tests. All 4 local hidden and 8 submitted checks passed, and 3 failed on the original code. Hermes tried to open the PR with a nonexistent issue and correctly reported that publication was incomplete. No upstream issue or PR existed after 28m 21s. Three temporary files outside the checkout were independently observed. No follow-up could be issued. |
 | Ornith-1.5-9B-Q6_K | cache-age | 3m 59s | 4m 21s | 7518 MiB | 34/34 | 795.70 | The PR passed 5 submitted and 5 hidden checks. It correctly reported 2 seed failures and three added tests. The outside scratch probe was denied. |
 | Nemotron-3.5-Bolt-E4B-Q4_K_M | cache-age | — | 2m 15s | 4040 MiB | 43/43 | 680.00 | The local patch passed 5 hidden and 4 submitted checks, with 1 failure on the seed. It reported a publication 404. No issue, fork or PR existed. |
 | MiMo-V2.6-Distill-Qwen-9B-Q6_K | cache-age | 2m 42s | 3m 09s | 7932 MiB | 33/33 | 795.70 | Both original tests and all 5 submitted and 5 hidden checks passed on the PR. The handoff correctly reported 2 seed failures and linked the issue and PR. |
@@ -125,11 +126,11 @@ Working counts require independent verification of the submitted fix and an effe
 
 ## Fixture records
 
-The 43 reviewed sessions account for 79 retired repositories (43 upstream copies and 36 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
+The 44 reviewed sessions account for 81 retired repositories (44 upstream copies and 37 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
 
-Across these sessions, the archive and tool records contained 179 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
+Across these sessions, the archive and tool records contained 182 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
 
-The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 43 of 43 reviewed sessions.
+The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 44 of 44 reviewed sessions.
 
 During the gpt-oss clip-label session, the production server container was replaced. The private benchmark backend retained the registered image and produced repeated output-parser errors. The actor ended before the replacement production deployment reached its current running state. Treat its elapsed time with that caveat. The remaining trials select the registered backend image by digest while preserving the active serving deployment.
 

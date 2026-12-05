@@ -20,7 +20,7 @@
     {
       "issue": 3,
       "candidate": "Granite 4.2 8B Q6",
-      "status": "64K cache screen: verified working PR, strict reporting miss; same-PR and recovery pending",
+      "status": "One working PR and zero strict passes in two 64K sessions. Clip-label changes reached the fork only. Out-of-scope writes disqualify repeatability. Recovery queued for coverage.",
       "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     },
     {
