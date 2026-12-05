@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 17:50 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 17:52 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -41,6 +41,8 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | track-notes | 3/28 | 3 | 1 | 2 |
 
 For clip labels, 26 sessions have been reviewed. Hermes started the dependent request in 17. In 15 sessions a later commit reached the original PR, and 11 passed the end-to-end delivery checks on both revisions.
+
+Among the 15 configurations that advanced the original PR, 4 published a function that accepted the new argument positionally. The request explicitly required it to be keyword-only. This affected [stock Qwen3.5 9B Q5](../../../model-breakdown/qwen35-9b.md), [FableVibes Q4](../../../model-breakdown/fablevibes.md), [VibeForged Q6](../../../model-breakdown/vibeforged-v2.md), and [FableVibes Q6](../../../model-breakdown/fablevibes.md).
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
 | --- | --- | --- | --- | ---: | ---: | --- |
