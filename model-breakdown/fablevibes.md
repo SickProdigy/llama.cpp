@@ -18,12 +18,14 @@ tvall43 community model. The retained Q4 and Q6 share the FableVibes checkpoint.
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q4_K_M | Working PR, strict miss | Started | Coverage queued | 0/1 |
+| Q4_K_M | Working PR, strict miss | Fail (coverage only) | Coverage queued | 0/1 |
 | Q6_K | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 ## Evaluation evidence
+
+- On clip labels, Q4 delivered the first correct PR in 4m 48s and confirmed its follow-up head in 34s. All six submitted tests passed. The independent suite caught a missed requirement. Callers could supply `drop_empty` positionally. The owner had requested a keyword-only option. [Matched results and timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 - December 5, Q4 delivered a working cache-expiry PR in 4m 18s and finished in 4m 54s. All five hidden checks passed. Its report accurately counted six passing tests and three failures on the seed. VibeForged Q4 reached only a fork on this case. [Matched 64K results](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
