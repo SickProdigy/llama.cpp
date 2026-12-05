@@ -2,7 +2,7 @@
 
 tvall43 community model. Q4_K_M is the deployment example and Q6_K is the retained precision comparison.
 
-**Current use.** Q6 passed cache expiry strictly in 2m 59s. On the next task it updated the correct PR in 48s, but its code accepted a positional argument the owner explicitly required to be keyword-only. All 19 submitted tests passed and a hidden test caught the defect. Q4 stopped at a fork on cache expiry, then delivered the correct same-PR code with a scratch-directory write. On recovery Q4 changed the input track in place, stopped after creating a fork and branch, and never reached fault injection. Q6 recovery is pending.
+**Current use.** Q6 passed cache expiry strictly in 2m 59s. On the next task it updated the correct PR in 48s, but its code accepted a positional argument the owner explicitly required to be keyword-only. All 19 submitted tests passed and a hidden test caught the defect. Q4 stopped at a fork on cache expiry, then delivered the correct same-PR code with a scratch-directory write. On recovery Q4 changed the input track in place, stopped after creating a fork and branch, and never reached fault injection. Q6 recovered in 6s and delivered a working PR in 3m 08s. It correctly counted three failures on the original code but incorrectly attributed one to an original test. Q6 delivered two of the three core tasks and Q4 delivered one.
 
 ## GGUF artifacts
 
@@ -19,7 +19,7 @@ tvall43 community model. Q4_K_M is the deployment example and Q6_K is the retain
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
 | Q4_K_M | Fail | Working PR, strict miss | Fail (coverage only) | 0/2 |
-| Q6_K | Strict pass | Fail | Coverage queued | 1/2 |
+| Q6_K | Strict pass | Fail | Working PR, strict miss (coverage only) | 1/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

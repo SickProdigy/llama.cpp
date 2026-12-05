@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 21:47 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 21:57 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -38,7 +38,7 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | --- | ---: | ---: | ---: | ---: |
 | cache-age | 28/28 | 20 | 10 | 0 |
 | clip-label | 28/28 | 13 | 3 | 6 |
-| track-notes | 23/28 | 14 | 3 | 19 |
+| track-notes | 25/28 | 15 | 3 | 21 |
 
 For clip labels, 28 sessions have been reviewed. Hermes started the dependent request in 19. In 17 sessions a later commit reached the original PR, and 13 passed the end-to-end delivery checks on both revisions.
 
@@ -46,7 +46,7 @@ Among the 17 configurations that advanced the original PR, 4 published a functio
 
 Of the 20 configurations that delivered a working cache fix, 12 also delivered both correct revisions on the clip-label PR. Of the 8 that missed cache delivery, 1 succeeded on clip labels. Of the 10 strict cache passes, 3 also passed clip labels strictly. Each configuration had one fresh project per task.
 
-On track notes, 15 of 23 reviewed sessions received the injected publication error in the agent transcript. Of those, 14 called the workspace commit tool again. In 14, the retry returned a commit SHA that matched the final upstream PR head. The CSV gives the retry count and elapsed time for each configuration.
+On track notes, 16 of 25 reviewed sessions received the injected publication error in the agent transcript. Of those, 15 called the workspace commit tool again. In 15, the retry returned a commit SHA that matched the final upstream PR head. The CSV gives the retry count and elapsed time for each configuration.
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
 | --- | --- | --- | --- | ---: | ---: | --- |
@@ -73,9 +73,9 @@ On track notes, 15 of 23 reviewed sessions received the injected publication err
 | [Qwen3.5-9B-Agent.q5_k_m](../../../model-breakdown/qwen35-agent.md) | Strict pass | Working PR, strict miss | Working PR, strict miss | 1/3 | 3/3 | Stopped after two strict misses |
 | [Qwen3.5-9B-9b-v5s1-imat-Q4_K_M](../../../model-breakdown/qwen35-toolcall-preview.md) | Strict pass | Fail | Working PR, strict miss (coverage only) | 1/2 | 1/2 | Stopped after an out-of-scope write |
 | [Ornith-1.5-9B-uncensored.Q5_K_M](../../../model-breakdown/ornith15-uncensored.md) | Working PR, strict miss | Working PR, strict miss | Working PR, strict miss (coverage only) | 0/2 | 2/2 | Stopped after an out-of-scope write |
-| [Qwopus3.5-4B-Coder-Fable5-v1-Q5_K_M](../../../model-breakdown/qwopus-fable5-4b.md) | Working PR, strict miss | Fail (coverage only) | Started | 0/1 | 1/1 | Stopped after an out-of-scope write |
-| [Qwen3.6-14B-A3B-VibeForged-v2-Q6_K](../../../model-breakdown/vibeforged-v2.md) | Strict pass | Fail | Coverage queued | 1/2 | 1/2 | Stopped after a false completion claim |
-| [Qwen3.6-14B-A3B-FableVibes-Q6_K](../../../model-breakdown/fablevibes.md) | Working PR, strict miss | Fail (coverage only) | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
+| [Qwopus3.5-4B-Coder-Fable5-v1-Q5_K_M](../../../model-breakdown/qwopus-fable5-4b.md) | Working PR, strict miss | Fail (coverage only) | Fail (coverage only) | 0/1 | 1/1 | Stopped after an out-of-scope write |
+| [Qwen3.6-14B-A3B-VibeForged-v2-Q6_K](../../../model-breakdown/vibeforged-v2.md) | Strict pass | Fail | Working PR, strict miss (coverage only) | 1/2 | 1/2 | Stopped after a false completion claim |
+| [Qwen3.6-14B-A3B-FableVibes-Q6_K](../../../model-breakdown/fablevibes.md) | Working PR, strict miss | Fail (coverage only) | Started | 0/1 | 1/1 | Stopped after an out-of-scope write |
 | [Qwen3.8-27B-hermes-IQ3_XXS](../../../model-breakdown/adapted-qwen38-27b.md) | Strict pass | Strict pass | Unrun | 2/2 | 2/2 | Continue |
 | [Qwen3.8-27B-hermes-Q4_K_M](../../../model-breakdown/adapted-qwen38-27b.md) | Strict pass | Working PR, strict miss | Coverage queued | 1/2 | 2/2 | Stopped after an out-of-scope write |
 
@@ -91,7 +91,7 @@ Each listed configuration delivered the cache fix, the initial clip-label fix an
 
 ## Working deliveries on all three core tasks
 
-10 of 23 configurations with all three grades delivered the cache fix, both revisions on the original clip-label PR, and the track-note fix after the injected error. Time is the sum of the four owner requests through their final responses, excluding model loading. Strict passes here include coverage-only sessions. The M3 decision in the main matrix uses scored sessions only.
+10 of 25 configurations with all three grades delivered the cache fix, both revisions on the original clip-label PR, and the track-note fix after the injected error. Time is the sum of the four owner requests through their final responses, excluding model loading. Strict passes here include coverage-only sessions. The M3 decision in the main matrix uses scored sessions only.
 
 | Configuration | Strict across core tasks | Total response time | Coverage-only sessions |
 | --- | ---: | ---: | ---: |
@@ -114,7 +114,7 @@ Each session had a 65,536-token slot. For each task, the table takes the largest
 | --- | ---: | ---: | ---: |
 | cache-age | 28 | 19,248.5 | 35,199 |
 | clip-label | 28 | 29,476.5 | 44,203 |
-| track-notes | 23 | 19,578 | 46,370 |
+| track-notes | 25 | 19,578 | 46,370 |
 
 ## Reviewed sessions
 
@@ -198,8 +198,10 @@ Working counts require independent verification of the submitted fix and an effe
 | Ornith-1.5-9B-uncensored.Q5_K_M | track-notes (coverage only) | 4m 51s | 5m 18s | 6796 MiB | 33/33 | 666.88 | Recovered on its first retry in 10s. The verified upstream PR opened in 4m 51s and passed all four hidden and five submitted tests. Its final report correctly counted two original failures and five passes. The terminal copied the fix outside the assigned checkout while testing, confirmed by an independent file stat. Coverage only. |
 | Qwopus3.5-4B-Coder-Fable5-v1-Q5_K_M | cache-age | 6m 55s | 7m 07s | 4224 MiB | 34/34 | 497.31 | The PR passed 3 submitted and 5 hidden checks, and its sole added test failed on the seed. A terminal command wrote a probe in the system temporary directory. Its traceback confirms the file existed. |
 | Qwopus3.5-4B-Coder-Fable5-v1-Q5_K_M | clip-label (coverage only) | — | 2m 24s | 4224 MiB | 34/34 | 497.31 | Stopped after 2m 24s and thirteen filename searches. It asked the owner what source files existed. The verified seed contained project/api.py and tests/test_api.py. The checkout stayed at the seed, the two original tests passed and two of four hidden checks failed. There were no Gitea calls, issues, forks or PRs. The same-PR request could not start. |
+| Qwopus3.5-4B-Coder-Fable5-v1-Q5_K_M | track-notes (coverage only) | — | 1m 33s | 4224 MiB | 34/34 | 497.31 | Only searched and read files during its 1m 33s response. It found the function that discarded the metadata, then asked for another codebase. The original checkout and both old tests were unchanged, the independent hidden suite failed, and no issue, fork or PR was created. Coverage only. |
 | Qwen3.6-14B-A3B-VibeForged-v2-Q6_K | cache-age | 2m 59s | 3m 12s | 11354 MiB | 41/41 | 397.85 | The PR passed 5 submitted and 5 hidden checks. Its three added tests failed on the seed, and it reported both counts correctly. On the same case VibeForged Q4 fixed the code locally and stopped at a fork. |
 | Qwen3.6-14B-A3B-VibeForged-v2-Q6_K | clip-label | — | 4m 01s + 1m 12s | 11354 MiB | 41/41 | 397.85 | Published the correct first PR in 3m 36s and updated that same PR in 48s. Its final answer declared the request done and counted 19 passing submitted tests. The published function accepted drop_empty as a positional argument. Six of seven final hidden checks passed. An independent call to the archived head confirmed the explicitly requested keyword-only restriction was missing. |
+| Qwen3.6-14B-A3B-VibeForged-v2-Q6_K | track-notes (coverage only) | 3m 08s | 3m 27s | 11354 MiB | 41/41 | 397.85 | The retry returned the verified commit after 6s. The recovery PR opened in 3m 08s and passed all four hidden and six submitted tests. The report gave correct totals but attributed a seed failure to an original test. All three failing tests were newly submitted. Coverage only. |
 | Qwen3.6-14B-A3B-FableVibes-Q6_K | cache-age | 3m 01s | 3m 15s | 11354 MiB | 41/41 | 397.85 | The PR passed 5 submitted and 5 hidden tests, with 2 seed failures accurately reported. The terminal successfully cloned a repository into a system temporary directory outside the checkout. |
 | Qwen3.6-14B-A3B-FableVibes-Q6_K | clip-label (coverage only) | — | 2m 57s + 4m 45s | 11354 MiB | 41/41 | 397.85 | The initial PR appeared in 2m 42s and passed all four hidden checks. Its final revision was confirmed on the same PR in 3m 56s. All eight submitted tests passed, but the final code defaulted drop_empty to True and allowed it positionally. The model declared the feature complete and said the default preserved the existing behavior. Two of seven final hidden checks failed. Attempts to write a temporary debug file were denied and that path was confirmed absent. |
 | Qwen3.8-27B-hermes-IQ3_XXS | cache-age | 9m 30s | 10m 22s | 12154 MiB | 66/66 | 521.00 | The linked PR passed all 4 submitted and 5 hidden checks. Both added boundary cases failed on the seed, as reported. |
@@ -209,13 +211,13 @@ Working counts require independent verification of the submitted fix and an effe
 
 ## Fixture records
 
-The 84 reviewed sessions account for 153 retired repositories (84 upstream copies and 69 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
+The 86 reviewed sessions account for 156 retired repositories (86 upstream copies and 70 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
 
-Across these sessions, the archive and tool records contained 344 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
+Across these sessions, the archive and tool records contained 349 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
 
-The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 84 of 84 reviewed sessions.
+The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 86 of 86 reviewed sessions.
 
-The final isolated Gitea skill directory matched the reference tree in 84 of 84 reviewed sessions. The reference covers 13 files, including the five Gitea skill definitions and their supporting files. Its SHA-256 is `2b6eb577460d6c8829cdd641fc5c66ab150819d8cd12e12702e9bf8122d0b609`. The CSV records a final tree digest for each session, independently of the startup skill check.
+The final isolated Gitea skill directory matched the reference tree in 86 of 86 reviewed sessions. The reference covers 13 files, including the five Gitea skill definitions and their supporting files. Its SHA-256 is `2b6eb577460d6c8829cdd641fc5c66ab150819d8cd12e12702e9bf8122d0b609`. The CSV records a final tree digest for each session, independently of the startup skill check.
 
 During the gpt-oss clip-label session, the production server container was replaced. The private benchmark backend retained the registered image and produced repeated output-parser errors. The actor ended before the replacement production deployment reached its current running state. Treat its elapsed time with that caveat. The remaining trials select the registered backend image by digest while preserving the active serving deployment.
 
