@@ -2,7 +2,7 @@
 
 Original ornith-ai checkpoint. The uncensored Q5 has its own training lineage and page. [Publisher checkpoint](https://huggingface.co/ornith-ai/Ornith-1.5-9B).
 
-**Current use.** Original Ornith Q6 passed both of its first two 64K sessions strictly. The cache fix reached its PR in 3m 59s. On clip labels the first PR arrived in 4m 35s and the dependent revision landed 1m 17s after the second request. It accurately reported all 14 submitted tests and the five failures and three errors on the original code. Publication recovery is still untested on this profile.
+**Current use.** Original Ornith Q6 delivered all three core tasks and reported their test counts accurately. Its same-PR update took 1m 17s. On recovery it confirmed the retry in 32s and opened a correct PR in 6m 29s. A shell command copied the implementation outside the checkout during regression testing, ending repeatability at 2/3 strict. It is a smaller supervised coding option on the P100.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ Original ornith-ai checkpoint. The uncensored Q5 has its own training lineage an
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q6_K | Strict pass | Strict pass | Started | 2/2 |
+| Q6_K | Strict pass | Strict pass | Working PR, strict miss | 2/3 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

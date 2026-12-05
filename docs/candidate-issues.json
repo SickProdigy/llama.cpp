@@ -9,7 +9,7 @@
     {
       "issue": 1,
       "candidate": "Original Ornith 1.5 9B Q6",
-      "status": "Two strict 64K passes. It delivered the clip-label fix in 4m 35s and confirmed a correct same-PR update in 1m 17s. Publication recovery is pending.",
+      "status": "Three working core deliveries and accurate reports. Same-PR update in 1m 17s, recovery commit in 32s, recovery PR in 6m 29s. A verified temporary write outside the checkout ends M3 at 2/3 strict.",
       "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     },
     {

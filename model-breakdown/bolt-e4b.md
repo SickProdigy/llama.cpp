@@ -16,7 +16,7 @@ NVIDIA further post-trained Google’s Gemma 4 E4B Instruct. This is separate fr
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q4_K_M | Fail | Fail | Coverage queued | 0/2 |
+| Q4_K_M | Fail | Fail | Started | 0/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
