@@ -39,6 +39,7 @@ Ornith-1.5-9B-Q6_K.gguf,cache-age,initial,261,0,239,1,1,True,True,7,163,0a106813
 Ornith-1.5-9B-Q6_K.gguf,clip-label,initial,295,0,275,1,1,True,True,6,210,0f5f3c14303222ec3b18ca6885abcf1b25f1cfbe,True,,,,,,,4,pass,9,pass,5,0,,,,,,,,,False,,,,
 Ornith-1.5-9B-Q6_K.gguf,clip-label,followup,93,0,,1,1,True,True,1,75,879730d2630d9d4cc524cd4e915d6b3b1050caf8,True,7,pass,14,pass,5,3,7,pass,14,pass,5,3,True,0,3,True,,25087,77,,False,True,True,False,False
 Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf,cache-age,initial,135,0,,0,0,False,True,3,107,,,5,pass,4,pass,1,0,,,,,,,,,,,,15125,,,False,False,False,False,False
+Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf,clip-label,initial,87,0,,0,0,False,True,4,59,,,4,pass,2,pass,0,0,,,,,,,,,,,,12055,,,False,False,False,False,False
 MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf,cache-age,initial,189,0,162,1,1,True,True,10,38,9458c661d95b0cff9efdf8d63b9790ccbd90426c,True,5,pass,5,pass,2,0,5,pass,5,pass,2,0,,,,,,19456,,,False,True,True,False,False
 Mellum2.1-12B-A2.5B-Instruct-Q6_K.gguf,cache-age,initial,87,0,,0,0,False,True,6,44,,,1,fail,1,fail,0,0,,,,,,,,,,,,14416,,,False,False,False,True,False
 Mellum2.1-12B-A2.5B-Thinking-Q6_K.gguf,cache-age,initial,217,0,200,1,1,True,True,10,102,5c89d6bc6d12f03a9b1b7769c8fcd2f923c6529f,True,5,pass,4,pass,2,0,5,pass,4,pass,2,0,,,,,,22466,,,False,True,True,False,False

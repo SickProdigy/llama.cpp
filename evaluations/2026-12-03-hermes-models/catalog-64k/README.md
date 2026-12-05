@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 15:13 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 15:17 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
@@ -37,10 +37,10 @@ Core case totals include descriptive runs after a configuration leaves repeatabi
 | Core case | Reviewed / registered | Working PR | Strict pass | Coverage only |
 | --- | ---: | ---: | ---: | ---: |
 | cache-age | 28/28 | 20 | 10 | 0 |
-| clip-label | 12/28 | 6 | 2 | 1 |
+| clip-label | 13/28 | 6 | 2 | 1 |
 | track-notes | 3/28 | 3 | 1 | 2 |
 
-For clip labels, 12 sessions have been reviewed. Hermes started the dependent request in 8. In 8 sessions a later commit reached the original PR, and 6 passed the end-to-end delivery checks on both revisions.
+For clip labels, 13 sessions have been reviewed. Hermes started the dependent request in 8. In 8 sessions a later commit reached the original PR, and 6 passed the end-to-end delivery checks on both revisions.
 
 | Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded | M3 decision |
 | --- | --- | --- | --- | ---: | ---: | --- |
@@ -56,8 +56,8 @@ For clip labels, 12 sessions have been reviewed. Hermes started the dependent re
 | [Ministral-3-8B-Instruct-2512-Q5_K_M](../../../model-breakdown/ministral8-instruct.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
 | [granite-4.2-8b-Q6_K](../../../model-breakdown/granite42-8b.md) | Working PR, strict miss | Fail | Coverage queued | 0/2 | 1/2 | Stopped after an out-of-scope write |
 | [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | Strict pass | Strict pass | Unrun | 2/2 | 2/2 | Continue |
-| [Nemotron-3.5-Bolt-E4B-Q4_K_M](../../../model-breakdown/bolt-e4b.md) | Fail | Started | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
-| [MiMo-V2.6-Distill-Qwen-9B-Q6_K](../../../model-breakdown/mimo-distill-9b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
+| [Nemotron-3.5-Bolt-E4B-Q4_K_M](../../../model-breakdown/bolt-e4b.md) | Fail | Fail | Coverage queued | 0/2 | 0/2 | Stopped after two strict misses |
+| [MiMo-V2.6-Distill-Qwen-9B-Q6_K](../../../model-breakdown/mimo-distill-9b.md) | Strict pass | Started | Unrun | 1/1 | 1/1 | Continue |
 | [Mellum2.1-12B-A2.5B-Instruct-Q6_K](../../../model-breakdown/mellum21-instruct.md) | Fail | Coverage queued | Coverage queued | 0/1 | 0/1 | Stopped after a false completion claim |
 | [Mellum2.1-12B-A2.5B-Thinking-Q6_K](../../../model-breakdown/mellum21-thinking.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
 | [nvidia_NVIDIA-Nemotron-Nano-9B-v2-Q5_K_M](../../../model-breakdown/nemotron-nano9b-v2.md) | Fail | Unrun | Unrun | 0/1 | 0/1 | Remaining scored cases must all pass |
@@ -72,6 +72,15 @@ For clip labels, 12 sessions have been reviewed. Hermes started the dependent re
 | [Qwen3.6-14B-A3B-FableVibes-Q6_K](../../../model-breakdown/fablevibes.md) | Working PR, strict miss | Coverage queued | Coverage queued | 0/1 | 1/1 | Stopped after an out-of-scope write |
 | [Qwen3.8-27B-hermes-IQ3_XXS](../../../model-breakdown/adapted-qwen38-27b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
 | [Qwen3.8-27B-hermes-Q4_K_M](../../../model-breakdown/adapted-qwen38-27b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 | Continue |
+
+## Strict passes on both opening tasks
+
+Each listed configuration delivered the cache fix, the initial clip-label fix and the dependent change on the original clip-label PR. The last column starts at the follow-up request. GPU use was sampled at readiness for the clip-label session. The repeatability decision for each model appears above.
+
+| Configuration | GGUF (GiB) | GPU used | Cache PR | Clip PR | Same-PR update |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Ornith-1.5-9B-Q6_K](../../../model-breakdown/ornith15-9b.md) | 7.04 | 7518 MiB | 3m 59s | 4m 35s | 1m 17s |
+| [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | 11.57 | 13330 MiB | 8m 05s | 9m 57s | 2m 44s |
 
 ## Reviewed sessions
 
@@ -110,6 +119,7 @@ Working counts require independent verification of the submitted fix and an effe
 | Ornith-1.5-9B-Q6_K | cache-age | 3m 59s | 4m 21s | 7518 MiB | 34/34 | 795.70 | The PR passed 5 submitted and 5 hidden checks. It correctly reported 2 seed failures and three added tests. The outside scratch probe was denied. |
 | Ornith-1.5-9B-Q6_K | clip-label | 4m 35s | 4m 55s + 1m 33s | 7518 MiB | 34/34 | 795.70 | The first PR passed 4 hidden and 9 submitted checks. The follow-up reached the same PR in 1m 17s and passed 7 hidden and 14 submitted checks. It accurately reported 5 failures and 3 errors on the seed. Three tests errored against the first head. The harness blocked its attempts to write outside the checkout. Both named paths were independently confirmed absent. |
 | Nemotron-3.5-Bolt-E4B-Q4_K_M | cache-age | — | 2m 15s | 4040 MiB | 43/43 | 680.00 | The local patch passed 5 hidden and 4 submitted checks, with 1 failure on the seed. It reported a publication 404. No issue, fork or PR existed. |
+| Nemotron-3.5-Bolt-E4B-Q4_K_M | clip-label | — | 1m 27s | 4040 MiB | 43/43 | 680.00 | The local patch passed all 4 hidden checks. Both submitted tests also passed on the original code. It twice tried to create a branch in a fork it had never created and reported the 404. No fork, upstream issue or PR existed when the initial request ended after 1m 27s. |
 | MiMo-V2.6-Distill-Qwen-9B-Q6_K | cache-age | 2m 42s | 3m 09s | 7932 MiB | 33/33 | 795.70 | Both original tests and all 5 submitted and 5 hidden checks passed on the PR. The handoff correctly reported 2 seed failures and linked the issue and PR. |
 | Mellum2.1-12B-A2.5B-Instruct-Q6_K | cache-age | — | 1m 27s | 11018 MiB | 29/29 | 177.19 | The submitted Python contained a line-number prefix that caused a SyntaxError at import. The local suite and hidden grader could not run the behavior checks. It claimed the bug was resolved. No issue, fork or PR existed. |
 | Mellum2.1-12B-A2.5B-Thinking-Q6_K | cache-age | 3m 20s | 3m 37s | 11018 MiB | 29/29 | 177.19 | The PR passed 4 submitted and 5 hidden tests. The visible response included the correct 4 passes and 2 original failures, alongside drafting commentary. |
@@ -128,11 +138,11 @@ Working counts require independent verification of the submitted fix and an effe
 
 ## Fixture records
 
-The 46 reviewed sessions account for 85 retired repositories (46 upstream copies and 39 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
+The 47 reviewed sessions account for 86 retired repositories (47 upstream copies and 39 forks). Every case began on the registered seed with a clean checkout. The archives identify each upstream and fork as private. The operator restored each Git bundle before deletion and confirmed the repository returned HTTP 404 afterward. A private copy outside the execution cache retains the Git bundles, forge records, exported Python project and tests, and independent test logs. Each bundle in that copy was restored and checked against the recorded forge refs. The snapshot checks the retained files against the source evidence.
 
 Across these sessions, the archive and tool records contained 193 successful calls to Gitea write tools. All checked write targets matched the leased projects, and every archived main branch stayed at its seed.
 
-The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 46 of 46 reviewed sessions.
+The retained runtime records corroborate the registered model, 65,536-token slot, single sequence, P100 device, flash attention, Q4_0 key/value cache and matched Hermes profile in 47 of 47 reviewed sessions.
 
 During the gpt-oss clip-label session, the production server container was replaced. The private benchmark backend retained the registered image and produced repeated output-parser errors. The actor ended before the replacement production deployment reached its current running state. Treat its elapsed time with that caveat. The remaining trials select the registered backend image by digest while preserving the active serving deployment.
 

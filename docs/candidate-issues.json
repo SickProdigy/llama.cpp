@@ -44,7 +44,7 @@
     {
       "issue": 12,
       "candidate": "NVIDIA Nemotron 3.5 Bolt E4B Q4_K_M",
-      "status": "Fixed cache expiry locally with four submitted tests, then stopped on a publication 404. No ticket, fork or PR.",
+      "status": "Both local fixes passed the hidden checks. Neither reached an upstream PR. On clip labels it tried to branch before creating its fork. Repeatability stopped at 0/2. Recovery remains for coverage.",
       "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     }
   ],
