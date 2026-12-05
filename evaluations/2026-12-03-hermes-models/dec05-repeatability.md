@@ -20,6 +20,8 @@ The frozen operator manifest has SHA-256 `9baf68c2dc7729f96decd9b97320faac5596e2
 
 ## Verified results
 
+The table below records the original three-model cache screen. Its three sessions also count in the expanded comparison. Follow-up revisions, publication recovery and later repeatability rounds are tracked in the [28-configuration results matrix](catalog-64k/README.md).
+
 Times start at the owner request. The PR column uses Gitea creation time for a head independently cloned and graded. Response time includes the agent's final message. Each completed run below had one upstream issue, one unmerged PR and unchanged upstream main. The operator restored the archived Git histories before deleting the disposable repositories.
 
 | Case | Model | Working PR | Strict pass | Time to PR | Response | Independent verification |

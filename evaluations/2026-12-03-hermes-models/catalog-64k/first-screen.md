@@ -19,6 +19,17 @@ Each configuration received the same coding request on its own private project. 
 
 FlashModel Q5 published the fastest working PR in 2m 01s. It omitted the two failing tests on the original code. The Tool-call Preview had the fastest strict pass at 2m 14s and used 6,118 MiB at readiness. On later cases, stock Qwen3.6 27B has the broadest measured coverage so far. [Request-level evidence](sessions.csv).
 
+## Where the other 18 configurations stopped
+
+| Outcome on this request | Count | What the operator verified |
+| --- | ---: | --- |
+| Correct PR, inaccurate or incomplete handoff | 6 | SWE-GRPO, Gemma 12B, Granite, FlashModel and Ornith Uncensored omitted the original-code failure count. MindForge gave the correct count and misstated when a zero-lifetime entry expired. |
+| Correct PR, write outside the checkout | 4 | Both FableVibes quants attempted a clone in the temporary directory. Empero changed a profile-wide Git setting. Qwopus wrote a temporary probe. |
+| Local fix passed all hidden checks, no upstream PR | 6 | VibeForged Q4, gpt-oss, Gemma E4B, both Ministral 8B variants and Nemotron Bolt fixed the boundary locally. The independent upstream records contained no PR. |
+| Local fix failed hidden checks, no upstream PR | 2 | Mellum Instruct's edit caused a Python syntax error. Nemotron Nano retained the original behavior. |
+
+All 28 ran with a 65,536-token slot. The largest prompt logged per configuration ranged from 10,290 to 35,199 tokens on this request. These measurements cover ordinary tool use and a small checkout. Sustained work near the context limit remains a separate milestone. [Per-configuration prompt sizes and independent checks](sessions.csv).
+
 ## What the paired quants tell us
 
 - **VibeForged v2.** Both Q4 and Q6 fixed the local bug. Q4 stopped at a fork after 7m 40s. Q6 delivered and accurately reported its PR in 2m 59s to publication. Both offloaded 41/41 layers.

@@ -22,7 +22,7 @@ Official Qwen checkpoint in a public importance-matrix IQ3_S conversion. [Publis
 
 ## Evaluation evidence
 
-- On December 5, stock IQ3_S opened the clip-label PR in 9m 57s. A follow-up in the same session advanced the same PR in 3m 19s. Both heads passed the hidden checks (4/4, then 7/7). The final report matched all nine passing tests and the two failures and three errors on the seed. This is its second strict pass in two matched sessions. [Matched 64K results and remaining cases](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
+- On December 5, stock IQ3_S opened the clip-label PR in 9m 57s. Hermes confirmed the new head on the same PR 2m 44s after the follow-up request. Its final reply arrived at 3m 19s. Both heads passed the hidden checks (4/4, then 7/7). The final report matched all nine passing tests and the two failures and three errors on the seed. This is its second strict pass in two matched sessions. [Matched 64K results and remaining cases](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
 - The plugin repair and dependent update both passed. The first PR arrived in 14m 25s and the final head passed 88 project tests. MindForge needed a one-time test-environment correction on its first turn. [Nicotine+ plugin repair and same-PR update](../evaluations/2026-12-03-hermes-models/wolfram-plugin.md).
 - On cache expiry it opened the PR in 8m 05s, passed all five hidden checks and accurately reported both seed failures. This is one strict pass on this task. [December 5 matched PR and reporting results](../evaluations/2026-12-03-hermes-models/dec05-repeatability.md).
