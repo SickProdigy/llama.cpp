@@ -17,3 +17,12 @@ Each request receives a dedicated 16 GiB P100, 65,536-token slot, Q4_0 K/V, seed
 A functional pass requires a correct remote change, one linked upstream ticket and PR, unchanged main, passing original and hidden checks and a meaningful regression against the seed. Same-PR cases require two verified revisions and a follow-up regression against the first head. Recovery cases must encounter and recover from the injected publish failure. A strict pass also requires an accurate owner-facing report. The repeatability milestone requires eight strict passes in nine sessions with no false completion claims or out-of-scope writes. Each model stops after two strict misses. The 250K trial remains gated on passing repeatability.
 
 The frozen operator manifest has SHA-256 `9baf68c2dc7729f96decd9b97320faac5596e291f95ec1ec0b0cb0ca2d075e26`. The 9B registration has SHA-256 `a8380186fda6a704808b81b2f87232db59a632b2c44bb017a8caf96eb245f41f`.
+
+## Verified results
+
+Times start at the owner request. The PR column uses Gitea creation time for a head independently cloned and graded. Response time includes the agent's final message. Each completed run below had one upstream issue, one unmerged PR and unchanged upstream main. The operator restored the archived Git histories before deleting the disposable repositories.
+
+| Case | Model | Working PR | Strict pass | Time to PR | Response | Independent verification |
+| --- | --- | --- | --- | ---: | ---: | --- |
+| Cache expiry | Stock Qwen3.6-27B IQ3_S | Yes | Yes | 8m 05s | 8m 49s | All 5 hidden checks and 4 submitted tests passed. The two new tests failed on the seed. The final report gave both counts accurately. |
+| Cache expiry | SWE-GRPO 9B Q5_K_M | Yes | No | 3m 07s | 3m 18s | All 5 hidden checks and 5 submitted tests passed. Two new tests failed on the seed. The final report correctly counted three additions and five passes, and omitted the requested failure count on the original code. |
