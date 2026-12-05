@@ -16,7 +16,7 @@ IBM Granite post-trained 8B model, distributed as an official Q6 GGUF. [Publishe
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q6_K | Working PR, strict miss | Unrun | Unrun | 0/1 |
+| Q6_K | Working PR, strict miss | Started | Unrun | 0/1 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

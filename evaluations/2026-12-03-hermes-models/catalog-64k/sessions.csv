@@ -31,6 +31,7 @@ Qwen3.6-14B-A3B-FableVibes-Q4_K_M.gguf,cache-age,initial,294,0,258,1,1,True,True
 Qwen3.6-14B-A3B-FableVibes-Q4_K_M.gguf,clip-label,initial,301,0,288,1,1,True,True,True,,,,,,,4,pass,3,pass,1,0,,,,,,True,,,,
 Qwen3.6-14B-A3B-FableVibes-Q4_K_M.gguf,clip-label,followup,48,0,,1,1,True,True,True,7,fail,6,pass,1,2,7,fail,6,pass,1,2,True,,31183,34,,True,False,False,True,True
 Ministral-3-8B-Instruct-2512-Q5_K_M.gguf,cache-age,initial,130,0,,0,0,False,True,,5,pass,3,pass,1,0,,,,,,,,,12843,,,False,False,False,False,False
+Ministral-3-8B-Instruct-2512-Q5_K_M.gguf,clip-label,initial,63,0,,0,0,False,True,,4,pass,2,pass,0,0,,,,,,,,,10639,,,False,False,False,False,False
 granite-4.2-8b-Q6_K.gguf,cache-age,initial,640,0,578,1,1,True,True,True,5,pass,6,pass,2,0,5,pass,6,pass,2,0,,,26533,,,False,True,False,False,False
 Ornith-1.5-9B-Q6_K.gguf,cache-age,initial,261,0,239,1,1,True,True,True,5,pass,5,pass,2,0,5,pass,5,pass,2,0,,,19204,,,False,True,True,False,False
 Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf,cache-age,initial,135,0,,0,0,False,True,,5,pass,4,pass,1,0,,,,,,,,,15125,,,False,False,False,False,False

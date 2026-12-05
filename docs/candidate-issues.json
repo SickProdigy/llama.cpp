@@ -38,7 +38,7 @@
     {
       "issue": 6,
       "candidate": "Ministral3 8B Instruct Q5",
-      "status": "Fixed cache expiry locally but requested a commit on a missing fork. No upstream PR.",
+      "status": "Fixed cache expiry and clip labels locally. Neither session delivered an upstream PR. Repeatability stopped at 0/2. The recovery case remains for coverage.",
       "report": "evaluations/2026-12-03-hermes-models/catalog-64k/README.md"
     },
     {
