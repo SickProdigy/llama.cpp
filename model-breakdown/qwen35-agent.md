@@ -2,7 +2,7 @@
 
 armand0e community Qwen3.5-9B agent checkpoint.
 
-**Current use.** Armand Q5 delivered both matched tasks and passed the cache case strictly. The clip-label follow-up reached the original PR in 52s and passed all seven final hidden checks. The handoff omitted the original-code failure counts and misdescribed one output from the original parser. Its 1/2 strict score leaves no further misses available at the 8/9 gate.
+**Current use.** Armand Q5 delivered all three core changes, including both revisions on the original PR. Its recovery commit succeeded 11s after the fault and the PR opened in 2m 40s. It reported five passing tests but omitted the one original-code failure. Missing failure counts on two handoffs stopped repeatability at one strict pass in three sessions.
 
 ## GGUF artifacts
 
@@ -16,7 +16,7 @@ armand0e community Qwen3.5-9B agent checkpoint.
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q5_K_M | Strict pass | Working PR, strict miss | Started | 1/2 |
+| Q5_K_M | Strict pass | Working PR, strict miss | Working PR, strict miss | 1/3 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 

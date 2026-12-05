@@ -16,7 +16,7 @@ am17an’s multi-turn tool-call preview, also labeled 9b-v5s1 in the GGUF filena
 
 | Quant | Cache expiry | Same-PR change | Publication recovery | M3 strict / graded |
 | --- | --- | --- | --- | ---: |
-| Q4_K_M | Strict pass | Fail | Coverage queued | 1/2 |
+| Q4_K_M | Strict pass | Fail | Started | 1/2 |
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
