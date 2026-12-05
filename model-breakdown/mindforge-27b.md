@@ -22,3 +22,5 @@ centre-for-swe post-trained Qwen3.6-27B. SickProdigy converted the checkpoint to
 Related models include [Qwen3.6-27B](qwen36-27b.md) and [Qwen3.5-9B](qwen35-9b.md).
 
 [All models and comparison criteria](README.md)
+
+In the expanded 64K comparison it delivered both clip-label revisions on the same PR, passing 4/4 and 7/7 hidden cases. Its follow-up reported six passing tests and omitted the required breakdown on the seed. This was its second strict miss in two sessions, despite two working contributions. Further core coverage is descriptive. [Matched coverage and timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md)

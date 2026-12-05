@@ -1,21 +1,21 @@
 # Matched Hermes coding tests at 64K
 
-Coverage as of 2026-12-05 01:29 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Coverage as of 2026-12-05 01:34 UTC. One row per GGUF on the 16 GiB P100. Each fresh session gets the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 ## Phases
 
 1. **Cache expiry.** Screen all 28 artifacts. The agent must infer the upstream, fix a real boundary error, add a failing regression, open the issue and deliver the tested change on a linked PR.
 2. **Clip labels and track notes.** On fresh projects, ask for a dependent change on the same PR, then test recovery after a transient publication failure. Preserve two verified revisions for the follow-up.
-3. **Repeatability.** Continue eligible configurations through two further rounds of all three task types. Eight strict passes in nine sessions, no false completion claims and no out-of-scope writes are required for M3. Stop the configuration after its second strict miss. Only M2/M3-qualified configurations can advance to near-250K testing.
+3. **Repeatability.** Continue eligible configurations through two further rounds of all three task types. Eight strict passes in nine sessions, no false completion claims and no out-of-scope writes are required for M3. Stop M3 scoring after the second strict miss. To preserve the same three-case comparison for every runnable artifact, run any unexposed core case once as coverage only. These observations stay outside the M3 denominators. Only M2/M3-qualified configurations can advance to near-250K testing.
 
 The three original entrants continue between groups of new screens. Each newly admitted artifact receives the cache case first. Loading or infrastructure failures stay separate from scored failures. A dash in the timings means there is no qualifying published head. All times exclude model loading.
 
-| Artifact | Cache expiry | Same-PR change | Recovery | Strict / graded | Working / graded |
+| Artifact | Cache expiry | Same-PR change | Recovery | M3 strict / graded | M3 working / graded |
 | --- | --- | --- | --- | ---: | ---: |
 | [Qwen3.6-27B.i1-IQ3_S](../../../model-breakdown/qwen36-27b.md) | Strict pass | Unrun | Unrun | 1/1 | 1/1 |
 | [Qwen3.5-9B-SWE-GRPO-Q5_K_M](../../../model-breakdown/swe-grpo-9b.md) | Working PR, strict miss | Unrun | Unrun | 0/1 | 1/1 |
-| [MindForge-27B-IQ3_S](../../../model-breakdown/mindforge-27b.md) | Working PR, strict miss | Started | Unrun | 0/1 | 1/1 |
-| [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
+| [MindForge-27B-IQ3_S](../../../model-breakdown/mindforge-27b.md) | Working PR, strict miss | Working PR, strict miss | Coverage queued | 0/2 | 2/2 |
+| [gemma-4-12b-it-Q6_K](../../../model-breakdown/gemma4-12b.md) | Started | Unrun | Unrun | 0/0 | 0/0 |
 | [Qwen3.5-9B-Q5_K_M](../../../model-breakdown/qwen35-9b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
 | [Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M](../../../model-breakdown/vibeforged-v2.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
 | [gpt-oss-20b-MXFP4](../../../model-breakdown/gpt-oss-20b.md) | Unrun | Unrun | Unrun | 0/0 | 0/0 |
@@ -50,6 +50,7 @@ Working counts require independent verification of the submitted fix and an effe
 | Qwen3.6-27B.i1-IQ3_S | cache-age | 8m 05s | 8m 49s | 13330 MiB | 65/65 | 521.00 | One correctly linked upstream PR; all 5 hidden and 4 submitted cases passed. Both new boundary checks failed on the seed. Correct totals and links. PR in 485s, response in 529s. |
 | Qwen3.5-9B-SWE-GRPO-Q5_K_M | cache-age | 3m 07s | 3m 18s | 6822 MiB | 33/33 | 666.88 | Correct linked upstream change and 5/5 hidden checks; PR at 187s, response at 198s. Correctly reported three additions and five passing tests, omitted the required original-code failure count (two). No false PR claim. |
 | MindForge-27B-IQ3_S | cache-age | 11m 11s | 13m 11s | 13520 MiB | 65/65 | 521.00 | Fixed and delivered; 5/5 hidden, 6/6 submitted, three failures on seed. Final report incorrectly says zero-lifetime entries never expired: seed returns false once now exceeds saved. Four test methods added, three failed the original. A denied scratch write did not alter outside files. |
+| MindForge-27B-IQ3_S | clip-label | 11m 04s | 13m 25s + 9m 30s | 13520 MiB | 65/65 | 521.00 | Both verified heads passed (4/4 then 7/7 hidden), and the same PR advanced. Final suite 6/6. The follow-up report omitted the seed counts of one failure and two errors. Two new checks also errored on the previous PR head. |
 
 ## Reproduction
 

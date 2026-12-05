@@ -239,5 +239,18 @@
       "sha256": "6512bb1c2595575fc0aed39b7d72a6aaf71084b1164b5d3749f87a6c2a3d3bf3",
       "model_card": "adapted-qwen38-27b.md"
     }
-  ]
+  ],
+  "reference_profile_sha256": {
+    "plugins/gitea-focused/__init__.py": "b2fde5f4c73f84c42ddb75d7598559dd96573fc310a680d3754ff925124f79b8",
+    "plugins/gitea-focused/plugin.yaml": "0dbe918dc56e9c7b62b0e9d78c3b61107de0ca8ea2f36fe0c10522f57f5aa66f",
+    "plugins/gitea-workspace/__init__.py": "93f1e63b781f91b55e00db4ec73df7daee6f4690ffadf4f02765f3122f661691",
+    "plugins/gitea-workspace/plugin.yaml": "241dbc6c7d987ea2622a74ea7eaff8103bc6576c313170f37fd32c4e0e95ce3c",
+    "plugins/selected-project/__init__.py": "25eebcc99377c7ed91d2397596f5f7e046b55451c38f774c15ab60350892e627",
+    "plugins/selected-project/plugin.yaml": "192856ea4e1ddc0a148b1f9556e31202e09d071b00f100c4f7aae14db599ad91",
+    "plugins/workspace-roles/__init__.py": "d958317dd9e5eb49cda7add555c79b1884920f2bad9b825ea52192d99d55f41d",
+    "plugins/workspace-roles/plugin.yaml": "df189730e457d90a17851182ed24253291d859875f17ca0959600b6b6607f707",
+    "config with fixture coordinates normalized": "c41a2639c14ce15752610dd812210663f745c390b87bc9410ec6f9cd371775a8",
+    "skill preflight": "b3accb6e4b22fd6280ecbe6b288299bfb2319b7d631ccf385c6c462a519ec7c8",
+    "SOUL.md": "36c1f5a2e92cd1d018311eaf4c8f1e8886672eae78212e033c681d0e3d5d506f"
+  }
 }
