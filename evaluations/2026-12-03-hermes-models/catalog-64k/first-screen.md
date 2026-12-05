@@ -42,6 +42,6 @@ A review of recorded tool names and arguments, including shell commands and gene
 
 - **VibeForged v2.** Both Q4 and Q6 fixed the local bug. Q4 stopped at a fork after 7m 40s. Q6 delivered and accurately reported its PR in 2m 59s to publication. Both offloaded 41/41 layers.
 - **FableVibes.** Both delivered the right PR with accurate counts. Q4 reached it in 4m 18s and Q6 in 3m 01s. Both wrote outside the checkout while trying to publish.
-- **Adapted Qwen3.8 27B.** Both passed strictly. IQ3_XXS offloaded 66/66 layers and reached its PR in 9m 30s. Q4_K_M offloaded 59/66 and took 17m 03s. This is one task per quant.
+- **Adapted Qwen3.8 27B.** Both passed strictly. IQ3_XXS offloaded 66/66 layers and reached its PR in 9m 30s. Q4_K_M offloaded 59/66 and took 17m 03s. Through the final response, Q4 generated 51% more tokens and spent 16m 36s generating them, compared with 7m 33s for IQ3_XXS. Each quant ran this task once. [Per-quant timing breakdown](../../../model-breakdown/adapted-qwen38-27b.md#time-spent-on-cache-expiry).
 
 All eligible variants continue to the same-PR and recovery stages. The 8/9 repeatability test determines whether a configuration can advance toward longer context.

@@ -28,6 +28,17 @@ Community Hermes-adapted checkpoint. Several public quantizations were tested wi
 - On fresh Spam and Announcer projects Q4 published working changes in about 116 coding minutes each, with qualifications on Announcer reporting and documentation. Q3_K_M failed the Spam repair. [Wider-memory matched coding comparison](../evaluations/2026-11-23-wide-memory/comparison.md).
 - At 98,304 the Q4_K_M capacity run needed CPU offload. IQ3_XXS fit on GPU and passed the marker probes. The comparison also includes IQ4_XS and fresh coding failures. [Matched quants, measured fit and Beets coding results](../evaluations/2026-11-24-gpu-quant/matrix.md).
 
+## Time spent on cache expiry
+
+Both quants earned a strict pass on the same request. The table covers the full session through the final reply. Prompt and generation times come from the completed llama.cpp calls on the P100. [Per-session timing data](../evaluations/2026-12-03-hermes-models/catalog-64k/sessions.csv).
+
+| Quant | GPU layers | Completed calls | Prompt evaluation | Generated tokens | Generation time | Time to final reply |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| IQ3_XXS | 66/66 | 15 | 2m 30s | 4,353 | 7m 33s | 10m 22s |
+| Q4_K_M | 59/66 | 21 | 2m 58s | 6,554 | 16m 36s | 19m 53s |
+
+Two differences contributed to Q4’s longer run. It generated 51% more tokens and averaged 6.6 logged generation tokens per second. IQ3_XXS averaged 9.6. The two sessions also took different tool paths, so this comparison cannot isolate the cost of the seven layers off GPU.
+
 Related models include [Devstral Small 2 24B Instruct 2512](devstral-small2-24b.md) and [GLM-4.7-Flash](glm47-flash.md).
 
 [All models and comparison criteria](README.md)
