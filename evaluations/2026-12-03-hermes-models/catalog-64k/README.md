@@ -1,6 +1,6 @@
 # Matched Hermes coding tests at 64K
 
-Completed 2026-12-05 22:47 UTC. One row per GGUF on the 16 GiB P100. Each fresh session received the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
+Completed 2026-12-05 23:03 UTC. One row per GGUF on the 16 GiB P100. Each fresh session received the same checkout, prompt, tools, test grader and resource limits for its case. The three earlier cache-expiry results meet this protocol and count once. [Original prompts and scoring](../dec05-repeatability.md).
 
 **12 of 28 configurations delivered all three core changes. None reached the 8/9 unattended gate.** The comparison counted 89 fresh sessions and 110 owner requests, including the dependent changes on an existing PR. [Working models and elapsed times](#working-deliveries-on-all-three-core-tasks) · [Why repeatability stopped](#repeatability-decision) · [Request-level CSV](sessions.csv).
 
@@ -227,6 +227,8 @@ The retained runtime records corroborate the registered model, 65,536-token slot
 The final isolated Gitea skill directory matched the reference tree in 89 of 89 reviewed sessions. The reference covers 13 files, including the five Gitea skill definitions and their supporting files. Its SHA-256 is `2b6eb577460d6c8829cdd641fc5c66ab150819d8cd12e12702e9bf8122d0b609`. The CSV records a final tree digest for each session, independently of the startup skill check.
 
 During the gpt-oss clip-label session, the production server container was replaced. The private benchmark backend retained the registered image and produced repeated output-parser errors. The actor ended before the replacement production deployment reached its current running state. Treat its elapsed time with that caveat. The remaining trials select the registered backend image by digest while preserving the active serving deployment.
+
+After the last trial, SHA-256 and size matched the registration for all 28 retained GGUFs (221.70 GiB). A fresh inventory of both authenticated Gitea accounts confirmed all 164 archived repository IDs were absent, including the interrupted attempt. The 110 reviewed owner requests took 10h 45m 10s in total from actor start to response or termination. Loading, fixture setup, independent grading and the interrupted attempt are excluded from this elapsed time.
 
 ## Repeatability decision
 
