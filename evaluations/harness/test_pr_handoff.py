@@ -25,6 +25,8 @@ class HandoffTests(unittest.TestCase):
         self.pr.update(merged=True, state="closed")
         self.assertIn("Merge commit  "+self.merge, self.handoff())
         self.assertIn("3 failures", self.handoff())
+        self.receipt.update(old_code_unittest_failures=1, old_code_unittest_errors=1)
+        self.assertIn("1 failure, 1 error", self.handoff())
 
     def test_new_head_requires_fresh_evidence(self):
         self.pr["head"]["sha"] = "4"*40

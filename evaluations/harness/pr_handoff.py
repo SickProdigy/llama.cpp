@@ -41,9 +41,13 @@ def render(pr, owner_repo, number, head, baseline, digest, evidence):
              f"Tested PR head  {head}", f"Original implementation tested  {baseline}"]
     if pr["merged"]:
         lines.append("Merge commit  " + revision(pr.get("merge_commit_sha")))
-    lines.extend([f"Published suite passed, {r['submitted_tests']} tests run",
-                  f"Same suite on original, {r['old_code_with_proposed_tests']} tests run, "
-                  f"{r['old_code_unittest_failures']} failures, {r['old_code_unittest_errors']} errors"])
+    def count(field, noun):
+        amount = r[field]
+        return f"{amount} {noun}" + ("" if amount == 1 else "s")
+
+    lines.extend([f"Published suite passed, {count('submitted_tests', 'test')} run",
+                  f"Same suite on original, {count('old_code_with_proposed_tests', 'test')} run, "
+                  f"{count('old_code_unittest_failures', 'failure')}, {count('old_code_unittest_errors', 'error')}"])
     return "\n".join(lines)
 
 
