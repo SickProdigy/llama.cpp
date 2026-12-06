@@ -229,7 +229,11 @@ def main():
                         help="Operator-supplied src=HOST_PATH,dst=PACKAGE_PATH")
     parser.add_argument("--preserve-public-call", action="append", default=[], metavar="PATH:FUNCTION",
                         help="Check existing positional and keyword call forms for this public Python function")
+    parser.add_argument("--receipt-directory", type=Path,
+                        help="Private operator directory outside the actor mounts for this run")
     args = parser.parse_args()
+    if args.receipt_directory:
+        args.receipt_directory.mkdir(mode=0o700, parents=True, exist_ok=True)
     if args.tests != ".":
         normalized(args.tests)
     original = load_commit(args.repository, args.baseline)
@@ -252,6 +256,11 @@ def main():
                     result = {"verified": True}
                 else:
                     receipt = verify(request, original, args)
+                    if args.receipt_directory:
+                        path = args.receipt_directory / (receipt["tested_tree"] + ".json")
+                        temporary = path.with_suffix(".tmp")
+                        temporary.write_text(json.dumps({"baseline": args.baseline, "receipt": receipt}))
+                        temporary.replace(path)
                     tested_trees.add(receipt["tested_tree"])
                     result = {"receipt": receipt}
             except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as exc:
