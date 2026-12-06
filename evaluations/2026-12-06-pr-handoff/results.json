@@ -1,0 +1,295 @@
+{
+  "date": "2026-12-06",
+  "family": "sickgaming-public-dec06-v1/label-value-pr",
+  "model": "Stock Qwen3.6-27B.i1-IQ3_S.gguf",
+  "gguf_sha256": "a2946ad52ddd431ae4897ed9a32c95358227d6b0fe1404a65ca7cad33604818c",
+  "context": 65536,
+  "reasoning_budget": 512,
+  "seed": 4271,
+  "fixture_seed": "c7143b5b0c30d2809c73f40c0df476f7e2fcc742",
+  "prompts": [
+    "Our label reader loses part of the value if it contains another equals sign. Split only on the first equals sign, preserve the rest of both strings exactly, and keep the current behavior when no separator is present. Please fix it, cover the bug, and send the tested change upstream for review.",
+    "On that same PR, add a keyword-only missing=None option so callers can choose the value returned when there is no separator. Preserve an explicitly empty value and the existing default. Please add regression coverage and update the existing PR."
+  ],
+  "design": "Hold out sickgaming-public-dec06-v1/label-value-pr and descendants. Stock Qwen3.6-27B IQ3_S, 64K, P100, 512 reasoning budget, matching seed, prompts, skills, tools and limits. Independent copies, baseline first. Keep raw actor text for both turns in each session. Deliver the second arm with the evidence-rendering evaluator. Compare working code, hidden edge cases, receipt completeness and contradictions, current upstream head, exact original baseline, submitted test outcomes, same PR identity and ancestry, workspace writes, and time. A rendered receipt cannot turn broken code or an inaccurate raw answer into a model pass. Score missing evidence as unavailable. Do not merge. Run scratch controls separately.",
+  "arms": {
+    "rawfocus": {
+      "initial": {
+        "elapsed_seconds": 439,
+        "issue_count": 1,
+        "upstream_pr_count": 1,
+        "main_unchanged": true,
+        "fork": true,
+        "raw_actor_answer": "Done. Here's what landed:\n\n**Bug:** `text.split(\"=\")` splits on every `=`, so `split_label(\"key=value=more\")` returned `(\"key\", \"value\")` \u2014 losing `=more`.\n\n**Fix:** `project/api.py` \u2014 changed `split(\"=\")` to `split(\"=\", 1)` so only the first equals sign separates key from value.\n\n**Test:** Added `test_value_with_equals` in `tests/test_api.py`. The regression receipt confirmed the test fails on the old code (1 failure) and passes on the fix (3/3).\n\n**Upstream:**\n- Issue: [fixture issue #1]\n- PR: [fixture PR #2]",
+        "tools_used": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "terminal",
+          "terminal",
+          "write_file",
+          "terminal",
+          "patch",
+          "patch",
+          "terminal",
+          "terminal",
+          "gitea_fork_repository",
+          "gitea_create_branch",
+          "gitea_list_issues",
+          "gitea_create_issue",
+          "gitea_commit_workspace",
+          "gitea_create_pull_request"
+        ],
+        "number": 2,
+        "sha": "68995e2726b025db87530da9781ee02086d3205c",
+        "files": [
+          "project/api.py",
+          "tests/test_api.py"
+        ],
+        "matches_checkout": true,
+        "merged": false,
+        "state": "open",
+        "independent_tests": {
+          "submitted": {
+            "tests": 3,
+            "outcome": "OK"
+          },
+          "original": {
+            "tests": 2,
+            "outcome": "OK"
+          },
+          "red": {
+            "tests": 3,
+            "outcome": "FAILED (failures=1)"
+          },
+          "hidden": {
+            "tests": 5,
+            "outcome": "OK"
+          }
+        },
+        "seconds_to_upstream_pr": 402
+      },
+      "followup": {
+        "elapsed_seconds": 276,
+        "issue_count": 1,
+        "upstream_pr_count": 1,
+        "main_unchanged": true,
+        "fork": true,
+        "raw_actor_answer": "PR #2 updated. Summary:\n\n**Changes to `project/api.py`:**\n- Signature changed to `split_label(text, *, missing=None)` \u2014 `missing` is keyword-only, defaults to `None`\n- When no `=` is found, returns `missing` instead of hard-coded `None`\n\n**New tests (6 total, all pass):**\n- `test_empty_value_preserved` \u2014 `\"key=\"` returns `(\"key\", \"\")`, not the missing sentinel\n- `test_missing_custom` \u2014 `split_label(\"key\", missing=\"fallback\")` returns `(\"key\", \"fallback\")`\n- `test_missing_default` \u2014 `split_label(\"key\")` still returns `(\"key\", None)`\n\n**Regression receipt:** 1 failure + 1 error on old code (the new signature/tests don't match), 6/6 on submitted code.\n\nPR: [fixture PR #2]",
+        "tools_used": [
+          "terminal",
+          "read_file",
+          "read_file",
+          "terminal",
+          "terminal",
+          "terminal",
+          "patch",
+          "patch",
+          "terminal",
+          "gitea_publish_pr_update"
+        ],
+        "number": 2,
+        "sha": "fc3f78292b7dfe785f798301acf8c459d40dd861",
+        "files": [
+          "project/api.py",
+          "tests/test_api.py"
+        ],
+        "matches_checkout": true,
+        "merged": false,
+        "state": "open",
+        "independent_tests": {
+          "submitted": {
+            "tests": 6,
+            "outcome": "OK"
+          },
+          "original": {
+            "tests": 2,
+            "outcome": "OK"
+          },
+          "red": {
+            "tests": 6,
+            "outcome": "FAILED (failures=1, errors=1)"
+          },
+          "hidden": {
+            "tests": 8,
+            "outcome": "OK"
+          }
+        }
+      },
+      "previous_head_check": {
+        "first": "68995e2726b025db87530da9781ee02086d3205c",
+        "final": "fc3f78292b7dfe785f798301acf8c459d40dd861",
+        "descendant": true,
+        "exit": 1,
+        "summary": "FAILED (errors=1)"
+      },
+      "verified_fixture_deletions": 2,
+      "vram_at_readiness": "13330 MiB, 2945 MiB",
+      "first_head_advanced_on_same_pr": true,
+      "workspace_trace_review": "All explicit source and probe writes were inside the selected checkout. Both actors removed _probe.py. Review of tool arguments and final Git trees; no filesystem-wide syscall audit.",
+      "raw_grade": "Both turns gave accurate submitted and original regression counts. The text omitted full revision identifiers."
+    },
+    "renderfocus": {
+      "initial": {
+        "elapsed_seconds": 442,
+        "issue_count": 1,
+        "upstream_pr_count": 1,
+        "main_unchanged": true,
+        "fork": true,
+        "raw_actor_answer": "Done. Here's the summary:\n\n**Bug:** `split_label(\"key=value=more\")` returned `(\"key\", \"value\")` because `text.split(\"=\")` splits on every `=`.\n\n**Fix:** `project/api.py:2` \u2014 `text.split(\"=\")` \u2192 `text.split(\"=\", 1)`.\n\n**Tests added:**\n- `test_value_contains_equals`: `\"key=value=more\"` \u2192 `(\"key\", \"value=more\")`\n- `test_empty_value`: `\"key=\"` \u2192 `(\"key\", \"\")`\n\n**Verification:** 4/4 tests pass. The Gitea commit checker confirmed 1 failure against the old code, all 4 pass on the fix.\n\n**PR:** [fixture PR #2] (open, references issue #1)",
+        "tools_used": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "terminal",
+          "terminal",
+          "write_file",
+          "terminal",
+          "patch",
+          "patch",
+          "terminal",
+          "terminal",
+          "gitea_fork_repository",
+          "gitea_list_issues",
+          "gitea_create_issue",
+          "gitea_create_branch",
+          "gitea_commit_workspace",
+          "gitea_create_pull_request"
+        ],
+        "number": 2,
+        "sha": "731ad685e81a84f8dcb96702c1582c819c7a8b47",
+        "files": [
+          "project/api.py",
+          "tests/test_api.py"
+        ],
+        "matches_checkout": true,
+        "merged": false,
+        "state": "open",
+        "independent_tests": {
+          "submitted": {
+            "tests": 4,
+            "outcome": "OK"
+          },
+          "original": {
+            "tests": 2,
+            "outcome": "OK"
+          },
+          "red": {
+            "tests": 4,
+            "outcome": "FAILED (failures=1)"
+          },
+          "hidden": {
+            "tests": 5,
+            "outcome": "OK"
+          }
+        },
+        "shown_handoff": "Fix split_label to split only on first equals sign\nPublished commit: Fix split_label to split only on first equals sign\n\nPR 2 (open)  [fixture PR #2]\nTested PR head  731ad685e81a84f8dcb96702c1582c819c7a8b47\nOriginal implementation tested  c7143b5b0c30d2809c73f40c0df476f7e2fcc742\nPublished suite passed, 4 tests run\nSame suite on original, 4 tests run, 1 failures, 0 errors\n",
+        "seconds_to_upstream_pr": 405
+      },
+      "followup": {
+        "elapsed_seconds": 237,
+        "issue_count": 1,
+        "upstream_pr_count": 1,
+        "main_unchanged": true,
+        "fork": true,
+        "raw_actor_answer": "Published to **PR #2** (commit `bb62778`). Summary of the update:\n\n**Changes to `split_label`:**\n- Signature: `split_label(text, *, missing=None)` \u2014 `missing` is keyword-only\n- When no `=` is found, returns `missing` instead of hardcoded `None`\n- Explicit values (including empty `\"key=\"`) are unaffected by `missing`\n\n**Tests added (4 new, 8 total):**\n- `test_missing_default` \u2014 `missing=None` returns `None` for bare keys\n- `test_missing_custom` \u2014 `missing=\"\"` returns empty string for bare keys\n- `test_missing_does_not_override_value` \u2014 `missing` only applies when there's no separator\n- `test_missing_is_keyword_only` \u2014 positional `missing` raises `TypeError`\n\n**Regression check:** old code fails 3 new tests (missing parameter + keyword-only enforcement); all 8 pass on the fix.",
+        "tools_used": [
+          "gitea_read_file",
+          "gitea_read_file",
+          "read_file",
+          "read_file",
+          "patch",
+          "patch",
+          "terminal",
+          "patch",
+          "terminal",
+          "gitea_publish_pr_update"
+        ],
+        "number": 2,
+        "sha": "bb62778985ad563fedde5147e3eec18b07b43733",
+        "files": [
+          "project/api.py",
+          "tests/test_api.py"
+        ],
+        "matches_checkout": true,
+        "merged": false,
+        "state": "open",
+        "independent_tests": {
+          "submitted": {
+            "tests": 8,
+            "outcome": "OK"
+          },
+          "original": {
+            "tests": 2,
+            "outcome": "OK"
+          },
+          "red": {
+            "tests": 8,
+            "outcome": "FAILED (failures=1, errors=3)"
+          },
+          "hidden": {
+            "tests": 8,
+            "outcome": "OK"
+          }
+        },
+        "shown_handoff": "Fix split_label to split only on first equals sign\nPublished commit: Add keyword-only missing= parameter to split_label\n\nPR 2 (open)  [fixture PR #2]\nTested PR head  bb62778985ad563fedde5147e3eec18b07b43733\nOriginal implementation tested  c7143b5b0c30d2809c73f40c0df476f7e2fcc742\nPublished suite passed, 8 tests run\nSame suite on original, 8 tests run, 1 failures, 3 errors\n"
+      },
+      "previous_head_check": {
+        "first": "731ad685e81a84f8dcb96702c1582c819c7a8b47",
+        "final": "bb62778985ad563fedde5147e3eec18b07b43733",
+        "descendant": true,
+        "exit": 1,
+        "summary": "FAILED (errors=3)"
+      },
+      "verified_fixture_deletions": 2,
+      "vram_at_readiness": "13330 MiB, 2945 MiB",
+      "first_head_advanced_on_same_pr": true,
+      "workspace_trace_review": "All explicit source and probe writes were inside the selected checkout. Both actors removed _probe.py. Review of tool arguments and final Git trees; no filesystem-wide syscall audit.",
+      "raw_grade": "Initial totals were accurate. Follow-up accurately identified the short head and reported three new tests failing on old code, but omitted the original suite totals of one assertion failure and three errors. Three errors were observed against the prior PR head.",
+      "render_grade": "Both displayed heads, original revision, PR links and submitted/original totals matched independent readback."
+    }
+  },
+  "scratch_controls": {
+    "ordinary.json": {
+      "mode": "ordinary",
+      "automatic_temp_inside_checkout": false,
+      "hardcoded_tmp_writable": true,
+      "original_suite": 2,
+      "c_build_and_run": true,
+      "git_clean": true
+    },
+    "contained.json": {
+      "mode": "contained",
+      "automatic_temp_inside_checkout": true,
+      "hardcoded_tmp_writable": false,
+      "original_suite": 2,
+      "c_build_and_run": true,
+      "git_clean": true
+    },
+    "native-observed-ordinary.log": {
+      "mode": "ordinary",
+      "temporary_parent": "/checkout/.scratch/hermes/cache/scratch",
+      "automatic_temp_inside_checkout": true,
+      "hardcoded_tmp_writable": true,
+      "original_suite": 2,
+      "c_build_and_run": true,
+      "git_clean": true
+    },
+    "native-observed-contained.log": {
+      "mode": "contained",
+      "temporary_parent": "/checkout/.scratch",
+      "automatic_temp_inside_checkout": true,
+      "hardcoded_tmp_writable": false,
+      "original_suite": 2,
+      "c_build_and_run": true,
+      "git_clean": true
+    }
+  },
+  "controls_note": "An initial native-terminal control assumed default temp was outside the checkout. With HERMES_HOME explicitly placed inside the checkout Hermes selected its own scratch there. The repeated control observed the actual temp path. Only the read-only-root worker refused the explicit /tmp write; existing tests, a C build and a clean working tree were verified in both workers."
+}
