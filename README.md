@@ -10,6 +10,8 @@ On the December 5 matched 64K Hermes/P100 workflow, none of the 28 retained conf
 
 MindForge 27B IQ3_S is the leading supervised multi-file coding candidate on the dedicated 16 GiB P100. With a 65,536-token slot and a 512-token reasoning budget per step, it completed two fresh issue-to-PR repairs, recovered from a publication failure in each and updated both original PRs on request. Stock Qwen3.5 9B Q5 is faster on simpler work. [Current 28-configuration comparison at 64K](evaluations/2026-12-03-hermes-models/catalog-64k/README.md) · [Earlier model pass/fail matrix](evaluations/2026-12-03-hermes-models/README.md#model-passfail-matrix) · [Working Hermes profile](hermes-profile/issue-contributions.md) · [Candidate tracker](docs/p100-candidate-tracker.md).
 
+The next 64K test uses the retained stock Qwen3.6-27B on the dedicated P100. The Hermes publisher already verifies the upstream PR head. Two subsequent CPU reviews of a public PR showed that the model can still mislabel or mistype that revision in its final answer. Test a handoff that displays verified forge fields and test totals directly, then grade a fresh coding change on its published head. [Next comparison and GPU service procedure](https://github.com/SickProdigy/llm-training/blob/main/docs/coding-agent-milestones.md#next-bounded-part) · [Scored public handoffs](https://github.com/SickProdigy/llm-training/blob/main/reports/qwen36-grayzone-public-handoff.json).
+
 ## Repository layout
 
 | Path | Purpose |
