@@ -1,6 +1,8 @@
-# Hermes Gitea integration
+# Historical Hermes Gitea integration
 
-Use the [issue-backed contribution profile](issue-contributions.md) for the verified Qwen P100 issue, fork and PR workflow.
+This snapshot preserves tools and paths used by the original llama.cpp evaluations. Maintain live Hermes changes under `hermes-agent/` in `docker-containers-private`. For a new installation, use the [public Hermes setup and focused publisher](https://github.com/SickProdigy/agentic-testing-selfhosted/tree/main/hermes-agent).
+
+The [issue-backed contribution profile](issue-contributions.md) records the original Qwen P100 issue, fork and PR workflow.
 
 ## Local Gitea read defaults
 
