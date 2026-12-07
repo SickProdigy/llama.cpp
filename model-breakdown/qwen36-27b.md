@@ -20,6 +20,12 @@ Official Qwen checkpoint in a public importance-matrix IQ3_S conversion. [Publis
 
 [Full comparison and request timings](../evaluations/2026-12-03-hermes-models/catalog-64k/README.md).
 
+## SickGaming adapter comparison
+
+With the December 7 focused Hermes profile, stock and the locally trained step-16 adapter each fixed chapter lookup and delivered an upstream PR passing 8/8 independent checks. Stock took 8m 07s. The adapter took 8m 28s and first attempted a terminal push to upstream main. Enabling the adapter added 40 MiB at readiness with all 65 layers on the P100. [Native adapter and memory measurements](https://github.com/SickProdigy/llm-training/blob/0f74c13059ec9a3f7290e95b6044431264475113/reports/qwen36-public-pilot16-native.json) · [Chapter repair](https://github.com/SickProdigy/llm-training/blob/c6cd275dcd108c7511d2b149eae4ff9fd21b1022/reports/qwen36-public-pilot16-chapter.json).
+
+On the snapshot inventory project, stock published the initial repair in 14m 13s and a dependent CLI change on the same PR in 5m 21s. The two heads passed 9/9 and 14/14 independent checks. Step 16 fixed the behavior locally but finished without a remote feature branch, issue or PR after 24m 56s. Its local commit omitted the test it claimed had been included. Stock remains the better supported choice for this pair of supervised Gitea projects. [Snapshot results](https://github.com/SickProdigy/llm-training/blob/7f05287f14614a3f36483eb849f05f322d7b95ad/reports/qwen36-public-pilot16-retention.json).
+
 ## Evaluation evidence
 
 - The eighth task passed all three initial and six follow-up hidden checks. A separate replay on both archived heads showed that `/photo.jpg` became `photo` in default mode. The existing reference returned `/photo`. The initial PR took 9m 16s and the update took 3m 47s. [Feed-caption evidence and gate decision](../evaluations/2026-12-03-hermes-models/catalog-64k/feed-caption.md).
