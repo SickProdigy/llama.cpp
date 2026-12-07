@@ -10,7 +10,7 @@ On the December 5 matched 64K Hermes/P100 workflow, none of the 28 retained conf
 
 MindForge 27B IQ3_S is the leading supervised multi-file coding candidate on the dedicated 16 GiB P100. With a 65,536-token slot and a 512-token reasoning budget per step, it completed two fresh issue-to-PR repairs, recovered from a publication failure in each and updated both original PRs on request. Stock Qwen3.5 9B Q5 is faster on simpler work. [Current 28-configuration comparison at 64K](evaluations/2026-12-03-hermes-models/catalog-64k/README.md) · [Earlier model pass/fail matrix](evaluations/2026-12-03-hermes-models/README.md#model-passfail-matrix) · [Working Hermes profile](hermes-profile/issue-contributions.md) · [Candidate tracker](docs/p100-candidate-tracker.md).
 
-In a fresh 64K comparison on the dedicated P100, stock Qwen3.6-27B fixed the label parser and updated the same PR in both disposable projects. Both revisions passed independent checks. The verified handoff displayed the tested head and exact original failure/error totals on both turns. [Paired PR handoff comparison](evaluations/2026-12-06-pr-handoff/README.md).
+For supervised Gitea repairs, use stock Qwen3.6-27B IQ3_S with the focused Hermes tools and verified publisher. On December 7 it published three fresh fixes and both same-PR follow-ups. The step-16 adapter also delivered the library repair and update, but its raw replies gave only the branch name. The newer adapter spent its library run requesting files that did not exist. [Model, settings and comparison](model-breakdown/qwen36-27b.md#sickgaming-adapter-comparison) · [Earlier paired PR handoff](evaluations/2026-12-06-pr-handoff/README.md).
 
 ## Repository layout
 
